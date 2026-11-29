@@ -45,7 +45,7 @@ export function openDayCard() {
   card.innerHTML = `
     <div class="open-day-heading">
       <p>Open Day · Decimomannu</p>
-      <h2>Vieni a conoscere il Mattei</h2>
+      <h2>Vieni a conoscere la nostra scuola</h2>
     </div>
     ${date.length ? `<div class="open-day-schedule">
       <h3>Date previste</h3>
@@ -58,7 +58,7 @@ ${date.map(g => `<li>
       </ul>
     </div>` : ""}
     <p class="open-day-place">${OPEN_DAY_LUOGO}</p>
-    <p><a href="visite.html#open-day">Date, locandina e visite al Mattei</a></p>
+    <p><a href="visite.html#open-day">Date, locandina e visite alla sede</a></p>
     ${date.length === OPEN_DAY.length ? `<p><a href="${OPEN_DAY_LOCANDINA}">Apri la locandina</a></p>` : ""}`;
   return card;
 }

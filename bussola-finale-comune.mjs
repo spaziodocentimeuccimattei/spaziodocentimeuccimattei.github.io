@@ -187,7 +187,7 @@ export function mostraFinale({corso, contenitore, nome = '', treCose = [], apriA
         'aria-label': `${NOMI_CORSI[c]}${fatti.includes(c) ? ', già provato' : ''}`}, NOMI_BREVI[c], fatti.includes(c) ? el('span', {'aria-hidden': 'true', class: 'bt-altri__spunta'}, ' ✓') : null))));
     const video = el('details', {class: 'bt-finale__video'}, el('summary', {}, 'Guarda gli altri video'),
       el('ul', {}, ...altri.map(c => el('li', {}, el('a', {class: 'bt-link', href: `indirizzi.html#video-${c}`}, NOMI_BREVI[c]))),
-        el('li', {}, el('a', {class: 'bt-link', href: 'index.html#video-scuola'}, 'La storia del Mattei'))));
+        el('li', {}, el('a', {class: 'bt-link', href: 'index.html#video-scuola'}, 'La storia della sede di Decimomannu'))));
     const giorni = prossimiOpenDay().map(g => `${g.giorno.toLowerCase()} ${g.testo.replace(/\s\d{4}$/, '')}`);
     const open = el('p', {class: 'bt-finale__opendays'},
       el('a', {class: 'bt-link', href: 'visite.html#open-day'}, 'Visite e Open Day'),

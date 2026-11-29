@@ -59,14 +59,45 @@
 .of-page h1 { font-size: clamp(2.45rem, 5vw, 4.8rem); max-width: 18ch; }
 .of-page h2 { font-size: clamp(1.72rem, 3.2vw, 2.9rem); }
 .of-page h3 { font-size: clamp(1.18rem, 1.8vw, 1.45rem); }
-.of-hero h1 em { display: block; font-style: normal; color: var(--of-green); }
+.of-hero h1 { max-width: none; font-size: clamp(2.05rem, 4.35vw, 4.15rem); }
+.of-hero h1 em { display: block; margin-top: .3em; font-size: .65em; font-style: normal; color: var(--of-green); }
 .of-eyebrow { display: block; font-size: .92rem; font-weight: 760; letter-spacing: .035em; margin: 0 0 .8rem; color: var(--of-link); }
 .of-hero .of-eyebrow { color: #d5f3e5; }
 .of-lead { font-size: clamp(1.06rem, 1.8vw, 1.27rem); max-width: 54ch; margin: 1.05rem 0 0; }
 .of-hero .of-lead { color: #e7f0f3; }
-.of-hero figure { margin: 0; min-width: 0; min-height: 0; position: relative; }
-.of-hero figure img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 85% center; }
-.of-hero figcaption { position: absolute; inset: auto .75rem .75rem auto; padding: .4rem .65rem; border-radius: .35rem; background: #092b43ed; color: #fff; font-size: .88rem; }
+.of-gallery { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; }
+.of-gallery-stage { position: relative; min-height: 21rem; overflow: hidden; background: var(--of-blue); }
+.of-gallery-slide { position: absolute; inset: 0; margin: 0; }
+.of-gallery-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.of-gallery-craft img { object-position: center 71%; }
+.of-gallery-science img { object-position: center 38%; }
+.of-gallery-tourism img { object-position: center 31%; }
+.of-gallery-slide figcaption {
+  position: absolute; inset: auto .65rem .65rem .65rem; justify-self: start;
+  padding: .35rem .65rem; border-radius: .35rem; background: #092b43f5;
+  color: #fff; font-size: .96rem; font-weight: 750;
+}
+.of-gallery-controls {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .3rem .65rem; background: #153c53;
+}
+.of-gallery-arrows { display: flex; gap: .45rem; }
+.of-gallery button {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 46px; min-height: 44px;
+  padding: .3rem .75rem; border: 1px solid #88aebb; border-radius: .4rem;
+  color: #fff; background: var(--of-deep); font: 720 .94rem/1 var(--of-font); cursor: pointer;
+}
+.of-gallery button:hover { background: #245574; }
+.of-gallery-arrows button { font-size: 1.65rem; }
+.of-gallery-status {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .of-gallery-slide:not([hidden]) img { animation: of-foto-entra .35s ease-out; }
+}
+@keyframes of-foto-entra { from { opacity: .55; } to { opacity: 1; } }
+
 .of-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin-top: 1.3rem; }
 .of-button, .of-page a.of-button {
   display: inline-flex; min-height: 46px; align-items: center; justify-content: center; text-align: center;
@@ -112,7 +143,6 @@
 .of-split figcaption { margin-top: .5rem; font-size: .9rem; }
 .of-story-grid { margin-top: 1.6rem; }
 .of-story { margin: 0; border-top: 3px solid #75bb8c; padding-top: .9rem; }
-.of-story img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: .45rem; margin-bottom: 1rem; }
 .of-story a, .of-link-list a { font-weight: 700; }
 .of-video-grid { gap: 1.2rem; margin-top: 1.4rem; }
 .of-video-grid section { min-width: 0; }
@@ -193,10 +223,10 @@
   .of-hero-grid { width: 100%; min-height: 0; }
   .of-hero-copy { padding: 1.65rem var(--of-gutter) 1.65rem; }
   .of-hero .of-lead { margin-top: .8rem; }
-  .of-hero figure img { max-height: 15rem; aspect-ratio: 16/9; object-position: 67% 54%; }
+  .of-gallery-stage { min-height: 0; aspect-ratio: 16 / 9; }
+  .of-gallery-craft img { object-position: center 58%; }
   .of-video-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .of-story-grid { gap: 1.35rem; }
-  .of-story img { max-height: 13rem; }
   .of-compare table, .of-compare tbody, .of-compare tr, .of-compare td, .of-compare tbody th { display: block; }
   .of-compare thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
   .of-compare tbody tr { padding-block: .65rem; border-bottom: 1px solid var(--of-rule); }
