@@ -4,6 +4,9 @@
   --of-page: #f5f8f7;
   --of-tint: #e9f1f1;
   --portal-stage: radial-gradient(120% 110% at 53% -15%, var(--bt-palco-chiaro), var(--bt-palco) 58%, var(--bt-palco-scuro));
+  --portal-chrome: linear-gradient(180deg, #0a2638, var(--bt-fascia));
+  --portal-paper: linear-gradient(#fff, #edf4f5);
+  --portal-edge: #9bb3be;
   --portal-glass: linear-gradient(155deg, #285368, #103247 56%, #082438);
   --portal-reflection: inset 0 1px 0 rgb(255 255 255 / 24%);
   --portal-green: linear-gradient(180deg, #e0ffac, #c9f981 50%, var(--bt-lime-chiaro));
@@ -13,7 +16,7 @@
 
 .portale-lucido :is(.of-header, .site-header) {
   color: var(--bt-testo);
-  background: linear-gradient(180deg, #0a2638, var(--bt-fascia));
+  background: var(--portal-chrome);
   border-bottom: 3px solid var(--bt-lime);
   border-image: none;
 }
@@ -240,14 +243,289 @@
 .portale-lucido .cockpit-school { min-height: 44px; }
 .portale-lucido #teacherHeader {
   color: var(--bt-testo);
-  background: linear-gradient(180deg, #0a2638, var(--bt-fascia));
+  background: var(--portal-chrome);
   border-bottom: 3px solid var(--bt-lime);
 }
 .portale-lucido #teacherHeader a { color: var(--bt-lime-chiaro); }
 .portale-lucido #teacherHeader :focus-visible { outline: 3px solid var(--bt-lime-chiaro); }
-.portale-lucido #teacherLogin {
-  border-top: 4px solid var(--bt-lime);
-  border-radius: var(--bt-raggio);
-  box-shadow: 0 12px 30px rgb(8 36 56 / 10%);
-}
 .portale-lucido #teacherLogin summary { color: var(--bt-inchiostro); font-weight: 750; }
+
+/* Informativa della Bussola. */
+.portale-lucido .privacy { overflow-wrap: anywhere; }
+.portale-lucido .privacy-shell { width: min(46rem, calc(100% - 2 * var(--of-gutter, 1.25rem))); margin-inline: auto; }
+.portale-lucido .privacy-copy { padding-block: clamp(1.5rem, 5vw, 3rem) 4rem; }
+.portale-lucido .privacy-copy h2 { margin: 1.65rem 0 .5rem; font-size: 1.25rem; }
+.portale-lucido .privacy-copy :is(p, li) { line-height: 1.6; }
+.portale-lucido .privacy-copy ul { padding-inline-start: 1.35rem; }
+.portale-lucido .privacy .ragazzi {
+  padding: 1rem clamp(1rem, 3vw, 1.5rem);
+  border-radius: .85rem;
+  border-inline-start: .3rem solid var(--bt-lime-scuro);
+  background: linear-gradient(#f5faef, #e9f2e3);
+}
+.portale-lucido .privacy .ragazzi p { margin: 0; }
+.portale-lucido .privacy .of-actions { margin: 1.35rem 0 0; }
+.portale-lucido .privacy .versione { color: var(--bt-inchiostro-tenue); font-size: .92rem; }
+
+/* Calendario, territorio e spazi di lavoro. */
+.portale-lucido :is(.access-panel, #teacherLogin) {
+  border: 1px solid var(--portal-edge);
+  border-block-start: 4px solid var(--bt-lime);
+  border-radius: var(--bt-raggio);
+  background: var(--portal-paper);
+  box-shadow: var(--portal-reflection), 0 12px 32px rgb(8 36 56 / 10%);
+}
+.gestione-page.portale-lucido .password-form { padding: 0; border: 0; background: transparent; }
+.portale-lucido :is(.access-panel .step, #teacherLogin .eyebrow) { color: #176442; }
+.portale-lucido :is(.town-detail, .workspace-heading, .manage-top, #teacherWorkspace > .heading) {
+  padding: clamp(.9rem, 2.5vw, 1.4rem) clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid #456779;
+  border-radius: var(--bt-raggio);
+  color: var(--bt-testo);
+  background: var(--portal-glass);
+  box-shadow: var(--portal-reflection);
+}
+.portale-lucido .calendar-heading {
+  background: var(--portal-glass);
+  box-shadow: var(--portal-reflection);
+}
+.portale-lucido .territory-link {
+  background: var(--portal-glass);
+  box-shadow: var(--portal-reflection), 0 4px 10px rgb(8 36 56 / 18%);
+}
+.portale-lucido .territory-link:hover { background: #28546a; }
+.portale-lucido :is(.workspace-heading, .manage-top, #teacherWorkspace > .heading) :is(h1, h2) {
+  margin: 0;
+  color: var(--bt-testo);
+}
+.portale-lucido :is(.workspace-heading, .manage-top, #teacherWorkspace > .heading) :is(.step, .eyebrow, .manage-updated) {
+  color: var(--bt-testo-tenue);
+}
+.portale-lucido .workspace-heading { flex-wrap: wrap; gap: .6rem 1rem; }
+.portale-lucido :is(.workspace-panel, .manage-panel) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.gestione-page.portale-lucido .manage-panel > :not(.manage-top) { margin-inline: 0; }
+.gestione-page.portale-lucido .tab-panel[data-panel="panoramica"] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.portale-lucido .cockpit-group { background: var(--portal-paper); }
+.portale-lucido :is(.map-tools button, .manage-nav button, .filters button, #teacherWorkspace .tabs button, .support-heading) {
+  border-color: var(--portal-edge);
+  background: var(--portal-paper);
+}
+.portale-lucido .manage-nav button { border: 1px solid var(--portal-edge); }
+.portale-lucido :is(.map-tools button, .manage-nav button, .filters button, #teacherWorkspace .tabs button, .support-heading):hover {
+  background: #ddecef;
+}
+.portale-lucido :is(.map-tools button[aria-pressed="true"], .filters button[aria-pressed="true"], #teacherWorkspace .tabs button[aria-selected="true"]) {
+  color: var(--bt-testo);
+  background: var(--portal-glass);
+  box-shadow: var(--portal-reflection);
+}
+.school-calendar-page.portale-lucido .calendar-action.is-primary,
+.portale-lucido :is(.manage-actions #refreshButton, .workspace-heading .logout-button, #teacherHeader #teacherLogout) {
+  color: var(--bt-su-lime);
+  border-color: #d8ffa4;
+  background: var(--portal-green);
+  box-shadow: var(--portal-green-shadow);
+}
+.school-calendar-page.portale-lucido .calendar-action.is-primary:hover,
+.portale-lucido :is(.manage-actions #refreshButton, .workspace-heading .logout-button, #teacherHeader #teacherLogout):hover {
+  color: var(--bt-su-lime);
+  background: var(--portal-green-hover);
+}
+.portale-lucido :is(.calendar-heading, .town-detail, .workspace-heading, .manage-top, #teacherHeader) :focus-visible {
+  outline: 3px solid var(--bt-lime-chiaro);
+  outline-offset: 3px;
+}
+
+@media screen {
+  /* Accoglienza e presentazione allineano le due modalità di lettura. */
+  .accoglienza-lucida :is(.topbar, .controls),
+  .presentazione-lucida .contact-ribbon,
+  .relatore-lucido > header {
+    color: var(--bt-testo);
+    background: var(--portal-chrome);
+    border-color: var(--bt-lime);
+  }
+  .accoglienza-lucida .topbar { border-block-end-width: 3px; }
+  @media (max-width: 620px) {
+    .accoglienza-lucida .top-actions .home-link { display: none; }
+    .accoglienza-lucida #indexButton { width: auto; padding-inline: .6rem; }
+    .accoglienza-lucida #indexButton span:last-child { display: inline; }
+  }
+  .accoglienza-lucida .brandline .context-mark { color: var(--bt-testo); }
+  .accoglienza-lucida .brandline .context-mark span { color: var(--bt-lime-chiaro); }
+  .accoglienza-lucida .brandline .context-mark b { color: var(--bt-testo); }
+  .accoglienza-lucida :is(.top-actions a, .top-actions button, .controls > button),
+  .presentazione-lucida .console button,
+  .relatore-lucido nav button {
+    color: var(--bt-testo);
+    border-color: #84afbf;
+    background: var(--portal-glass);
+    box-shadow: var(--portal-reflection);
+  }
+  .accoglienza-lucida :is(.top-actions a, .top-actions button, .controls > button):hover:not(:disabled),
+  .presentazione-lucida .console button:hover:not(:disabled),
+  .relatore-lucido nav button:hover:not(:disabled) {
+    color: var(--bt-testo);
+    background: #28546a;
+  }
+  .accoglienza-lucida .controls > button:disabled {
+    color: #b1c0c8;
+    border-color: #5d7684;
+    background: #183448;
+    opacity: 1;
+  }
+  .accoglienza-lucida .controls :is(.progress-text, .progress-text strong, .disclaimer) { color: var(--bt-testo-tenue); }
+  .accoglienza-lucida .progress-bar { background: #496371; }
+  .accoglienza-lucida .progress-bar span { background: var(--portal-green); }
+  .accoglienza-lucida .slide:focus-visible {
+    outline: 3px solid #168368;
+    outline-offset: -3px;
+  }
+  .accoglienza-lucida .slide-heading {
+    isolation: isolate;
+    padding: clamp(.95rem, 2vw, 1.75rem);
+    border: 1px solid #56798b;
+    border-radius: var(--bt-raggio);
+    background: var(--portal-stage);
+    box-shadow: var(--portal-reflection), var(--bt-ombra-piccola);
+  }
+  .accoglienza-lucida .slide-heading h2 { color: var(--bt-testo); }
+  .accoglienza-lucida .slide-heading p { color: var(--bt-lime-chiaro); }
+  .accoglienza-lucida .index-panel, .presentazione-lucida .index-dialog {
+    color: var(--bt-testo);
+    border: 1px solid #6992a5;
+    border-radius: var(--bt-raggio);
+    background: var(--portal-stage);
+    box-shadow: var(--portal-reflection), var(--bt-ombra-piccola);
+  }
+  .accoglienza-lucida .index-panel > p { color: var(--bt-testo-tenue); }
+  .accoglienza-lucida .index-panel button { min-height: 44px; color: var(--bt-testo); }
+  .accoglienza-lucida .index-panel button:hover { background: #28546a; }
+  .presentazione-lucida:not(.explore) .contact-ribbon .save-invite { display: none; }
+  .presentazione-lucida .contact-ribbon .ribbon-save {
+    min-height: 40px;
+    padding: .25rem .65rem;
+    border: 1px solid #84afbf;
+    border-radius: .55rem;
+    color: var(--bt-testo);
+    background: var(--portal-glass);
+    box-shadow: var(--portal-reflection);
+  }
+  .presentazione-lucida .contact-ribbon .ribbon-save:hover { background: #28546a; }
+  .presentazione-lucida #benvenuti {
+    color: var(--bt-testo);
+    background: var(--portal-stage);
+  }
+  .presentazione-lucida #benvenuti h1 { color: var(--bt-testo); }
+  .presentazione-lucida #benvenuti :is(.cover-iis, h1 span) { color: var(--bt-lime-chiaro); }
+  .presentazione-lucida #benvenuti .cover-logo {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: var(--bt-raggio);
+    box-shadow: var(--bt-ombra-piccola);
+  }
+  .presentazione-lucida #benvenuti .quiet-start {
+    min-height: 44px;
+    color: var(--bt-testo);
+    border: 1px solid #84afbf;
+    border-radius: .65rem;
+    background: var(--portal-glass);
+    box-shadow: var(--portal-reflection);
+  }
+  .presentazione-lucida #benvenuti .quiet-start:hover { background: #28546a; }
+  .presentazione-lucida .course-video-start {
+    border-radius: .7rem;
+    box-shadow: var(--portal-reflection), 0 4px 10px rgb(8 36 56 / 22%);
+  }
+  .presentazione-lucida .console {
+    border-color: #6992a5;
+    background: var(--portal-chrome);
+    box-shadow: var(--portal-reflection);
+  }
+  .presentazione-lucida .index-dialog h2 { color: var(--bt-testo); }
+  .presentazione-lucida .index-dialog header button {
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--bt-testo);
+    border-radius: .6rem;
+    background: var(--portal-glass);
+  }
+  .presentazione-lucida #index-list button {
+    color: var(--bt-testo);
+    border: 1px solid #6992a5;
+    border-radius: .65rem;
+    background: var(--portal-glass);
+    box-shadow: var(--portal-reflection);
+  }
+  .presentazione-lucida #index-list button:hover { background: #28546a; }
+  .presentazione-lucida #index-list button span { color: var(--bt-lime-chiaro); }
+  .presentazione-lucida .sound-panel { border-color: var(--portal-edge); border-radius: var(--bt-raggio); background: var(--portal-paper); }
+  .presentazione-lucida .sound-panel button { border-radius: .55rem; }
+  .presentazione-lucida .index-act { color: var(--bt-testo-tenue); }
+  .presentazione-lucida .index-act em { color: inherit; }
+  .presentazione-lucida .index-act span {
+    color: var(--bt-su-lime);
+    border-radius: .4rem;
+    background: var(--portal-green);
+  }
+  .accoglienza-lucida .controls > #nextButton:not(:disabled),
+  .accoglienza-lucida .index-panel button.active,
+  .presentazione-lucida #benvenuti .btn,
+  .presentazione-lucida .console #next:not(:disabled),
+  .presentazione-lucida:not(.auto-playing) .console #play-button,
+  .presentazione-lucida #index-list button[aria-current="true"],
+  .relatore-lucido nav #next {
+    color: var(--bt-su-lime);
+    border-color: #d8ffa4;
+    background: var(--portal-green);
+    box-shadow: var(--portal-green-shadow);
+  }
+  .accoglienza-lucida .index-panel button.active span,
+  .presentazione-lucida #index-list button[aria-current="true"] span { color: inherit; }
+  .accoglienza-lucida .controls > #nextButton:hover:not(:disabled),
+  .presentazione-lucida #benvenuti .btn:hover,
+  .presentazione-lucida .console #next:not(:disabled):hover,
+  .presentazione-lucida:not(.auto-playing) .console #play-button:hover,
+  .relatore-lucido nav #next:hover {
+    color: var(--bt-su-lime);
+    background: var(--portal-green-hover);
+  }
+  .accoglienza-lucida :is(.topbar, .controls, .index-panel) :focus-visible,
+  .presentazione-lucida :is(.console, .contact-ribbon, .index-dialog, #benvenuti) :focus-visible {
+    outline: 3px solid var(--bt-lime-chiaro);
+    outline-offset: 2px;
+  }
+  .relatore-lucido {
+    width: min(100%, 74rem);
+    margin-inline: auto;
+    color: var(--bt-inchiostro);
+    background: var(--bt-carta-tinta);
+  }
+  .relatore-lucido > header {
+    margin-bottom: 1rem;
+    padding: .75rem 1rem;
+    border-radius: var(--bt-raggio);
+    box-shadow: var(--portal-reflection);
+  }
+  .relatore-lucido header .clock {
+    color: var(--bt-su-lime);
+    background: var(--portal-green);
+    box-shadow: var(--portal-reflection);
+  }
+  .relatore-lucido nav { background: var(--bt-carta-tinta); }
+}
+
+@media print {
+  .portale-lucido .privacy .of-actions { display: none; }
+}
