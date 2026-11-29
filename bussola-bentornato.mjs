@@ -1,3 +1,4 @@
+import { prossimiOpenDay } from './orientamento-informazioni.mjs';
 // «Bentornato»: lo schermo di chi torna da casa (riordino novembre 2026, agente A3).
 // Si apre da solo con il link del QR (bussola.html#alunno=…&corso=…) e dal link «Ho un codice» della prima pagina.
 // Ritorno in due passi: (1) QR = link personale già previsto dal sistema, senza modifiche al server;
@@ -6,7 +7,7 @@ import {pulsanteImmagine, pulsanteAttestato} from './bussola-scarica.mjs?v=20261
 import {CORSI, NOMI_BREVI, NOMI_CORSI, leggiRitorno, pulisciNome, nomeCompleto} from './bussola-locale.mjs?v=20261115-riordino';
 import {CODICE_BREVE_ATTIVO} from './bussola-interruttori.mjs?v=20261118-qr';
 import {bloccoEmailAttestato} from './bussola-email-attestato.mjs?v=20261118-qr';
-import {OPEN_DAY, OPEN_DAY_LUOGO} from './bussola-prossimo-passo.mjs?v=20261115-riordino';
+import {OPEN_DAY_LUOGO} from './bussola-prossimo-passo.mjs?v=20261115-riordino';
 import {personalDestination} from './bussola-identita.mjs?v=20261019-monitor';
 import {classCode} from './bussola-codice.mjs?v=20261008-codice';
 
@@ -141,7 +142,7 @@ export async function apriBentornato(ritorno) {
   function disegna(nomeFinale, canvas) {
     const conclusi = [...new Set([...ritorno.conclusi, corso])];
     canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `Attestato di ${nomeFinale}`);
-    const giorni = OPEN_DAY.map(g => `${g.giorno.toLowerCase()} ${g.testo}, ${g.orario.charAt(0).toLowerCase()}${g.orario.slice(1)}`);
+    const giorni = prossimiOpenDay().map(g => `${g.giorno.toLowerCase()} ${g.testo}, ${g.orario.charAt(0).toLowerCase()}${g.orario.slice(1)}`);
     const schermo = el('section', {class: 'bt-schermo'},
       el('h1', {class: 'bt-titolo', id: 'bentornatoTitolo', tabindex: '-1'}, 'Bentornato, ', el('em', {}, nomeFinale.split(' ')[0]), '!'),
       el('p', {class: 'bt-frase'}, `Ecco il tuo attestato di ${NOMI_CORSI[corso]}.`),
@@ -154,7 +155,7 @@ export async function apriBentornato(ritorno) {
       el('div', {class: 'bt-bentornato__azioni'},
         el('a', {class: 'bt-pulsante bt-pulsante--secondario', href: personalDestination('missioni.html', token), id: 'bentornatoAltro'}, 'Prova un altro indirizzo'),
         el('a', {class: 'bt-pulsante bt-pulsante--secondario', href: 'famiglie.html#iscrizione', id: 'bentornatoIscrizione'}, 'Come ci si iscrive')),
-      el('p', {class: 'bt-finale__opendays'}, el('strong', {}, 'Open Day a Decimomannu: '), giorni.join(' · '), ` · ${OPEN_DAY_LUOGO}`),
+      el('p', {class: 'bt-finale__opendays'}, el('strong', {}, 'Open Day a Decimomannu: '), giorni.length ? `${giorni.join(' · ')} · ${OPEN_DAY_LUOGO}` : '', ' ', el('a', {href:'visite.html#open-day'}, 'Date e visite')),
       );
     mostra(schermo, corso);
   }

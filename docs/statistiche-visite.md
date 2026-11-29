@@ -13,3 +13,15 @@ Cloudflare Web Analytics misura soltanto le pagine pubbliche di `spaziodocentime
 Sono possibili mancate rilevazioni se il visitatore blocca gli strumenti di statistiche. Le visite di verifica possono comparire nel conteggio.
 
 Procedura ufficiale: https://developers.cloudflare.com/web-analytics/get-started/
+
+## Pagine di servizio per le famiglie
+
+Il conteggio delle pagine pubbliche include `visite.html`, `iscrizioni.html`
+e `scelta.html`. Nel riepilogo settimanale leggere separatamente questi
+percorsi e sommare `/` e `/index.html` quando serve il totale della home.
+Visite alla guida, clic verso Unica e domande effettivamente inoltrate
+sono misure diverse. Il beacon attuale misura le visite e le pagine viste.
+Per un confronto con le iscrizioni, usare i totali aggregati della segreteria
+per sede e periodo. L’eventuale conteggio di azioni richiede un flusso
+di raccolta dedicato. Il testo della domanda inserita nella pagina sulla
+scelta resta fuori dalla misurazione.

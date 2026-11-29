@@ -12,7 +12,10 @@ window.InformazioniScuola=(()=>{
   function open(key){
     const p=pages[key]||pages.domande,viewer=document.getElementById('viewer');
     document.querySelectorAll('video').forEach(v=>v.pause());
-    document.getElementById('viewer-content').innerHTML=`<article class="local-information"><h2>${p.title}</h2>${p.body}${common}</article>`;
+    const guida = key === 'iscrizione' && document.body.classList.contains('explore')
+      ? '<p><a class="text-button" href="../iscrizioni.html">Apri la guida alle iscrizioni</a></p>'
+      : '';
+    document.getElementById('viewer-content').innerHTML=`<article class="local-information"><h2>${p.title}</h2>${p.body}${guida}${common}</article>`;
     if(!viewer.open)viewer.showModal();Sottofondo.duck(false);
   }
   function localize(root=document){

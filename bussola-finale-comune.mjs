@@ -3,7 +3,7 @@
 //  3. il video dell'indirizzo               4. «Prova un altro indirizzo»
 // Firma e istruzioni: docs/bussola/riordino-2026-11/INGRESSO-FINALE.md
 import {esplosione, premio} from './bussola-effetti.mjs?v=20261115-riordino';
-import {OPEN_DAY} from './bussola-prossimo-passo.mjs?v=20261115-riordino';
+import { prossimiOpenDay } from './orientamento-informazioni.mjs';
 import {sharedParticipant, personalDestination} from './bussola-identita.mjs?v=20261019-monitor';
 import {CORSI, NOMI_BREVI, NOMI_CORSI, nomeOspite, nomeCompleto, salvaNomeOspite, pulisciNome, distintivi, aggiungiDistintivo, linkRitorno} from './bussola-locale.mjs?v=20261115-riordino';
 import {qrElemento} from './bussola-qr.mjs?v=20261115-riordino';
@@ -188,8 +188,10 @@ export function mostraFinale({corso, contenitore, nome = '', treCose = [], apriA
     const video = el('details', {class: 'bt-finale__video'}, el('summary', {}, 'Guarda gli altri video'),
       el('ul', {}, ...altri.map(c => el('li', {}, el('a', {class: 'bt-link', href: `indirizzi.html#video-${c}`}, NOMI_BREVI[c]))),
         el('li', {}, el('a', {class: 'bt-link', href: 'index.html#video-scuola'}, 'La storia del Mattei'))));
-    const giorni = OPEN_DAY.map(g => `${g.giorno.toLowerCase()} ${g.testo.replace(/\s\d{4}$/, '')}`);
-    const open = el('p', {class: 'bt-finale__opendays'}, el('strong', {}, 'Open Day: '), giorni.join(' · '));
+    const giorni = prossimiOpenDay().map(g => `${g.giorno.toLowerCase()} ${g.testo.replace(/\s\d{4}$/, '')}`);
+    const open = el('p', {class: 'bt-finale__opendays'},
+      el('a', {class: 'bt-link', href: 'visite.html#open-day'}, 'Visite e Open Day'),
+      giorni.length ? ` · ${giorni.join(' · ')}` : '');
     const schermo = el('section', {class: 'bt-schermo', 'aria-labelledby': 'finaleTitolo'},
       barra(), lista,
       (fatti.length >= CORSI.length

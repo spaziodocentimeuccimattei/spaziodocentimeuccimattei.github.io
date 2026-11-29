@@ -1,3 +1,5 @@
+import { OPEN_DAY, OPEN_DAY_LUOGO, OPEN_DAY_LOCANDINA, prossimiOpenDay } from './orientamento-informazioni.mjs';
+
 // «Il prossimo passo»: alla fine di ogni percorso la scuola resta raggiungibile.
 // I recapiti arrivano soltanto da data/contatti.json; nulla del lavoro viene inviato.
 const NAMES = {
@@ -34,36 +36,30 @@ function node(tag, text, className) {
 }
 function anchor(text, href, className) { const a = node('a', text, className); a.href = href; return a; }
 
-// Date dell'Open Day: un solo posto. La scheda qui sotto e la riga del finale comune (bussola-finale-comune.mjs) le leggono da qui.
-export const OPEN_DAY = [
-  { data: '2026-12-11', giorno: 'Venerdì', testo: '11 dicembre 2026', orario: '15:00–19:00' },
-  { data: '2027-01-16', giorno: 'Sabato', testo: '16 gennaio 2027', orario: 'Al mattino, orario da confermare' },
-];
-export const OPEN_DAY_LUOGO = 'Via Ugo Foscolo 48, Decimomannu';
+export { OPEN_DAY, OPEN_DAY_LUOGO };
 
 export function openDayCard() {
   const card = node('aside', null, 'bussola-open-day');
   card.setAttribute('aria-label', 'Open Day a Decimomannu');
+  const date = prossimiOpenDay();
   card.innerHTML = `
     <div class="open-day-heading">
       <p>Open Day · Decimomannu</p>
       <h2>Vieni a conoscere il Mattei</h2>
     </div>
-    <div class="open-day-schedule">
+    ${date.length ? `<div class="open-day-schedule">
       <h3>Date previste</h3>
       <ul>
-${OPEN_DAY.map(g => `<li>
+${date.map(g => `<li>
           <span>${g.giorno}</span>
           <time datetime="${g.data}">${g.testo}</time>
           <span>${g.orario}</span>
         </li>`).join('\n        ')}
       </ul>
-    </div>
+    </div>` : ""}
     <p class="open-day-place">${OPEN_DAY_LUOGO}</p>
-    <a class="open-day-poster" href="assets/campagna-decimomannu-cresce-qui.jpeg">
-      <img src="assets/campagna-decimomannu-cresce-qui.jpeg" width="1122" height="1402" loading="lazy" decoding="async" alt="">
-      <span>Apri la locandina</span>
-    </a>`;
+    <p><a href="visite.html#open-day">Date, locandina e visite al Mattei</a></p>
+    ${date.length === OPEN_DAY.length ? `<p><a href="${OPEN_DAY_LOCANDINA}">Apri la locandina</a></p>` : ""}`;
   return card;
 }
 
@@ -105,7 +101,7 @@ export function courseVideos(course) {
 }
 
 function fill(section, contacts, course, compact) {
-  const mail = anchor('Scrivi all’orientamento', mailHref(contacts, course), 'next-step-action primary-action');
+  const mail = anchor('Scrivi all’orientamento', mailHref(contacts, course), 'next-step-action');
   const phone = anchor(`Chiama ${phoneLabel(contacts.phone)}`, `tel:+39${String(contacts.phone).replace(/\D/g, '')}`, 'next-step-action');
   if (compact) {
     const text = node('p');
@@ -119,9 +115,9 @@ function fill(section, contacts, course, compact) {
   const courseName = NAMES[course];
   const intro = node('p', `${courseName ? `Hai provato alcune attività di ${courseName}. ` : ''}A scuola puoi vedere i laboratori, parlare con studenti e docenti e fare tutte le domande che vuoi, anche insieme alla tua famiglia.`);
   const actions = node('div', null, 'next-step-actions');
-  const enrol = anchor('Come ci si iscrive', 'famiglie.html#iscrizione', 'next-step-action');
+  const enrol = anchor('Come ci si iscrive', 'iscrizioni.html', 'next-step-action');
   const card = anchor('Salva i contatti', 'documenti/contatti-mattei.vcf', 'next-step-action'); card.download = 'contatti-mattei.vcf';
-  actions.append(mail, phone, enrol, card);
+  actions.append(anchor("Visite e Open Day", "visite.html", "next-step-action primary-action"), mail, phone, enrol, card);
   const address = node('address');
   const nb = text => text.replace(/ /g, '\u00a0');
   address.append(node('span', `${contacts.name} · ${contacts.address}`), node('span', `${contacts.orientationEmail} · ${nb(`Tel. ${phoneLabel(contacts.phone)}`)}`));

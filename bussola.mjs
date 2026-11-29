@@ -31,7 +31,7 @@ skipActivities.href = destination(location.href);
 const entryCourse = new URL(location.href).searchParams.get('corso')?.toLowerCase();
 if (missionIds.includes(entryCourse)) {
   skipActivities.textContent = `Vai subito all’attività ${entryCourse === 'turismo' ? 'Turismo' : entryCourse.toUpperCase()}`;
-  document.querySelector('.page-nav a[href^="bussola-docenti.html"]').href = `bussola-docenti.html?corso=${entryCourse}`;
+  document.querySelectorAll('[data-bussola-docenti]').forEach(link => { link.href = `bussola-docenti.html?corso=${entryCourse}`; });
 }
 
 const shortName = course => course.code === 'TUR' ? 'Turismo' : course.code;

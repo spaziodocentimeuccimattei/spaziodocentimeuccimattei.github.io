@@ -1,3 +1,4 @@
+import { prossimiOpenDay } from './orientamento-informazioni.mjs';
 // Codice breve personale per il ritorno da casa (riordino novembre 2026, agente A11).
 // Caricato SOLO con CODICE_BREVE_ATTIVO acceso (import dinamico da bussola-finale-comune.mjs e bussola-bentornato.mjs):
 // con l'interruttore spento questo file non viene nemmeno scaricato e non parte alcuna richiesta.
@@ -7,8 +8,7 @@
 import {pulsanteImmagine, pulsanteAttestato} from './bussola-scarica.mjs?v=20261118-qr';
 import {CODICE_BREVE_ATTIVO} from './bussola-interruttori.mjs?v=20261118-qr';
 import {CORSI, NOMI_BREVI, NOMI_CORSI, nomeOspite, nomeCompleto, pulisciNome} from './bussola-locale.mjs?v=20261115-riordino';
-import {OPEN_DAY, OPEN_DAY_LUOGO} from './bussola-prossimo-passo.mjs?v=20261115-riordino';
-
+import {OPEN_DAY_LUOGO} from './bussola-prossimo-passo.mjs?v=20261115-riordino';
 const prova = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('prova');
 const API = prova ? '/__test/bussola-esperienze' : 'https://ruplzgcnheddmqqdephp.supabase.co/functions/v1/bussola-esperienze';
 // Stesso alfabeto del server: senza 0/O, 1/I e L. I codici delle classi possono contenere la L, questi mai.
@@ -74,7 +74,7 @@ export async function apriConCodice(testo, ui) {
     const record = participantCertificate(progetto.payload, {identity: null, name: nome, participant: dati.participant, revision: progetto.revision, id: valido ? attestato.id : crypto.randomUUID(), date: valido ? attestato.date : new Date().toISOString()});
     const canvas = await certificateCanvas(record);
     canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `Attestato di ${nome}`);
-    const giorni = OPEN_DAY.map(g => `${g.giorno.toLowerCase()} ${g.testo}, ${g.orario.charAt(0).toLowerCase()}${g.orario.slice(1)}`);
+    const giorni = prossimiOpenDay().map(g => `${g.giorno.toLowerCase()} ${g.testo}, ${g.orario.charAt(0).toLowerCase()}${g.orario.slice(1)}`);
     const altri = conclusi.filter(p => p.corso !== progetto.corso).map(p => {
       const b = el('button', {class: 'bt-link', type: 'button', 'data-corso': p.corso}, `Attestato di ${NOMI_BREVI[p.corso]}`);
       b.addEventListener('click', () => schermoAttestato(p, nome).catch(() => {}));
@@ -91,7 +91,7 @@ export async function apriConCodice(testo, ui) {
       el('div', {class: 'bt-bentornato__azioni'},
         el('a', {class: 'bt-pulsante bt-pulsante--secondario', href: 'missioni.html', id: 'bentornatoAltro'}, 'Prova un altro indirizzo'),
         el('a', {class: 'bt-pulsante bt-pulsante--secondario', href: 'famiglie.html#iscrizione', id: 'bentornatoIscrizione'}, 'Come ci si iscrive')),
-      el('p', {class: 'bt-finale__opendays'}, el('strong', {}, 'Open Day a Decimomannu: '), giorni.join(' · '), ` · ${OPEN_DAY_LUOGO}`)), progetto.corso);
+      el('p', {class: 'bt-finale__opendays'}, el('strong', {}, 'Open Day a Decimomannu: '), giorni.length ? `${giorni.join(' · ')} · ${OPEN_DAY_LUOGO}` : '', ' ', el('a', {href:'visite.html#open-day'}, 'Date e visite'))), progetto.corso);
   }
 
   // Il server non conosce il nome: se questo dispositivo lo ricorda lo usa, altrimenti lo chiede qui (senza salvarlo).

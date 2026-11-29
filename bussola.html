@@ -13,12 +13,21 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icona-32.png">
   <link rel="apple-touch-icon" href="assets/icona-180.png"><link rel="stylesheet" href="portal.css?v=20261009-home"><link rel="stylesheet" href="bussola.css?v=20261115-riordino"><link rel="stylesheet" href="bussola-percorsi.css?v=20261112-open-day">  <link rel="stylesheet" href="orientamento-web.css?v=20261024-3">
-<link rel="stylesheet" href="bussola-tema.css?v=20261115-riordino"><link rel="stylesheet" href="bussola-ingresso-finale.css?v=20261118-qr2"></head>
+<link rel="stylesheet" href="bussola-tema.css?v=20261115-riordino"><link rel="stylesheet" href="bussola-ingresso-finale.css?v=20261118-qr2">  <link rel="canonical" href="https://spaziodocentimeuccimattei.github.io/bussola.html">
+  <link rel="stylesheet" href="orientamento-famiglie.css?v=20261129">
+</head>
 <body class="bussola-page orientation-web"><a class="skip-link" href="#main">Vai al contenuto</a>
-  <header class="site-header explore-header">
-    <a class="site-brand" href="index.html" aria-label="IIS Meucci - Mattei | Decimomannu · Torna alla pagina iniziale"><span class="site-logo"><img src="assets/logo-meucci-mattei-decimomannu.jpeg" width="886" height="886" alt=""></span><span class="site-brand-copy"><span class="site-brand-name">IIS Meucci - Mattei</span><span class="site-brand-place">Decimomannu</span></span></a>
-    <nav class="page-nav" aria-label="Navigazione principale"><a href="index.html">Home</a><a href="indirizzi.html">Indirizzi</a><a href="bussola.html" aria-current="page">La Bussola</a><a href="famiglie.html">Famiglie</a><a href="bussola-docenti.html" class="nav-docenti">Docenti</a></nav>
-  </header><main id="main" class="explore-page bussola-a2" tabindex="-1"><h1 class="sr-only">La tua Bussola</h1>
+  <header class="of-header">
+  <div class="of-shell of-header-inner">
+    <a class="of-brand" href="index.html">
+      <img src="assets/logo-meucci-mattei-decimomannu.jpeg" width="46" height="46" alt="">
+      <span>IIS Meucci - Mattei<small>Decimomannu</small></span>
+    </a>
+    <a class="of-enrol" href="iscrizioni.html">Iscrizioni</a>
+    <button class="of-menu-toggle" type="button" aria-expanded="false" aria-controls="of-nav">Menu</button>
+    <nav id="of-nav" class="of-nav" aria-label="Navigazione principale"><a href="famiglie.html">La scuola</a><a href="indirizzi.html">Indirizzi</a><a href="visite.html">Visite e Open Day</a><a href="bussola.html" aria-current="page">La Bussola</a><a href="scelta.html">Dubbi sulla scelta</a><a class="of-nav-service" data-bussola-docenti href="bussola-docenti.html">Area docenti</a></nav>
+  </div>
+</header><main id="main" class="explore-page bussola-a2" tabindex="-1"><h1 class="sr-only">La tua Bussola</h1>
 <section id="introPanel" class="bt-schermo bussola-apertura" aria-labelledby="introTitle">
   <h2 id="introTitle" class="bt-titolo bt-titolo--enorme">La tua <em>Bussola</em></h2>
   <p class="bt-frase">Dodici domande su ciò che ti piace. Alla fine, un indirizzo da provare.</p>
@@ -44,6 +53,14 @@
 <div id="open-day"></div>
 <p class="bt-nota bussola-privacy">Le risposte si salvano mentre procedi. Le vedono solo i docenti autorizzati.</p>
 </section>
-<noscript><p class="explore-note">Per le domande occorre JavaScript. Puoi leggere tutti gli <a href="indirizzi.html#diurni">indirizzi di studio</a> e scrivere a <a href="mailto:orientamattei@gmail.com">orientamattei@gmail.com</a>.</p></noscript><p id="storageNotice" class="explore-note" role="status" hidden></p><div id="announcements" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div></main><footer class="site-footer visual-footer"><div class="visual-footer-brand"><img src="assets/logo-meucci-mattei-decimomannu.jpeg" width="886" height="886" loading="lazy" alt="Marchio IIS Meucci - Mattei | Decimomannu"><p>IIS Meucci - Mattei | Decimomannu</p></div><p>Spazio curato dai docenti · Non sostituisce il <a href="https://www.iismeuccimattei.edu.it/">sito istituzionale</a></p></footer><script type="module" src="bussola.mjs?v=20261115-riordino"></script><script type="module" src="bussola-video.mjs?v=20261112b"></script><script type="module" src="bussola-bentornato.mjs?v=20261118-qr"></script>  <!-- Cloudflare Web Analytics: conteggio delle pagine pubbliche -->
+<noscript><p class="explore-note">Per le domande occorre JavaScript. Puoi leggere tutti gli <a href="indirizzi.html#diurni">indirizzi di studio</a> e scrivere a <a href="mailto:orientamattei@gmail.com">orientamattei@gmail.com</a>.</p></noscript><p id="storageNotice" class="explore-note" role="status" hidden></p><div id="announcements" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div></main><footer class="of-footer">
+  <div class="of-shell">
+    <div><p><strong>IIS Meucci - Mattei · Decimomannu</strong></p><p>Via Ugo Foscolo 48, Decimomannu</p>
+      <p><a href="tel:+390704657043">070 4657043</a> · <a href="mailto:orientamattei@gmail.com">orientamattei@gmail.com</a></p></div>
+    <ul aria-label="Orientamento"><li><a href="visite.html">Visite e Open Day</a></li><li><a href="iscrizioni.html">Iscrizioni</a></li><li><a href="scelta.html">Dubbi sulla scelta</a></li></ul>
+    <ul aria-label="Servizi"><li><a href="index.html#studenti">Studenti e materiali</a></li><li><a data-bussola-docenti href="bussola-docenti.html">Area docenti</a></li><li><a href="https://www.iismeuccimattei.edu.it/">Sito istituzionale</a></li></ul>
+  </div>
+</footer><script type="module" src="bussola.mjs?v=20261129"></script><script type="module" src="bussola-video.mjs?v=20261112b"></script><script type="module" src="bussola-bentornato.mjs?v=20261118-qr"></script>  <!-- Cloudflare Web Analytics: conteggio delle pagine pubbliche -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"59b3a938ff634bfaaa1caa774a713401","spa":false}'></script>
+<script type="module" src="orientamento-famiglie.mjs?v=20261129"></script>
 </body></html>

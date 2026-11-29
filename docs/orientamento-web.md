@@ -141,3 +141,24 @@ non misura l’overflow dei singoli elementi: l’assenza di scorrimento lateral
 del documento, usata nel precedente esame, non provava che ogni testo fosse
 contenuto nella propria scheda. Il nuovo controllo visivo su browser resta
 da fare; il browser dell’app non era disponibile. Correzione locale, non pubblicata.
+
+## Percorsi pubblici per orientamento e iscrizioni
+
+La home presenta la sede, esempi di attività e i cinque indirizzi. Il menu comune
+porta a scuola, indirizzi, visite, Bussola, dubbi sulla scelta e iscrizioni. I
+servizi per gli studenti e per i docenti sono raggiungibili dalla home e dal
+piè di pagina. Conservare i frammenti dei link già distribuiti, in particolare
+i cinque indirizzi, i video, l’accesso docenti e il vecchio indirizzo
+`famiglie.html#iscrizione`.
+
+Aggiornare le date dell’Open Day in `orientamento-informazioni.mjs`.
+Lo stesso elenco alimenta home, visite e Bussola. Se cambia la locandina,
+aggiornare il riferimento nel modulo, il collegamento e l’immagine in
+`visite.html`. La pagina visita riporta le date anche come testo. L’orario
+da confermare rimane esplicito.
+
+Per attivare lo stato delle iscrizioni, usare i tempi dell’avviso ministeriale
+con data, ora e fuso orario in formato ISO 8601. Aggiornare il collegamento
+all’avviso nello stesso modulo. La segreteria verifica codici e diciture
+effettive prima di inserirli nella guida. Gli esempi sulle scelte e il
+promemoria in `scelta.html` si usano senza creare account o inviare il testo.
