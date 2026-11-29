@@ -1,0 +1,125 @@
+/* La home usa la tavolozza della Bussola, con una composizione da portale. */
+.of-home-bussola {
+  --of-ink: var(--bt-testo);
+  --of-link: var(--bt-lime-chiaro);
+  --of-page: var(--bt-palco-scuro);
+  --of-rule: rgb(177 222 231 / 23%);
+  --of-font: var(--bt-carattere);
+  --home-vetro: linear-gradient(155deg, #234c61 0%, #113447 40%, #082438 100%);
+  --home-riflesso: inset 0 1px 0 rgb(255 255 255 / 24%);
+}
+
+.of-home-bussola .of-header {
+  color: var(--bt-testo);
+  background: linear-gradient(180deg, #0a2638, var(--bt-fascia));
+  border-image: none;
+  border-color: var(--bt-lime);
+}
+.of-home-bussola .of-header a { color: var(--bt-testo); }
+.of-home-bussola .of-brand img { border-radius: 25%; }
+.of-home-bussola .of-brand small,
+.of-home-bussola .of-nav a:hover,
+.of-home-bussola .of-nav a[aria-current] { color: var(--bt-lime-chiaro); }
+.of-home-bussola .of-header .of-enrol,
+.of-home-bussola .of-header .of-menu-toggle {
+  color: var(--bt-testo);
+  background: var(--home-vetro);
+  border-color: #7fa6ae;
+  border-radius: .8rem;
+  box-shadow: var(--home-riflesso), var(--bt-ombra-piccola);
+}
+.of-home-bussola .of-header .of-enrol:hover,
+.of-home-bussola .of-header .of-menu-toggle:hover { background: #265269; }
+.of-home-bussola :focus-visible { outline-color: var(--bt-lime-chiaro); }
+.of-home-bussola .of-skip:focus-visible { outline-color: var(--bt-inchiostro); }
+
+.of-home-bussola .of-hero {
+  background: radial-gradient(120% 100% at 53% -15%, var(--bt-palco-chiaro), var(--bt-palco) 58%, var(--bt-palco-scuro));
+}
+.of-home-bussola .of-hero h1 em { color: var(--bt-lime); }
+.of-home-bussola .of-hero .of-eyebrow { color: var(--bt-lime-chiaro); }
+.of-home-bussola .of-hero-links a { color: var(--bt-lime-chiaro); }
+
+.of-home-bussola a.of-button {
+  color: var(--bt-su-lime);
+  background: linear-gradient(180deg, #dcffa8 0%, #c9f981 49%, var(--bt-lime-chiaro) 100%);
+  border-color: #d8ffa4;
+  border-radius: 1rem;
+  box-shadow: var(--home-riflesso), 0 4px 0 var(--bt-lime-scuro), 0 10px 24px rgb(119 206 25 / 25%);
+}
+.of-home-bussola a.of-button:hover {
+  color: var(--bt-su-lime);
+  background: linear-gradient(180deg, #e6ffc0, #c9f981);
+}
+.of-home-bussola a.of-button.of-secondary {
+  color: var(--bt-testo);
+  background: var(--home-vetro);
+  border-color: #84afbf;
+  box-shadow: var(--home-riflesso), var(--bt-ombra-piccola);
+}
+.of-home-bussola a.of-button.of-secondary:hover {
+  color: var(--bt-testo);
+  background: #265269;
+}
+
+.of-home-bussola .of-gallery {
+  margin-block: 1.45rem;
+  overflow: hidden;
+  border: 1px solid #759ba8;
+  border-radius: var(--bt-raggio);
+  box-shadow: var(--home-riflesso), var(--bt-ombra);
+}
+.of-home-bussola .of-gallery-slide figcaption {
+  background: linear-gradient(150deg, #224658, #061f2e);
+  box-shadow: var(--home-riflesso), var(--bt-ombra-piccola);
+}
+.of-home-bussola .of-gallery-controls {
+  background: var(--home-vetro);
+  box-shadow: var(--home-riflesso);
+}
+.of-home-bussola .of-gallery button {
+  background: linear-gradient(180deg, #244d64, #0c2d43);
+  color: var(--bt-testo);
+  box-shadow: var(--home-riflesso);
+  border-radius: .65rem;
+}
+.of-home-bussola .of-gallery button:hover { background: #2b5970; }
+.of-home-bussola .of-gallery button:focus-visible { outline-offset: 2px; }
+
+.of-home-bussola .of-event-band {
+  background: linear-gradient(105deg, #173d3e, #113347 54%, #0a283c);
+  border-top: 1px solid var(--of-rule);
+  box-shadow: var(--home-riflesso);
+}
+.of-home-bussola .of-event-band strong,
+.of-home-bussola .of-story a { color: var(--bt-lime-chiaro); }
+.of-home-bussola .of-zone {
+  background: radial-gradient(95% 122% at 8% 0%, #1b4857, var(--bt-palco) 65%, var(--bt-palco-scuro));
+}
+.of-home-bussola .of-warm {
+  background: radial-gradient(135% 130% at 75% 0%, #23464f, #102d3b 55%, #092438);
+}
+.of-home-bussola .of-night {
+  background: linear-gradient(130deg, #153f4a, var(--bt-palco-scuro) 85%);
+}
+.of-home-bussola .of-story { border-top-color: #77b5a5; }
+.of-home-bussola .of-course-list a,
+.of-home-bussola .of-directory details {
+  color: var(--bt-testo);
+  background: var(--home-vetro);
+  border-color: #6b94a5;
+  box-shadow: var(--home-riflesso), var(--bt-ombra-piccola);
+  border-radius: .9rem;
+}
+.of-home-bussola .of-course-list a {
+  border-top-color: var(--course-color, var(--bt-lime));
+}
+.of-home-bussola .of-course-list a:hover {
+  background: linear-gradient(150deg, #2b566a, #12394d);
+  box-shadow: var(--home-riflesso), 0 0 0 1px #8cbdc8;
+}
+.of-home-bussola .of-course-list small { color: var(--bt-lime-chiaro); }
+
+@media (max-width: 44em) {
+  .of-home-bussola .of-gallery { margin: 0 var(--of-gutter) 1rem; border-radius: 1rem; }
+}
