@@ -23,7 +23,7 @@ window.BussolaPalco=(()=>{
   function results(qs){
     const direction=BussolaPalcoCore.suggestCourses(qs,data.courses,answers),names=direction.selected.map(name);
     let message;
-    if(!names.length)message=direction.reason==='few'?'Le risposte sono ancora poche per suggerire un punto di partenza. Puoi rispondere ad altre domande oppure esplorare i cinque indirizzi.':'Le tue scelte toccano interessi diversi. Nessun indirizzo ritorna più degli altri: puoi confrontare le materie e provare le attività.';
+    if(!names.length)message=direction.reason==='few'?'Le risposte sono ancora poche per suggerire un punto di partenza. Puoi rispondere ad altre domande oppure esplorare gli indirizzi e l’articolazione SIA.':'Le tue scelte toccano interessi diversi. Nessun indirizzo ritorna più degli altri: puoi confrontare le materie e provare le attività.';
     else if(direction.reason==='tentative')message=`Per ora c’è un primo indizio verso ${join(names)}. Ecco le risposte che fanno emergere questi collegamenti.`;
     else if(direction.reason==='mixed')message=`Le tue scelte vanno in più direzioni: ${join(names)}. Puoi confrontarle partendo dalle ragioni e dalle materie.`;
     else message=`Dalle tue risposte ${names.length===1?'emerge soprattutto':'emergono'} ${join(names)}. Ecco da dove potresti iniziare.`;

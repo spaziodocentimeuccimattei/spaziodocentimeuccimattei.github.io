@@ -120,7 +120,7 @@ export function intro(p,{mission,completed}){
  const m=M.newMission();
  return `<section class="bt-schermo cat-intro" data-corso="cat">
   <div class="cat-intro__testo">
-   <p class="bt-occhiello bt-occhiello--corso">CAT 4+2 · Costruzioni, Ambiente e Territorio</p>
+   <p class="bt-occhiello bt-occhiello--corso">CAT · Liceo tecnologico per le costruzioni, l’ambiente e il territorio</p><p class="bt-nota">Attività del progetto CAT 4+2.</p>
    <h1 class="bt-titolo" id="stageTitle" tabindex="-1">Pilota il drone. Cambia l’<em>edificio</em>.</h1>
    <p class="bt-frase">Trova dove l’edificio perde calore, poi scegli come sistemarlo.</p>
    <p class="bt-nota cat-quattropiudue">4+2: diploma in 4 anni, poi 2 anni facoltativi di ITS Academy (specializzazione tecnica dopo il diploma).</p>

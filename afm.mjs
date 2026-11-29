@@ -4,7 +4,7 @@ import {setupParticipantCertificate} from './bussola-attestato-alunno.mjs?v=2026
 import {setupStudioRemote} from './bussola-studio-remote.mjs?v=20261115-riordino';
 import {restore,remoteProject} from './afm-records.mjs?v=20261115-riordino';
 import {mostraIngresso} from './bussola-ingresso-comune.mjs?v=20261115-riordino';
-import {mostraFinale} from './bussola-finale-comune.mjs?v=20261120-chiudi';
+import {mostraFinale} from './bussola-finale-comune.mjs?v=20261129-diciture';
 import {scintilla} from './bussola-effetti.mjs?v=20261115-riordino';
 import {iniziaMenu} from './bussola-menu.mjs?v=20261115-riordino';
 const COURSE='afm';
@@ -219,7 +219,7 @@ function intro(){
  const label=p.started?'Riprendi':'Inizia';
  return `<section class="bt-schermo afm-intro" data-corso="afm">
   <div class="afm-intro__testo">
-   <p class="bt-occhiello bt-occhiello--corso">AFM · Amministrazione, Finanza e Marketing</p>
+   <p class="bt-occhiello bt-occhiello--corso">AFM · Liceo tecnologico per l’amministrazione, la finanza e il marketing</p>
    <h1 class="bt-titolo" id="stageTitle" tabindex="-1">Lancia la tua <em>idea</em>.</h1>
    <p class="bt-frase">In AFM impari a trasformare un’idea in un piano di attività.</p>
   </div>

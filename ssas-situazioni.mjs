@@ -2,7 +2,7 @@ import {sharedParticipant,rememberParticipant} from './bussola-identita.mjs?v=20
 import {setupExperienceNavigation} from './bussola-navigazione.mjs?v=20261018-flow';
 import {materialExamples,materialCheck,LAB_TITLES,SSAS_LEGAMI,TRE_COSE,PASSAGGIO} from './ssas-situazioni-revisione.mjs?v=20261115-riordino';
 import {mostraIngresso} from './bussola-ingresso-comune.mjs?v=20261115-riordino';
-import {mostraFinale} from './bussola-finale-comune.mjs?v=20261120-chiudi';
+import {mostraFinale} from './bussola-finale-comune.mjs?v=20261129-diciture';
 import {scintilla,interruttoreSuono} from './bussola-effetti.mjs?v=20261115-riordino';
 import {readEntryState} from './ssas-situazioni-entry-core.mjs?v=20261018-ingresso';
 import {sceneImage,entranceImage} from './ssas-illustrazioni.mjs?v=20261012-scene';
@@ -191,7 +191,7 @@ function intro(){
  const start=btn(label,e=>{if(entered){resume();return;}classUI.begin(e.currentTarget);},'bt-pulsante bt-pulsante--grande tm-start');
  start.id='ssasStart';
  const art=node('div',null,'tm-intro-art');art.append(entranceImage(),node('span','Tocca a te!','tm-bollino'));
- s.append(node('p','SSAS · Servizi per la Sanità e l’Assistenza Sociale','bt-occhiello bt-occhiello--corso'),title,node('p',line,'bt-frase'),art,start,feedback);
+ s.append(node('p','SSAS · Liceo professionale per i servizi per la sanità e l’assistenza sociale','bt-occhiello bt-occhiello--corso'),title,node('p',line,'bt-frase'),art,start,feedback);
  if(started)s.append(btn('Inizia da capo',()=>$('newProject').click(),'bt-link tm-class-start')); // un'altra persona sullo stesso dispositivo: riparte subito, come nelle altre prove
  mount.append(s);
 }

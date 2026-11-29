@@ -3,9 +3,9 @@ import { OPEN_DAY, OPEN_DAY_LUOGO, OPEN_DAY_LOCANDINA, prossimiOpenDay } from '.
 // «Il prossimo passo»: alla fine di ogni percorso la scuola resta raggiungibile.
 // I recapiti arrivano soltanto da data/contatti.json; nulla del lavoro viene inviato.
 const NAMES = {
-  afm: 'Amministrazione, Finanza e Marketing', sia: 'Sistemi Informativi Aziendali',
-  turismo: 'Turismo', ssas: 'Servizi per la Sanità e l’Assistenza Sociale',
-  cat: 'Costruzioni, Ambiente e Territorio',
+  afm: 'Liceo tecnologico per l’amministrazione, la finanza e il marketing', sia: 'Sistemi informativi aziendali · articolazione AFM',
+  turismo: 'Liceo tecnologico per il turismo e i beni culturali e ambientali', ssas: 'Liceo professionale per i servizi per la sanità e l’assistenza sociale',
+  cat: 'Liceo tecnologico per le costruzioni, l’ambiente e il territorio',
 };
 const VIDEO_LABELS = { afm: 'AFM', sia: 'SIA', turismo: 'Turismo', ssas: 'SSAS', cat: 'CAT 4+2' };
 export const COURSE_VIDEO_NOTICE = 'Alla fine del percorso potrai guardare il video di questo indirizzo e quelli degli altri corsi.';
@@ -74,7 +74,7 @@ function courseVideoLink(course, featured = false) {
   if (!featured) cover.loading = 'lazy';
   const label = VIDEO_LABELS[course];
   const caption = node('span', null, 'course-video-caption');
-  if (featured) caption.append(node('strong', course === 'cat' ? `${NAMES.cat} (CAT 4+2)` : NAMES[course]));
+  if (featured) caption.append(node('strong', course === 'cat' ? `${NAMES.cat} · Video del progetto 4+2` : NAMES[course]));
   const action = node('span', null, 'course-video-action');
   const play = node('span', '▶');
   play.setAttribute('aria-hidden', 'true');

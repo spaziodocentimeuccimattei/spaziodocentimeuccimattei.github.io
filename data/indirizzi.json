@@ -4,7 +4,7 @@
     {
       "id": "afm",
       "code": "AFM",
-      "name": "Amministrazione, Finanza e Marketing",
+      "name": "Liceo tecnologico per l’amministrazione, la finanza e il marketing",
       "face": "Che cosa serve per realizzare un’idea? Come si organizzano risorse e attività?",
       "learn": "Economia, diritto, informatica e lingue aiutano a leggere dati, costi, organizzazioni e decisioni.",
       "destination": "Puoi proseguire negli studi universitari o nei percorsi degli Istituti Tecnologici Superiori (ITS Academy), oppure cercare opportunità in attività amministrative e aziendali. Mansioni e requisiti dipendono dal ruolo.",
@@ -29,7 +29,7 @@
     {
       "id": "sia",
       "code": "SIA",
-      "name": "Sistemi Informativi Aziendali",
+      "name": "Sistemi informativi aziendali · articolazione AFM",
       "face": "Come si organizzano le informazioni? Quale strumento digitale può rendere più semplice un’attività?",
       "learn": "Informatica ed economia si incontrano nel lavoro su dati, programmi e processi aziendali.",
       "destination": "Puoi continuare con studi universitari o ITS Academy, oppure esplorare attività legate a sistemi informativi e processi aziendali. Gli incarichi specifici richiedono competenze e requisiti propri.",
@@ -53,7 +53,7 @@
     {
       "id": "turismo",
       "code": "TUR",
-      "name": "Turismo",
+      "name": "Liceo tecnologico per il turismo e i beni culturali e ambientali",
       "face": "Come si prepara un’esperienza di visita? Come si racconta un luogo a persone con lingue e interessi diversi?",
       "learn": "Lingue, geografia, arte e territorio, diritto e discipline turistiche aiutano a progettare e comunicare esperienze di accoglienza.",
       "destination": "Puoi proseguire con università o ITS Academy, oppure esplorare attività di accoglienza, organizzazione e servizi turistici. Per alcune professioni occorrono ulteriori titoli o abilitazioni.",
@@ -77,7 +77,7 @@
     {
       "id": "ssas",
       "code": "SSAS",
-      "name": "Servizi per la Sanità e l’Assistenza Sociale",
+      "name": "Liceo professionale per i servizi per la sanità e l’assistenza sociale",
       "face": "Quali bisogni si possono osservare in una situazione? Come si progetta un’attività che favorisca benessere e partecipazione?",
       "learn": "Metodologie operative, psicologia, scienze umane, igiene e diritto aiutano a comprendere persone e contesti e a progettare attività.",
       "destination": "Puoi continuare negli studi universitari o in altri percorsi formativi, oppure esplorare attività nei servizi sociali e sociosanitari secondo i requisiti previsti. Il diploma non attribuisce automaticamente qualifiche come OSS, infermiere o assistente sociale.",
@@ -101,7 +101,7 @@
     {
       "id": "cat",
       "code": "CAT",
-      "name": "Costruzioni, Ambiente e Territorio · 4+2",
+      "name": "Liceo tecnologico per le costruzioni, l’ambiente e il territorio",
       "face": "Come rilevi un fabbricato con strumenti digitali? Come scegli gli interventi per ridurre le dispersioni di calore?",
       "learn": "Il progetto quadriennale collega rilievo e geomatica, progettazione, costruzioni e impianti, estimo e sicurezza a sostenibilità e strumenti digitali, compreso il BIM.",
       "destination": "Diploma CAT in quattro anni, con lo stesso valore legale del corrispondente diploma quinquennale. Dopo scegli: ITS Academy per una specializzazione tecnica superiore (il +2 è facoltativo), università o lavoro. Il progetto indica il raccordo con ITS Academy Energia Sardegna e Home & Building Manager 4.0, per l’efficienza energetica nell’edilizia sostenibile. Per la libera professione di geometra occorrono la formazione o il tirocinio richiesti, l’abilitazione e l’iscrizione all’albo secondo i requisiti vigenti. Avvio e iscrizioni vanno verificati con la scuola.",

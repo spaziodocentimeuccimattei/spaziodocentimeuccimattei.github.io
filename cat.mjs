@@ -1,7 +1,7 @@
 import {isMission,MISSION_LABS,phaseReady,savedCatProjects,startNewMission,restoreCatArchive} from './cat-missione-core.mjs?v=20261029-missione';
-import * as P from './cat-percorso.mjs?v=20261115-riordino';
+import * as P from './cat-percorso.mjs?v=20261129-diciture';
 import {mostraIngresso} from './bussola-ingresso-comune.mjs?v=20261115-riordino';
-import {mostraFinale} from './bussola-finale-comune.mjs?v=20261120-chiudi';
+import {mostraFinale} from './bussola-finale-comune.mjs?v=20261129-diciture';
 import {scintilla} from './bussola-effetti.mjs?v=20261115-riordino';
 import {iniziaMenu} from './bussola-menu.mjs?v=20261115-riordino';
 import {BUILDING_LABS,isBuilding} from './cat-edificio-core.mjs?v=20261028-edificio';
@@ -9,7 +9,7 @@ import {buildingContent,buildingAction,buildingCards,buildingHero} from './cat-e
 import {setupExperienceNavigation} from './bussola-navigazione.mjs?v=20261018-flow';
 import {classEntry,setupClass} from './bussola-classe.mjs?v=20261115-riordino';
 import {setupParticipantCertificate} from './bussola-attestato-alunno.mjs?v=20261115-riordino';
-import {mountNextStep} from './bussola-prossimo-passo.mjs?v=20261115-riordino';
+import {mountNextStep} from './bussola-prossimo-passo.mjs?v=20261129-diciture';
 import {setupCatRemote} from './cat-remote.mjs?v=20261115-riordino';
 import {FORMAT,STORE as BASE_STORE,FOUR_LABS,labsFor,stagesFor,isFour,ENERGY_DATA,ENERGY_CONTROLS,energySignature,energyResult,testEnergy,AREAS,VIEWS,ZONES,ROOFS,FLOORS,OBSERVATIONS,HYPOTHESES,PHASES,find,createProject,dimensions,inBounds,layoutValid,place,surveySignature,composeSurvey,layoutSignature,testLayout,buildSignature,testWeather,heritageSignature,compareHeritage,estimate,planSignature,testPlan,latest,ready,completed,advance,invalidate,context,addNote,validProject} from './cat-core.mjs?v=20261029-missione';
 import {esc,viewDrawing,planBoard,construction,heritage,heroDrawing} from './cat-visuals.mjs?v=20261029-missione';

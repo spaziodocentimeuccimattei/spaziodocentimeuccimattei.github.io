@@ -9,7 +9,7 @@ import {setupParticipantCertificate} from './bussola-attestato-alunno.mjs?v=2026
 import {setupStudioRemote} from './bussola-studio-remote.mjs?v=20261115-riordino';
 import {restore,remoteProject} from './sia-records.mjs?v=20261115-riordino';
 import {mostraIngresso} from './bussola-ingresso-comune.mjs?v=20261115-riordino';
-import {mostraFinale} from './bussola-finale-comune.mjs?v=20261120-chiudi';
+import {mostraFinale} from './bussola-finale-comune.mjs?v=20261129-diciture';
 import {scintilla} from './bussola-effetti.mjs?v=20261115-riordino';
 import {iniziaMenu} from './bussola-menu.mjs?v=20261115-riordino';
 import {STORE as BASE_STORE,LABS,PROCESS,FIELDS,BLOCKS,ROLES,find,createProject,processRun,processSignature,handoffRun,records,query,programSignature,runProgram,uiSignature,runUI,accessSignature,runAccess,currentRuns,ready,completed,advance,context,addNote,validProject,invalidate} from './sia-core.mjs?v=20261115-riordino';
@@ -231,7 +231,7 @@ function intro(){
  const label=p.started?'Riprendi':'Inizia';
  return `<section class="bt-schermo sia-intro" data-corso="sia">
   <div class="sia-intro__testo">
-   <p class="bt-occhiello bt-occhiello--corso">SIA · Sistemi Informativi Aziendali</p>
+   <p class="bt-occhiello bt-occhiello--corso">SIA · Sistemi informativi aziendali · articolazione AFM</p>
    <h1 class="bt-titolo" id="stageTitle" tabindex="-1">Costruisci un’app che <em>funziona</em>.</h1>
    <p class="bt-frase">In SIA impari a creare programmi per aziende e servizi.</p>
   </div>

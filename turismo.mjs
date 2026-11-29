@@ -4,7 +4,7 @@ import {setupParticipantCertificate} from './bussola-attestato-alunno.mjs?v=2026
 import {setupTourismRemote} from './turismo-remote.mjs?v=20261115-riordino';
 import {rememberParticipant} from './bussola-identita.mjs?v=20261019-monitor';
 import {mostraIngresso} from './bussola-ingresso-comune.mjs?v=20261115-riordino';
-import {mostraFinale} from './bussola-finale-comune.mjs?v=20261120-chiudi';
+import {mostraFinale} from './bussola-finale-comune.mjs?v=20261129-diciture';
 import {scintilla} from './bussola-effetti.mjs?v=20261115-riordino';
 import {iniziaMenu} from './bussola-menu.mjs?v=20261115-riordino';
 import {KEY as BASE_KEY,LABS,PLACES,QUESTIONS,WELCOMES,PLANS,RAIN,SERVICES,TERMS,TONES,createProject,restore,choose,canAdvance,next,complete,costs} from './turismo-core.mjs?v=20261115-riordino';
@@ -213,7 +213,7 @@ function intro(){
  const label=p.started?'Riprendi':'Inizia';
  return `<section class="bt-schermo tur-intro" data-corso="turismo">
   <div class="tur-intro__testo">
-   <p class="bt-occhiello bt-occhiello--corso">TUR · Turismo</p>
+   <p class="bt-occhiello bt-occhiello--corso">Turismo · Liceo tecnologico per il turismo e i beni culturali e ambientali</p>
    <h1 class="bt-titolo" id="stageTitle" tabindex="-1">Crea una visita da <em>ricordare</em>.</h1>
    <p class="bt-frase">In Turismo impari a progettare visite per persone diverse.</p>
   </div>

@@ -2,7 +2,7 @@ import { freshState, readState, clearState, sanitizeState, suggestCourses, valid
 import { el, button, link, storage, persist as persistLocal, loadData, focusHeading } from './bussola-ui.mjs?v=20261115-riordino';
 import {questionnaireRemote} from './bussola-questionario-remote.mjs?v=20261112';
 import { activityDestination as rawDestination } from './bussola-navigazione.mjs?v=20261019-accessi';
-import { openDayCard } from './bussola-prossimo-passo.mjs?v=20261115-riordino';
+import { openDayCard } from './bussola-prossimo-passo.mjs?v=20261129-diciture';
 import { esplosione, scintilla } from './bussola-effetti.mjs?v=20261115-riordino';
 
 // Riordino del 14/11/2026: un titolo, una frase, un'azione per schermo.
