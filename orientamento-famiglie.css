@@ -65,6 +65,8 @@
 .of-hero .of-eyebrow { color: #d5f3e5; }
 .of-lead { font-size: clamp(1.06rem, 1.8vw, 1.27rem); max-width: 54ch; margin: 1.05rem 0 0; }
 .of-hero .of-lead { color: #e7f0f3; }
+.of-hero-links { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem 1rem; margin-top: .55rem; }
+.of-hero-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
 .of-gallery { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; }
 .of-gallery-stage { position: relative; min-height: 21rem; overflow: hidden; background: var(--of-blue); }
 .of-gallery-slide { position: absolute; inset: 0; margin: 0; }
