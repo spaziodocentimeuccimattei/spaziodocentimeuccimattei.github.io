@@ -48,3 +48,20 @@ body:not(.explore) .console #counter{display:inline-block;width:250px;text-align
   }
   .sound-panel{width:min(360px,calc(100vw - 20px));max-height:calc(100dvh - 180px);overflow:auto}
 }
+
+.console :is(#index-button, #next) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+}
+.console #next {
+  color: #092b43;
+  background: linear-gradient(#e0ffac, #a8ec58);
+  border-color: #d8ffa4;
+}
+.console .console-label { font-size: .85em; }
+@media (max-width: 520px) and (orientation: portrait) {
+  .console .console-label { display: none; }
+}

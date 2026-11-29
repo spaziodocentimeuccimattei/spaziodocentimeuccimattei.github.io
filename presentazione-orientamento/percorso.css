@@ -17,7 +17,7 @@
 .ia-vote button[aria-pressed=true]{outline:4px solid var(--navy);outline-offset:3px}
 .ia-reveal{background:#fff;border-left:7px solid var(--pink);padding:18px 22px;display:grid;gap:8px;animation:ia-in .4s both}
 .ia-reveal strong{font-size:29px;letter-spacing:-.03em}.ia-reveal p{font-size:22px;line-height:1.4}
-.ia-chat-note{font-size:15px;color:#6b8290;text-align:center}
+.ia-chat-note{font-size:15px;color:#415b6b;text-align:center}
 
 /* IA · tre domande alla scuola */
 .ia-school h2{font-size:76px}.ia-school h2 span{color:#006b43}
@@ -27,7 +27,7 @@
 .ia-q:nth-child(2) small{color:#2c8f7c}.ia-q:nth-child(3) small{color:var(--pink)}
 .ia-q h3{font-size:44px;line-height:1.1}
 .ia-q p{font-size:23px;line-height:1.38;color:#2d4f63}.ia-q p b{color:var(--navy)}
-.ia-q p span{display:block;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a8f99;margin-bottom:4px}
+.ia-q p span{display:block;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#415b6b;margin-bottom:4px}
 
 /* Materie di indirizzo, sempre visibili */
 .course-question{font-size:64px;margin:10px 0 22px}

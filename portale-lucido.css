@@ -1,0 +1,253 @@
+/* Superfici e azioni comuni al portale, dalla tavolozza della Bussola. */
+.portale-lucido {
+  --of-font: var(--bt-carattere);
+  --of-page: #f5f8f7;
+  --of-tint: #e9f1f1;
+  --portal-stage: radial-gradient(120% 110% at 53% -15%, var(--bt-palco-chiaro), var(--bt-palco) 58%, var(--bt-palco-scuro));
+  --portal-glass: linear-gradient(155deg, #285368, #103247 56%, #082438);
+  --portal-reflection: inset 0 1px 0 rgb(255 255 255 / 24%);
+  --portal-green: linear-gradient(180deg, #e0ffac, #c9f981 50%, var(--bt-lime-chiaro));
+  --portal-green-hover: linear-gradient(180deg, #edffc9, #c9f981);
+  --portal-green-shadow: var(--portal-reflection), 0 3px 0 var(--bt-lime-scuro), 0 8px 18px rgb(119 206 25 / 20%);
+}
+
+.portale-lucido :is(.of-header, .site-header) {
+  color: var(--bt-testo);
+  background: linear-gradient(180deg, #0a2638, var(--bt-fascia));
+  border-bottom: 3px solid var(--bt-lime);
+  border-image: none;
+}
+.portale-lucido :is(.of-header a, .site-brand-name) { color: var(--bt-testo); }
+.portale-lucido :is(.of-brand small, .of-nav a:hover, .of-nav a[aria-current], .site-brand-place) {
+  color: var(--bt-lime-chiaro);
+}
+.portale-lucido .of-brand img { border-radius: 25%; }
+.portale-lucido .of-nav { border-color: rgb(177 222 231 / 30%); }
+.portale-lucido :is(.of-header .of-enrol, .of-header .of-menu-toggle, .site-header .page-nav a) {
+  color: var(--bt-testo);
+  background: var(--portal-glass);
+  border: 1px solid #84afbf;
+  border-radius: .75rem;
+  box-shadow: var(--portal-reflection);
+}
+.portale-lucido :is(.of-header .of-enrol, .of-header .of-menu-toggle, .site-header .page-nav a):hover {
+  background: #29546a;
+}
+.portale-lucido :is(.of-header, .site-header, .of-page-head, .study-hero, .course-dock, .of-night) :focus-visible {
+  outline: 3px solid var(--bt-lime-chiaro);
+  outline-offset: 3px;
+}
+.portale-lucido .of-footer { background: var(--bt-fascia); }
+
+.portale-lucido :is(.of-page-head, .study-hero, .territory-hero, .support-hero, .commission-hero) {
+  --of-link: var(--bt-lime-chiaro);
+  color: var(--bt-testo);
+  background: var(--portal-stage);
+}
+.portale-lucido :is(.of-page-head, .study-hero) h1 em { color: var(--bt-lime-chiaro); font-style: normal; }
+.portale-lucido .of-page-head .of-lead { color: var(--bt-testo-tenue); }
+.portale-lucido .of-page-head .of-split { align-items: center; }
+.portale-lucido .of-page-head figure img {
+  border-radius: var(--bt-raggio);
+  box-shadow: var(--bt-ombra-piccola);
+}
+.portale-lucido .of-school-hero figure img { min-height: 10rem; object-fit: cover; }
+.portale-lucido .of-page-head figcaption { color: var(--bt-testo-tenue); }
+.portale-lucido .of-page-head .of-event-list { --of-rule: #567b8e; }
+.portale-lucido .of-status {
+  --of-link: #0b6048;
+  color: var(--bt-inchiostro);
+  background: #eef6ee;
+  border-left-color: #75ab42;
+  border-radius: 0 .8rem .8rem 0;
+}
+
+.portale-lucido :is(a, button).of-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 48px;
+  max-width: 100%;
+  line-height: 1.28;
+  border-radius: .8rem;
+  color: var(--bt-testo);
+  background: var(--portal-glass);
+  border-color: #245367;
+  box-shadow: var(--portal-reflection), 0 4px 10px rgb(8 36 56 / 18%);
+  text-decoration: none;
+}
+.portale-lucido :is(a, button).of-button:hover {
+  color: var(--bt-testo);
+  background: #28536b;
+}
+.portale-lucido :is(a, button).of-button.of-secondary {
+  color: var(--bt-inchiostro);
+  background: linear-gradient(#fff, #e6f0f2);
+  border-color: #7b9aa9;
+  box-shadow: var(--portal-reflection);
+}
+.portale-lucido :is(a, button).of-button.of-secondary:hover { background: #d3e7ed; }
+
+.portale-lucido :is(.of-page-head, .study-hero, .of-night, .course-invitation, .evening-section, .bussola-entry) a.of-button {
+  color: var(--bt-su-lime);
+  background: var(--portal-green);
+  border-color: #d8ffa4;
+  box-shadow: var(--portal-green-shadow);
+}
+.portale-lucido :is(.of-page-head, .study-hero, .of-night, .course-invitation, .evening-section, .bussola-entry) a.of-button:hover {
+  color: var(--bt-su-lime);
+  background: var(--portal-green-hover);
+}
+.portale-lucido :is(.of-page-head, .study-hero, .course-invitation, .evening-section) a.of-button.of-secondary {
+  color: var(--bt-testo);
+  background: var(--portal-glass);
+  border-color: #8ab0c0;
+  box-shadow: var(--portal-reflection);
+}
+.portale-lucido :is(.of-page-head, .study-hero, .course-invitation, .evening-section) a.of-button.of-secondary:hover {
+  color: var(--bt-testo);
+  background: #28536b;
+}
+.portale-lucido .of-actions { gap: .75rem; }
+.portale-lucido .of-visit-hero figure { margin-inline: auto; width: min(100%, 18rem); }
+.portale-lucido .of-visit-hero figcaption { margin-top: .85rem; }
+
+.portale-lucido .of-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--bt-inchiostro);
+  min-height: 50px;
+  padding: .65rem 0;
+  list-style: none;
+}
+.portale-lucido .of-disclosure > summary::-webkit-details-marker { display: none; }
+.portale-lucido .of-disclosure > summary::after {
+  content: "";
+  flex: 0 0 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid #9aafb1;
+  background: linear-gradient(#123c57, #123c57) center / .7rem 2px no-repeat,
+              linear-gradient(#123c57, #123c57) center / 2px .7rem no-repeat,
+              linear-gradient(#fff, #e5eeec);
+}
+.portale-lucido .of-disclosure[open] > summary::after { background-size: .7rem 2px, 0 0, auto; }
+.portale-lucido .of-disclosure > summary:hover { color: #075838; }
+.portale-lucido .of-disclosure > summary:hover::after { background-color: #dcebe6; border-color: #427b69; }
+
+.portale-lucido .study-hero .hero-copy h1 { text-wrap: balance; }
+.portale-lucido .study-hero .offer-note { background: var(--portal-glass); box-shadow: var(--portal-reflection); }
+.portale-lucido .offer-note a { min-height: 44px; }
+.portale-lucido .offer-note a span { text-decoration: underline; text-underline-offset: .2em; }
+.portale-lucido .study-page .course-dock { background: var(--bt-fascia); border-color: #53788a; }
+.portale-lucido .study-page .course-dock a { border-color: #a5c1ce; background: #f2f7fa; }
+.portale-lucido .study-page :target { scroll-margin-top: 8rem; }
+.portale-lucido .study-page .of-compare,
+.portale-lucido .study-page .study-card { border-radius: var(--bt-raggio); }
+.portale-lucido .study-page .bussola-entry {
+  color: var(--bt-testo);
+  background: var(--portal-glass);
+  border-color: #557c8e;
+  box-shadow: var(--portal-reflection);
+}
+.portale-lucido .study-page .bussola-entry :is(h2, p, p a) { color: var(--bt-testo); }
+.portale-lucido .study-page .bussola-entry :is(.entry-art, .explore-kicker) { color: var(--bt-lime-chiaro); }
+.portale-lucido .study-page .bussola-entry :focus-visible { outline-color: var(--bt-lime-chiaro); }
+.portale-lucido .study-page .of-course-actions .of-secondary { border-color: #7b9aa9; }
+.portale-lucido .study-page .course-exploration { background: #f3f7f7; }
+.portale-lucido .study-page .course-contact {
+  min-height: 48px;
+  border: 1px solid #95afbe;
+  border-radius: .8rem;
+  background: linear-gradient(#fff, #e8f0f2);
+}
+.portale-lucido .study-page .course-contact:hover { background: #d3e7ed; }
+.portale-lucido .study-page .course-contact strong { color: var(--bt-inchiostro); }
+
+.portale-lucido .bussola-apertura .bussola-link-piccoli {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin: .35rem 0 .85rem;
+}
+.portale-lucido .bussola-apertura .bt-pulsante--secondario { min-height: 48px; }
+.portale-lucido .missioni-scheda {
+  background: radial-gradient(120% 120% at 35% 0%, var(--bt-palco-chiaro), var(--bt-palco) 62%, var(--bt-palco-scuro));
+  box-shadow: var(--portal-reflection), var(--bt-ombra-piccola);
+}
+
+@media (max-width: 44em) {
+  .portale-lucido .of-page-head .of-actions { align-items: stretch; }
+  .portale-lucido .of-page-head .of-actions .of-button { flex: 1 1 12rem; }
+  .portale-lucido .of-page-head .of-split { gap: 1.75rem; }
+}
+@media print {
+  .portale-lucido :is(.of-header, .site-header, .of-footer) { display: none; }
+  .portale-lucido :is(.of-page-head, .study-hero, .of-night, .bussola-entry, .course-invitation, .evening-section),
+  .portale-lucido .study-page .bussola-entry :is(h2, p, p a) { color: #102e42; background: #fff; box-shadow: none; }
+  .portale-lucido :is(.of-page-head, .study-hero) :is(h1, h1 em, p, a) { color: #102e42; }
+}
+
+/* Il colore mette in evidenza l’entrata e le azioni operative. */
+.portale-lucido .site-header::after { content: none; }
+.portale-lucido :is(.territory-hero, .support-hero, .commission-hero)::after { content: none; }
+.portale-lucido :is(.hero-jumps, .hero-actions, .hero-resource-links) a {
+  min-height: 48px;
+  font-size: .96rem;
+  background: var(--portal-glass);
+  border-color: #8ab0c0;
+  box-shadow: var(--portal-reflection);
+}
+.portale-lucido :is(.hero-jumps, .hero-actions, .hero-resource-links) a:hover { background: #28536b; }
+.portale-lucido :is(.hero-jumps, .hero-actions) a:first-child,
+.portale-lucido .hero-resource-links a.primary {
+  color: var(--bt-su-lime);
+  background: var(--portal-green);
+  border-color: #d8ffa4;
+  box-shadow: var(--portal-green-shadow);
+}
+.portale-lucido :is(.hero-jumps, .hero-actions) a:first-child:hover,
+.portale-lucido .hero-resource-links a.primary:hover { background: var(--portal-green-hover); }
+.portale-lucido .hero-actions strong { font-size: 1.02rem; }
+.portale-lucido :is(.territory-hero, .support-hero, .commission-hero) :focus-visible {
+  outline: 3px solid var(--bt-lime-chiaro);
+  outline-offset: 3px;
+}
+.portale-lucido :is(.password-row button, #teacherLoginForm button[type="submit"], .cockpit-btn.primary) {
+  min-height: 48px;
+  color: var(--bt-testo);
+  background: var(--portal-glass);
+  border-color: #245367;
+  box-shadow: var(--portal-reflection);
+}
+.portale-lucido :is(.password-row button, #teacherLoginForm button[type="submit"], .cockpit-btn.primary):hover:not(:disabled) {
+  background: #28536b;
+}
+.portale-lucido .manage-tools > summary {
+  min-height: 44px;
+  border-color: #7b9aa9;
+  background: linear-gradient(#fff, #e6f0f2);
+}
+.portale-lucido .cockpit {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+.portale-lucido .cockpit-school { min-height: 44px; }
+.portale-lucido #teacherHeader {
+  color: var(--bt-testo);
+  background: linear-gradient(180deg, #0a2638, var(--bt-fascia));
+  border-bottom: 3px solid var(--bt-lime);
+}
+.portale-lucido #teacherHeader a { color: var(--bt-lime-chiaro); }
+.portale-lucido #teacherHeader :focus-visible { outline: 3px solid var(--bt-lime-chiaro); }
+.portale-lucido #teacherLogin {
+  border-top: 4px solid var(--bt-lime);
+  border-radius: var(--bt-raggio);
+  box-shadow: 0 12px 30px rgb(8 36 56 / 10%);
+}
+.portale-lucido #teacherLogin summary { color: var(--bt-inchiostro); font-weight: 750; }

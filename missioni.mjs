@@ -216,8 +216,7 @@ async function initialize() {
       const card=el('li',null,'missioni-scheda'); card.dataset.corso=course.id; card.id=`prova-${course.id}`;
       const disc=el('div',null,'bt-disco'); const img=el('img'); img.src=`assets/attestati/${info.art}.svg`; img.alt=''; img.width=1080; img.height=500; disc.append(img);
       const full=course.name.replace(/\s*·\s*4\+2$/,''); const title=el('h2',name);
-      const go=link('Prova',personalDestination(activityDestination(location.href,course.id)),'bt-pulsante');
-      go.setAttribute('aria-label',`Prova ${full}`);
+      const go=link(`Prova ${name}`,personalDestination(activityDestination(location.href,course.id)),'bt-pulsante');
       card.append(disc,title);if(full!==name)card.append(el('p',full,'missioni-nome'));card.append(el('p',info.title),go);
       cards.append(card);
     }

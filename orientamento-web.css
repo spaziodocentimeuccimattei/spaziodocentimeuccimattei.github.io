@@ -101,7 +101,7 @@
 html:has(.study-layout.orientation-web) { scroll-behavior: auto; }
 .orientation-web .study-page { width: min(1180px, calc(100% - 48px)); }
 .orientation-web .study-hero { margin-top: 32px; padding: 40px; border: 1px solid var(--web-line); border-radius: 18px; background: #123c57; color: #fff; box-shadow: 0 14px 30px rgb(18 60 87 / 12%); }
-.orientation-web .study-hero::before { display: none; }
+.orientation-web .study-hero:not(.bt-raggi)::before { display: none; }
 .study-opening { display: grid; grid-template-columns: 1fr 210px; gap: 60px; align-items: center; }
 .orientation-web .study-hero .hero-copy { padding: 0; grid-column: auto; grid-row: auto; order: 0; }
 .orientation-web .study-hero .hero-copy .eyebrow { color: #c9f981; }

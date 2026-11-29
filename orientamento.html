@@ -21,8 +21,10 @@
   <link rel="apple-touch-icon" href="assets/icona-180.png">
   <link rel="stylesheet" href="portal.css?v=20261009-home">
   <link rel="stylesheet" href="orientamento-modulo.css?v=20260928-1">
+  <link rel="stylesheet" href="bussola-tema.css?v=20261115-riordino">
+  <link rel="stylesheet" href="portale-lucido.css?v=20261129-sezioni">
 </head>
-<body>
+<body class="portale-lucido">
   <header class="site-header">
     <a class="site-brand" href="index.html" aria-label="IIS Meucci - Mattei | Decimomannu · Torna alla pagina iniziale">
       <span class="site-logo"><img src="assets/logo-meucci-mattei-decimomannu.jpeg" width="886" height="886" alt=""></span><span class="site-brand-copy"><span class="site-brand-name">IIS Meucci - Mattei</span><span class="site-brand-place">Decimomannu</span></span>
@@ -34,14 +36,14 @@
   </header>
 
   <main class="orientation-main">
-    <section class="orientation-hero">
+    <section class="orientation-hero commission-hero bt-raggi">
       <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Torna alla pagina iniziale</a>
       <p class="eyebrow">Area docenti · Accesso riservato</p>
       <h1>Commissione<br>Orientamento</h1>
       <p class="orientation-lead">Lo spazio di lavoro riservato ai componenti della Commissione per consultare i materiali interni e coordinare le attività.</p>
       <div class="hero-resource-links">
-        <a class="supporter-page-link primary" href="una-scuola-da-vivere.html">Disponibilità, proposte e attività <span aria-hidden="true">→</span></a>
-        <a class="supporter-page-link" href="territorio.html">Territori e scuole da incontrare <span aria-hidden="true">→</span></a>
+        <a class="supporter-page-link primary" href="una-scuola-da-vivere.html">Apri il calendario delle scuole <span aria-hidden="true">→</span></a>
+        <a class="supporter-page-link" href="territorio.html">Esplora territori e scuole <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -55,7 +57,7 @@
           <label for="orientationPassword">Password</label>
           <div class="password-row">
             <input id="orientationPassword" name="password" type="password" autocomplete="current-password" required>
-            <button type="submit">Accedi</button>
+            <button type="submit">Entra nella Commissione</button>
           </div>
           <p class="access-message" id="accessMessage" role="status" aria-live="polite"></p>
         </form>
@@ -67,8 +69,8 @@
           <div class="workspace-session"><span class="role-badge" id="roleBadge"></span><button class="logout-button" id="logoutButton" type="button">Esci</button></div>
         </div>
 
-        <p id="managementLink" hidden><a class="orientation-button" href="gestione.html">Gestione orientamento: date, scuole fatte e da fare, attività dei docenti →</a></p>
-        <p><a class="orientation-button" href="bussola-docenti.html">Classi e lavori della Bussola →</a></p>
+        <p id="managementLink" hidden><a class="orientation-button" href="gestione.html">Apri la gestione di date e visite →</a></p>
+        <p><a class="orientation-button" href="bussola-docenti.html">Apri classi e lavori della Bussola →</a></p>
         <p class="workspace-intro">La lettura del territorio è ora disponibile nella pagina pubblica <a href="territorio.html">Territori e scuole da incontrare</a>. Qui restano i documenti destinati al lavoro interno della Commissione.</p>
         <div class="documents-heading"><p class="step">Archivio interno</p><h3>Documenti condivisi</h3></div>
         <div class="resource-grid" id="resourceGrid"></div>

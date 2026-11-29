@@ -10,8 +10,10 @@
   <link rel="stylesheet" href="orientamento-modulo.css?v=20260925-1">
   <link rel="stylesheet" href="gestione.css?v=20261123-fatte">
   <link rel="stylesheet" href="bussola-gestione.css?v=20261014-leggibilita">
+  <link rel="stylesheet" href="bussola-tema.css?v=20261115-riordino">
+  <link rel="stylesheet" href="portale-lucido.css?v=20261129-sezioni">
 </head>
-<body class="gestione-page">
+<body class="gestione-page portale-lucido">
   <a class="manage-skip" href="#gestioneMain">Vai al contenuto</a>
   <header class="site-header">
     <a class="site-brand" href="index.html" aria-label="IIS Meucci - Mattei | Decimomannu · Torna alla pagina iniziale">
@@ -37,7 +39,7 @@
           <label for="managePassword">Password personale</label>
           <div class="password-row">
             <input id="managePassword" name="password" type="password" autocomplete="current-password" required>
-            <button type="submit" disabled>Accedi</button>
+            <button type="submit" disabled>Entra in Gestione</button>
           </div>
           <p class="access-message" id="accessMessage" role="status" aria-live="polite"></p>
           <div class="commission-links" id="commissionLinks" hidden>
@@ -58,7 +60,7 @@
         <nav class="manage-nav" aria-label="Gestione orientamento">
           <button type="button" data-tab="panoramica" hidden>← Tutte le visite</button>
           <details id="otherTools" class="manage-tools">
-            <summary>Altri strumenti</summary>
+            <summary>Apri gli strumenti di gestione</summary>
             <div>
               <button type="button" id="newActivity" disabled>Aggiungi un’attività senza data in agenda</button>
               <button type="button" data-tab="datePassate">Modifica date passate</button>

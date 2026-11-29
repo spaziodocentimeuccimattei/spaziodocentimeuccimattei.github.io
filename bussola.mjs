@@ -164,7 +164,7 @@ function smallLinks() {
   return row;
 }
 
-// Risultato: solo il nome dell'indirizzo (fino a tre a pari merito) che «esplode», con «Prova» e «Perché?».
+// Risultato: fino a tre indirizzi, con un accesso diretto alla prova e al motivo del suggerimento.
 function renderResults() {
   hidePanels(); results.hidden = false;
   const direction = suggestCourses(situations, courses, state.answers);
@@ -199,8 +199,7 @@ function renderResults() {
     const name = el('h3', shortName(course), 'bt-titolo');
     const full = el('p', fullName(course), 'bussola-nome-intero');
     const actions = el('div', null, 'bt-azioni');
-    const prova = link('Prova', destination(location.href, course.id), 'bt-pulsante bt-pulsante--grande');
-    prova.setAttribute('aria-label', `Prova ${fullName(course)}`);
+    const prova = link(`Prova ${shortName(course)}`, destination(location.href, course.id), 'bt-pulsante bt-pulsante--grande');
     const perche = button('Perché?', () => renderWhy(selected, course.id), 'bt-pulsante bt-pulsante--secondario');
     perche.setAttribute('aria-label', `Perché ${shortName(course)}?`);
     actions.append(prova, perche);

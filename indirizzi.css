@@ -22,7 +22,7 @@
 
 /* Apertura: offerta e accessi rapidi accanto a cinque ambiti visivi. */
 .study-hero { min-height: 0; margin-top: 24px; padding: clamp(26px, 3.4vw, 44px); border-radius: 32px; background: #123c57; box-shadow: 0 16px 42px rgb(18 60 87 / 10%); }
-.study-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 90% 10%, rgb(88 187 169 / 16%), transparent 60%); pointer-events: none; }
+.study-hero:not(.bt-raggi)::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 90% 10%, rgb(88 187 169 / 16%), transparent 60%); pointer-events: none; }
 .study-hero .back-link { min-height: 44px; margin: 0 0 24px; padding: 7px 14px; border: 1px solid rgb(255 255 255 / 40%); border-radius: 999px; color: #fff; background: transparent; font-size: .95rem; }
 .study-hero .back-link:hover { color: #123c57; border-color: #fff; background: #fff; }
 .hero-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: 40px; align-items: center; }

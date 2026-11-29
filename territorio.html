@@ -21,8 +21,10 @@
   <link rel="apple-touch-icon" href="assets/icona-180.png">
   <link rel="stylesheet" href="portal.css?v=20261009-home">
   <link rel="stylesheet" href="territorio.css?v=20261009-stile">
+  <link rel="stylesheet" href="bussola-tema.css?v=20261115-riordino">
+  <link rel="stylesheet" href="portale-lucido.css?v=20261129-sezioni">
 </head>
-<body>
+<body class="portale-lucido">
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
   <header class="site-header">
     <a class="site-brand" href="index.html" aria-label="IIS Meucci - Mattei | Decimomannu · Torna alla pagina iniziale">
@@ -35,16 +37,16 @@
   </header>
 
   <main class="territory-main" id="contenuto">
-    <section class="territory-hero" aria-labelledby="page-title">
+    <section class="territory-hero bt-raggi" aria-labelledby="page-title">
       <div class="territory-hero-copy">
         <a class="back-link" href="una-scuola-da-vivere.html"><span aria-hidden="true">←</span> Torna a Una scuola da vivere</a>
         <p class="eyebrow">Orientamento 2026/27 · Lettura del territorio</p>
         <h1 id="page-title">Territori e scuole<br><span>da incontrare</span></h1>
         <p class="hero-lead">Una guida per preparare le visite: mostra dove si trovano le scuole dell’elenco operativo e quanti ragazzi di 12 anni risiedono nei comuni osservati.</p>
         <nav class="hero-jumps" aria-label="Vai a una sezione">
-          <a href="#mappa">Esplora la mappa</a>
-          <a href="#scuole-territorio">Leggi scuole e comuni</a>
-          <a href="#andamento">Guarda l’andamento</a>
+          <a href="#mappa">Apri la mappa dei comuni</a>
+          <a href="#scuole-territorio">Trova scuole e comuni</a>
+          <a href="#andamento">Vedi l’andamento demografico</a>
         </nav>
       </div>
       <div class="territory-hero-facts" aria-label="Dati principali">
@@ -81,7 +83,7 @@
             <button type="button" data-map-filter="focus" aria-pressed="false">Provenienza · 776</button>
             <button type="button" data-map-filter="other" aria-pressed="false">Altri · 526</button>
           </div>
-          <svg id="catchmentMap" class="map-canvas" viewBox="0 0 560 520" role="img" aria-labelledby="map-svg-title map-svg-desc">
+          <svg id="catchmentMap" class="map-canvas" viewBox="0 0 560 520" role="group" aria-labelledby="map-svg-title" aria-describedby="map-svg-desc">
             <title id="map-svg-title">Mappa schematica dei 19 comuni</title>
             <desc id="map-svg-desc">Seleziona un comune per leggere il numero di residenti di 12 anni, l’andamento delle coorti e le scuole associate.</desc>
           </svg>
