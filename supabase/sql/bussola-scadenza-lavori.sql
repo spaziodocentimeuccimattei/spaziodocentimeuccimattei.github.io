@@ -22,7 +22,7 @@
 begin;
 do $do$
 declare
- ultimo_giorno constant text:='SEGNAPOSTO-DA-CONFERMARE';   -- <<< QUI VA LA DATA nel formato AAAA-MM-GG, cioè anno-mese-giorno
+ ultimo_giorno constant text:='2027-02-28';   -- <<< QUI VA LA DATA nel formato AAAA-MM-GG, cioè anno-mese-giorno
  giorno date;
 begin
  if ultimo_giorno !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then
