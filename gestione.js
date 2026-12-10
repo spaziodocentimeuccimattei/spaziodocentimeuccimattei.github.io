@@ -1,4 +1,6 @@
 import {compareAppointments,italyToday as today} from './scuole-calendario.mjs?v=20261116-agenda';
+import { installaFeedbackBussola } from './gestione-feedback-bussola.mjs?v=20261210';
+
 const managementParams=new URLSearchParams(location.search);
 if(location.hash==='#bussola'&&managementParams.get('strumenti')!=='bussola'){
   const destination=new URL('bussola-docenti.html',location.href);
@@ -9,6 +11,7 @@ if(location.hash==='#bussola'&&managementParams.get('strumenti')!=='bussola'){
 const testing = ['localhost', '127.0.0.1'].includes(location.hostname) && managementParams.has('prova');
 if (testing) document.body.dataset.bussolaTest = 'true';
 const API_URL = testing ? '/__test/orientamento' : 'https://ruplzgcnheddmqqdephp.supabase.co/functions/v1/orientamento';
+const FEEDBACK_API = testing ? API_URL : 'https://ruplzgcnheddmqqdephp.supabase.co/functions/v1/bussola-feedback-report';
 const SESSION_KEY = 'mattei-gestione-session';
 
 const passwordForm = document.getElementById('passwordForm');
@@ -18,6 +21,7 @@ const workspacePanel = document.getElementById('workspacePanel');
 const accessMessage = document.getElementById('accessMessage');
 const globalMessage = document.getElementById('globalMessage');
 const refreshButton = document.getElementById('refreshButton');
+const feedbackBussola = installaFeedbackBussola({ api, onAuthError: (error) => handleError(error, accessMessage) });
 const activityForm = document.getElementById('activityForm');
 const activityType = document.getElementById('activityType');
 const activitySchool = document.getElementById('activitySchool');
@@ -73,10 +77,11 @@ function timeRange(item) {
   return start && end ? `${start}–${end}` : start ? `dalle ${start}` : end ? `fino alle ${end}` : '';
 }
 
-async function api(action, payload = {}) {
+async function api(action, payload = {}, signal) {
   const headers = { 'Content-Type': 'application/json' };
   if (sessionToken) headers['x-orientamento-session'] = sessionToken;
-  const response = await fetch(API_URL, { method: 'POST', headers, body: JSON.stringify({ action, ...payload }) });
+  const endpoint = action === 'list_bussola_feedback' ? FEEDBACK_API : API_URL;
+  const response = await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify({ action, ...payload }), signal });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {
     const error = new Error(result.error || 'Operazione non riuscita.');
@@ -111,7 +116,7 @@ function showWorkspace() {
 }
 
 // Ogni sezione ha il suo indirizzo, così si può tenere nei preferiti (#bussola resta quello storico).
-const SECTION_HASHES = { panoramica: 'calendario-scuole', calendario: 'date', confermare: 'da-verificare', candidature: 'disponibilita', proposte: 'mattinee', scuole: 'scuole-visite', attivita: 'registro', bussola: 'classi-bussola', excel: 'excel', datePassate: 'date-passate' };
+const SECTION_HASHES = { panoramica: 'calendario-scuole', calendario: 'date', confermare: 'da-verificare', candidature: 'disponibilita', proposte: 'mattinee', scuole: 'scuole-visite', attivita: 'registro', bussola: 'classi-bussola', feedback: 'feedback-open-day', excel: 'excel', datePassate: 'date-passate' };
 function sectionFromHash() {
   const hash = location.hash.slice(1);
   if (hash === 'bussola') return 'bussola';
@@ -129,6 +134,7 @@ function showSection(key, { focus = false, scroll = true } = {}) {
   if (key === 'attivita') completed.open = true;
   const target = key === 'confermare' ? document.getElementById('pendingSection') : key === 'attivita' ? completed.querySelector('summary') : selected;
   if (!workspacePanel.hidden) history.replaceState(null, '', `#${SECTION_HASHES[key]}`);
+  if (key === 'feedback' && !workspacePanel.hidden) feedbackBussola.apri();
   if (focus) target.focus({preventScroll:true});
   if (scroll) target.scrollIntoView({block:'start',behavior:'instant'});
 }
@@ -154,6 +160,7 @@ function resetSession() {
   if (activityEditor.open) activityEditor.close();
   if (schoolSheet.open) schoolSheet.close();
   sessionStorage.removeItem(SESSION_KEY);
+  feedbackBussola.pulisci();
   document.dispatchEvent(new CustomEvent('bussola-gestione-uscita'));
   workspacePanel.hidden = true;
   loginPanel.hidden = false;

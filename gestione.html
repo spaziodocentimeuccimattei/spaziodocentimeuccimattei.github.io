@@ -8,7 +8,7 @@
   <title>Gestione orientamento | IIS Meucci - Mattei | Decimomannu</title>
   <link rel="stylesheet" href="portal.css?v=20261009-home">
   <link rel="stylesheet" href="orientamento-modulo.css?v=20260925-1">
-  <link rel="stylesheet" href="gestione.css?v=20261123-fatte">
+  <link rel="stylesheet" href="gestione.css?v=20261210-feedback">
   <link rel="stylesheet" href="bussola-gestione.css?v=20261014-leggibilita">
   <link rel="stylesheet" href="bussola-tema.css?v=20261115-riordino">
   <link rel="stylesheet" href="portale-lucido.css?v=20261129-pagine-lucide">
@@ -59,6 +59,7 @@
         <p id="globalMessage" class="global-message" role="status" aria-live="polite"></p>
         <nav class="manage-nav" aria-label="Gestione orientamento">
           <button type="button" data-tab="panoramica" hidden>← Tutte le visite</button>
+          <button type="button" data-tab="feedback">Feedback Open Day</button>
           <details id="otherTools" class="manage-tools">
             <summary>Apri gli strumenti di gestione</summary>
             <div>
@@ -146,6 +147,30 @@
         <section class="tab-panel" data-panel="datePassate" tabindex="-1" hidden>
           <h2 class="panel-title">Date passate in agenda</h2>
           <ul class="agenda-list visit-list" id="pastAppointments"></ul>
+        </section>
+
+        <section class="tab-panel" data-panel="feedback" tabindex="-1" aria-labelledby="feedbackBussolaTitle" hidden>
+          <h2 class="panel-title" id="feedbackBussolaTitle">Feedback Open Day</h2>
+          <p class="panel-help">Risposte anonime raccolte alla fine delle prove della Bussola.</p>
+          <form id="feedbackBussolaForm" class="activity-form feedback-bussola-form">
+            <label>Dal <input name="dal" type="date"></label>
+            <label>Al <input name="al" type="date"></label>
+            <label>Prova<select name="attivita">
+              <option value="">Tutte</option><option value="afm">AFM</option><option value="sia">SIA</option>
+              <option value="turismo">Turismo</option><option value="ssas">SSAS</option><option value="cat">CAT</option>
+            </select></label>
+            <label>Visita in sede<select name="visita">
+              <option value="">Tutte le risposte</option><option value="si">Sì</option>
+              <option value="no">No</option><option value="non_indicata">Non indicata</option>
+            </select></label>
+            <div class="export-buttons">
+              <button type="submit" class="act neutral">Aggiorna riepilogo</button>
+              <button type="button" class="act neutral" id="feedbackBussolaCsv" disabled>Scarica risposte CSV</button>
+              <button type="button" class="act neutral" id="feedbackBussolaSummaryCsv" disabled>Scarica riepilogo CSV</button>
+            </div>
+          </form>
+          <p class="global-message" id="feedbackBussolaStatus" role="status" aria-live="polite"></p>
+          <div class="feedback-bussola-results" id="feedbackBussolaResults"></div>
         </section>
 
         <section class="tab-panel" data-panel="excel" tabindex="-1" hidden>
@@ -298,7 +323,7 @@
     <p>IIS Meucci - Mattei | Decimomannu</p>
     <p>Area riservata alla Funzione Strumentale per l’orientamento.</p>
   </footer>
-  <script type="module" src="gestione.js?v=20261123-ordine"></script>
+  <script type="module" src="gestione.js?v=20261210-feedback"></script>
 <script type="module" src="bussola-gestione.mjs?v=20261115-riordino"></script>
 </body>
 </html>

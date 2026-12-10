@@ -419,3 +419,11 @@
 .participants-field textarea { width:100%; padding:8px 10px; border:1px solid #b9cbd1; border-radius:9px; font:inherit; font-size:.9rem; color:#163e56; resize:vertical; }
 .participants-message { color:#123c57; font-weight:700; }
 @media (max-width:650px) { .participants { grid-template-columns:1fr; } }
+.feedback-bussola-form .export-buttons { grid-column: 1 / -1; }
+.feedback-bussola-results { display: grid; gap: .75rem; min-width: 0; }
+.feedback-bussola-results h3, .feedback-bussola-results p { margin: .35rem 0 0; }
+.feedback-bussola-results summary { cursor: pointer; }
+.feedback-bussola-table { overflow-x: auto; margin: .25rem 0 .6rem; }
+.feedback-bussola-table table { width: 100%; border-collapse: collapse; font-size: .92rem; color: #163e56; }
+.feedback-bussola-table th, .feedback-bussola-table td { min-width: 7ch; padding: .65rem .75rem; border-bottom: 1px solid #e3ebee; text-align: left; vertical-align: top; }
+.feedback-bussola-table thead th { background: #f1f5f6; color: #304e62; }
