@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>La scuola che stiamo costruendo · Meucci – Mattei</title>
+<style>/* Identità visiva della Bussola, IIS Meucci–Mattei · Decimomannu */
+:root {
+  color-scheme:dark;
+  --ink:#f7fcff;
+  --deep:#041a29;
+  --soft:#c9dce6;
+  --paper:#09283b;
+  --line:#426278;
+  --accent:#c9f981;
+  --lime:#77ce19;
+  --mint:#174350;
+  --nav:#061c2a;
+  --focus:#edffb2;
+  --inter:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bussola-depth:radial-gradient(120% 90% at 50% 0%,#1d4858 0%,#06253c 46%,#041929 100%);
+  --bussola-rays:repeating-conic-gradient(from 13deg at 50% 0%,transparent 0deg 12deg,rgba(132,219,66,.23) 12deg 15deg,transparent 15deg 23deg);
+  --bussola-glass:linear-gradient(155deg,rgba(193,235,255,.16),rgba(78,141,170,.07) 39%,rgba(4,24,39,.33) 86%);
+  --bussola-glass-border:rgba(193,229,249,.30);
+  --bussola-glass-shadow:inset 0 1px 0 rgba(245,253,255,.14),0 15px 40px rgba(0,0,0,.24);
+  --bussola-shine:linear-gradient(180deg,rgba(255,255,255,.39),rgba(255,255,255,.07) 32%,transparent 36%,rgba(0,0,0,.14));
+  --bussola-raised:inset 0 1px 0 rgba(255,255,255,.6),0 4px 0 #3b7d00,0 11px 26px rgba(119,206,25,.32);
+  --route-color:#85c140;
+  --route-light:#b5ed83;
+  --route-glow:#1e4423;
+  --route-deep:#0c211a;
+  --route-shadow:#3c7410;
+  --route-ink:#0a2a14;
+}
+[data-course="afm"] { --route-color:#006949; --route-light:#78e1b4; --route-glow:#07372e; --route-deep:#02181c; --route-shadow:#004a33; --route-ink:#fff; }
+[data-course="sia"] { --route-color:#0ea7a5; --route-light:#77e9e9; --route-glow:#0f4046; --route-deep:#061f25; --route-shadow:#0a6665; --route-ink:#03252a; }
+[data-course="turismo"] { --route-color:#d89e18; --route-light:#ffcf70; --route-glow:#3a2e12; --route-deep:#17140c; --route-shadow:#7d5800; --route-ink:#1f1500; }
+[data-course="ssas"] { --route-color:#db0a5a; --route-light:#ff86b3; --route-glow:#3d1436; --route-deep:#170e1e; --route-shadow:#9c0540; --route-ink:#fff; }
+
+:root {
+  font-family:var(--inter);
+  color:var(--ink); background:var(--deep); font-synthesis:none;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; min-height:100vh; min-height:100dvh; display:grid; grid-template-rows:1fr auto; }
+a { color:inherit; }
+button { font:inherit; cursor:pointer; }
+button:disabled { opacity:.38; cursor:default; }
+:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.deck { width:min(100%, calc((100vh - 54px) * 1.7778), 1700px); width:min(100%, calc((100dvh - 54px) * 1.7778), 1700px); align-self:center; justify-self:center; container-type:inline-size; }
+.slide { position:relative; isolation:isolate; display:flex; flex-direction:column; gap:1.75cqw; aspect-ratio:16/9; overflow:auto; padding:3.25cqw 4.5cqw; background:var(--bussola-depth); --text:2cqw; font-size:var(--text); line-height:1.33; }
+.slide::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:var(--bussola-rays); opacity:.45; mask-image:linear-gradient(#000 0%,rgba(0,0,0,.55) 27%,transparent 77%); }
+.slide header { flex:none; }
+.slide[data-course] { background:radial-gradient(110% 100% at 77% 6%,var(--route-glow),var(--deep) 78%); }
+.slide[data-course] .chapter { color:var(--route-light); }
+.chapter { margin:0 0 .72cqw; color:var(--accent); font-weight:750; font-size:1.19cqw; letter-spacing:.13em; text-transform:uppercase; }
+h1,h2,h3,p,dl,dd,figure { margin:0; }
+.slide h2 { font-size:5.25cqw; line-height:1.01; font-weight:830; letter-spacing:-.051em; max-width:98%; text-wrap:balance; }
+.slide h2:focus, .slide h1:focus { outline:none; }
+.lead { margin-top:.85cqw; color:var(--soft); font-size:2.22cqw; line-height:1.25; max-width:95%; }
+.body { min-height:0; }
+.split { display:grid; grid-template-columns:1.15fr 1fr; gap:3.4cqw; align-items:start; }
+.split > * { min-width:0; }
+.rows > div { border-top:1px solid var(--line); padding:.75cqw 0; }
+.rows > div:last-child { padding-bottom:.28cqw; }
+.rows dt { font-weight:730; line-height:1.25; }
+.rows dd { margin-top:.23cqw; color:var(--soft); }
+.foot { padding:.64cqw .9cqw; margin-top:.9cqw; border-left:.28cqw solid var(--lime); background:rgba(168,222,102,.13); font-weight:610; font-size:1.28cqw; line-height:1.3; }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:.65cqw 1.35cqw; margin-top:1.05cqw; }
+.action { color:var(--accent); font-weight:720; text-underline-offset:.2em; font-size:1.38cqw; }
+.action:hover { text-decoration-thickness:2px; }
+.video-button { display:inline-flex; gap:.55cqw; align-items:center; border:0; border-radius:1em; padding:.68cqw 1.05cqw; color:#0b2f47; background:var(--bussola-shine),var(--accent); box-shadow:var(--bussola-raised); font-weight:690; font-size:1.38cqw; }
+.video-button:hover { background-color:#e0ffaa; }
+.video-button small { font-size:.86em; color:#194332; margin-left:.2cqw; }
+.play-icon { font-size:.78em; }
+.photo { display:flex; flex-direction:column; }
+.photo-frame { overflow:hidden; background:var(--bussola-glass),var(--paper); border:1px solid var(--bussola-glass-border); border-radius:1.55cqw; box-shadow:var(--bussola-glass-shadow); aspect-ratio:1.55; }
+.photo-frame img, .photo-open { width:100%; height:100%; display:block; }
+.photo-frame img { object-fit:cover; color:var(--soft); font-size:1rem; text-align:center; }
+.photo-open { padding:0; border:0; background:transparent; }
+.photo-open:focus-visible { outline-offset:-4px; }
+.photo figcaption { margin-top:.48cqw; font-size:1.18cqw; line-height:1.25; color:var(--soft); }
+.cover { padding:0; background:radial-gradient(88% 110% at 76% 32%,#24596a,#092c40 43%,#051b2c 73%); }
+.cover::before { opacity:.64; background:repeating-conic-gradient(from 13deg at 78% 47%,transparent 0deg 12deg,rgba(132,219,66,.22) 12deg 15deg,transparent 15deg 24deg); mask-image:linear-gradient(90deg,transparent 19%,#000 85%); }
+.cover-content { position:absolute; inset:0; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:4.7cqw 5.1cqw; z-index:1; }
+.brand { display:flex; align-items:center; gap:1cqw; margin-bottom:4.1cqw; font-weight:740; font-size:1.5cqw; line-height:1.28; }
+.brand img { width:4.15cqw; height:4.15cqw; object-fit:contain; background:white; padding:.35cqw; border-radius:.9cqw; }
+.brand span { font-size:1.26cqw; font-weight:700; color:var(--accent); }
+.cover .chapter { color:#e0efed; }
+.cover h1 { font-size:6.16cqw; line-height:.97; font-weight:850; letter-spacing:-.058em; }
+.cover h1 span { color:var(--accent); }
+.cover .lead { color:var(--soft); max-width:44%; margin-top:1.15cqw; font-size:2cqw; }
+.cover-actions { display:flex; flex-wrap:wrap; gap:.68cqw; margin-top:1.55cqw; }
+.cover-start { display:inline-flex; gap:.5em; align-items:center; min-height:3.55cqw; border:1px solid var(--accent); border-radius:.95cqw; padding:.64cqw 1.08cqw; background:var(--bussola-shine),var(--accent); color:#0b2f47; box-shadow:var(--bussola-raised); text-decoration:none; font-size:1.42cqw; font-weight:850; }
+.cover-start:hover { background-color:#e0ffaa; }
+.cover-silent { border-color:var(--bussola-glass-border); color:var(--ink); background:var(--bussola-glass); box-shadow:var(--bussola-glass-shadow); }
+.cover-silent:hover { background-color:rgba(203,238,255,.12); }
+.cover-art { position:absolute; top:10.3cqw; right:3.2cqw; width:36.4cqw; aspect-ratio:1; border-radius:50%; border:1px solid rgba(201,249,129,.45); box-shadow:0 0 4.5cqw rgba(128,235,93,.25),0 0 0 1.6cqw rgba(161,226,121,.07),0 0 0 3.45cqw rgba(161,226,121,.05); background:radial-gradient(circle at 50% 37%,#285d6e,#061e2e 75%); }
+.compass-crop { position:absolute; inset:.5cqw; border-radius:50%; overflow:hidden; mask-image:radial-gradient(circle,#000 61%,rgba(0,0,0,.95) 68%,transparent 72%); }
+.compass-crop img { position:absolute; width:111cqw; max-width:none; height:auto; left:50%; top:-3.9cqw; transform:translateX(-50%); }
+.ai-demo { padding:1.12cqw 1.5cqw; background:var(--bussola-glass); border:1px solid var(--bussola-glass-border); border-left:.32cqw solid var(--lime); border-radius:1.35cqw; box-shadow:var(--bussola-glass-shadow); font-size:1.43cqw; }
+.ai-demo .caption { color:var(--accent); font-weight:750; font-size:1.08cqw; text-transform:uppercase; letter-spacing:.085em; margin-bottom:.72cqw; }
+.ai-demo p + p { margin-top:.65cqw; }
+.ai-demo strong { display:block; }
+.question { background:radial-gradient(95% 95% at 37% 0%,#285665,#0a2b3c 59%,#051b29 100%); color:var(--ink); justify-content:center; gap:2.1cqw; }
+.question .chapter { color:var(--accent); }
+.question h2 { font-size:6.42cqw; max-width:98%; text-wrap:pretty; }
+.question .lead { max-width:88%; color:#e0ede4; font-size:2.35cqw; }
+#imparare { justify-content:flex-start; padding-top:25.5cqw; gap:.68cqw; background:#0a2b3c; }
+#imparare h2 { font-size:8.4cqw; line-height:.94; }
+#imparare h2 span { color:var(--accent); }
+#imparare .chapter { margin-bottom:.48cqw; }
+#imparare .lead { font-size:2.1cqw; }
+.opening-photo { position:absolute; z-index:-1; inset:0 0 auto; height:36cqw; mask-image:linear-gradient(#000 61%,transparent 100%); }
+.opening-photo img { width:100%; height:100%; object-fit:cover; object-position:center 44%; }
+#imparare .chapter { display:table; padding:.38cqw .65cqw; border-radius:.25cqw; background:#0a2b3c; }
+.question-body { display:grid; gap:1.25cqw; width:min(88%,83cqw); }
+.question-body .actions { margin-top:.22cqw; }
+.question .video-button { background:var(--bussola-shine),var(--accent); color:#0b2f47; }
+.question .video-button:hover { background-color:#e0ffaa; }
+.question .video-button small { color:#194332; }
+.choices { display:flex; flex-wrap:wrap; gap:.68cqw; }
+.choices button { min-height:4.2cqw; padding:.7cqw 1.16cqw; border:1px solid var(--bussola-glass-border); border-radius:999px; color:inherit; background:var(--bussola-shine),rgba(224,248,255,.105); box-shadow:var(--bussola-glass-shadow); font-size:1.83cqw; font-weight:690; line-height:1.2; text-align:left; }
+.choices button:hover { background-color:#264c61; }
+.question .choices button:hover { background-color:#264c61; }
+.choices button[aria-pressed="true"], .question .choices button[aria-pressed="true"] { background:var(--bussola-shine),var(--accent); color:#0b2f47; border-color:var(--accent); box-shadow:var(--bussola-raised); }
+.reveal { border-top:1px solid var(--line); padding:.66cqw 0; }
+.reveal summary { color:var(--accent); font-weight:720; cursor:pointer; }
+.reveal > p { margin:.42cqw 0 .1cqw; max-width:63ch; }
+.question .reveal { border-color:var(--line); }
+.question .reveal summary { color:var(--accent); }
+.question .reveal p { color:var(--ink); }
+.metric > div { display:grid; grid-template-columns:auto minmax(0,27ch); align-items:center; gap:1.42cqw; margin:.48cqw 0; }
+.metric strong { color:var(--accent); display:block; font-size:6cqw; line-height:1; letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
+.metric p { font-size:1.68cqw; }
+.ai-actions > .reveal { margin-top:1.1cqw; }
+.chat-answer { display:inline-block; font-size:2.82cqw; letter-spacing:-.045em; font-weight:760; line-height:1.1; margin:.27cqw 0; }
+.steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.1cqw; margin:.64cqw 0 1.1cqw; padding:0; list-style:none; }
+.steps li { position:relative; display:grid; align-content:center; min-height:5.8cqw; padding:.66cqw .7cqw; border-block:1px solid var(--line); font-size:2.2cqw; line-height:1.13; font-weight:790; }
+.steps li:not(:last-child)::after { content:'→'; position:absolute; right:-1.85cqw; top:50%; transform:translateY(-50%); color:var(--accent); font-size:1.7cqw; }
+.diagram > .steps li { min-height:8.5cqw; padding:1cqw; font-size:3.16cqw; }
+.diagram-lower { grid-template-columns:1.25fr .75fr; }
+.diagram-lower .photo-frame { height:13.9cqw; aspect-ratio:auto; }
+.project-spread { display:grid; grid-template-columns:.87fr 1.13fr; align-items:center; gap:3.6cqw; height:100%; }
+.project-spread > div { min-width:0; }
+.project h2 { font-size:6.8cqw; }
+.project .lead { font-size:2.65cqw; }
+.project .steps li { font-size:1.9cqw; min-height:4.45cqw; }
+.project .panels { display:grid; gap:.28cqw; margin-top:.94cqw; }
+.project .panels .reveal { padding:.35cqw 0; }
+.reveal-action { border:0; background:none; padding:0; text-align:left; text-decoration:underline; }
+.video-cover { position:relative; display:grid; min-width:0; }
+.video-cover .photo-frame { aspect-ratio:16/9; }
+.video-cover .video-button { position:absolute; top:46%; left:50%; transform:translate(-50%,-50%); white-space:nowrap; font-size:1.64cqw; }
+.course-head h2 { display:flex; align-items:center; gap:1.55cqw; font-size:3.1cqw; }
+.course-head h2 strong { color:var(--route-light); font-size:6.45cqw; line-height:1; }
+.course-head h2 span { max-width:63%; }
+.course-spread { grid-template-columns:1fr .95fr; align-items:start; }
+.course-prompt { font-size:3.04cqw; line-height:1.1; font-weight:760; letter-spacing:-.028em; }
+.course-spread .steps li { font-size:1.67cqw; min-height:4.4cqw; padding-inline:0; }
+.course-spread .course-details { margin-top:.73cqw; }
+.course-details,.course-spread .more-questions { font-size:1.43cqw; }
+.course-spread .more-questions { margin-top:.12cqw; }
+.equation { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.85cqw; margin:1.2cqw 0 .9cqw; }
+.equation > div { position:relative; padding:.6cqw .12cqw; border-block:1px solid var(--line); }
+.equation div[data-operator]::before { content:attr(data-operator); position:absolute; left:-1.3cqw; bottom:.67cqw; color:var(--accent); font-weight:800; }
+.equation dt { color:var(--soft); font-weight:660; font-size:1.27cqw; }
+.equation dd { font-size:2.55cqw; font-weight:790; white-space:nowrap; }
+.equation > div:last-child dd { color:var(--route-light); }
+.branches-body .rows { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.4cqw; margin-top:3.4cqw; }
+.branches-body .rows > div { position:relative; min-height:12.5cqw; padding:1.18cqw; border:1px solid var(--bussola-glass-border); border-radius:1cqw; background:var(--bussola-glass); box-shadow:var(--bussola-glass-shadow); }
+.branches-body .rows > div::before { content:'↓'; position:absolute; top:-2.75cqw; left:1.18cqw; color:var(--accent); font-size:1.9cqw; }
+.branches-body dt { font-size:2.75cqw; }
+.schedule .split > div > .rows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.12cqw; }
+.schedule .split > div > .rows dd { color:var(--accent); font-size:2.65cqw; font-weight:780; white-space:nowrap; }
+.schedule .split > div > .rows dt { font-size:1.47cqw; }
+.panels .reveal { padding:.64cqw 0; }
+.panels .reveal p { font-size:.93em; color:var(--soft); }
+.more-questions { margin-top:.85cqw; font-size:.85em; }
+.more-questions ul { margin:.5em 0 0; padding-left:1.2em; }
+.more-questions li + li { margin-top:.28em; }
+.source-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2cqw; }
+.source-list h3 { font-size:1.8cqw; }
+.source-list ul { padding-left:1.4cqw; margin:.85cqw 0; }
+.source-list li { margin:.4cqw 0; line-height:1.25; }
+#note-sources ul { padding-left:1.2em; }
+#note-sources a { font-size:.9rem; }
+.statement { background:radial-gradient(90% 95% at 40% 3%,#1b4755,#0b2b3e 48%,#051a2a); }
+.statement-body .rows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.12cqw 3.8cqw; }
+.statement-body .rows > div { padding-top:1.1cqw; }
+.statement-body .foot { display:table; }
+.course-list { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1cqw; padding:0; margin:0; list-style:none; }
+.course-list li { display:flex; border:1px solid rgba(225,247,252,.18); border-top:.35cqw solid var(--route-color); border-radius:1.65cqw; background:radial-gradient(120% 120% at 35% 0%,var(--route-glow),var(--route-deep) 62%,#061520); box-shadow:var(--bussola-glass-shadow); }
+.course-list a { width:100%; display:flex; flex-direction:column; align-items:center; text-align:center; gap:.55cqw; padding:.95cqw .68cqw 1.05cqw; border-radius:inherit; text-decoration:none; }
+.course-list a:hover,.course-list a:focus-visible { background:linear-gradient(160deg,rgba(230,250,255,.16),transparent 65%); }
+.course-emblem { display:grid; width:6.7cqw; aspect-ratio:1; place-items:center; border-radius:50%; margin-bottom:.12cqw; background:radial-gradient(circle at 40% 27%,var(--route-light),var(--route-color) 69%,var(--route-shadow)); box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 2cqw var(--route-glow); }
+.course-emblem img { width:91%; max-height:72%; object-fit:contain; }
+.courses { background:#f3f2eb; color:#0a2b3c; --soft:#174153; --accent:#145d33; --line:#b4c6c5; --focus:#34622f; }
+.courses .body { padding-top:1.2cqw; }
+.course-list li { color:#f7fcff; }
+.course-list strong { font-size:3.02cqw; line-height:1.05; }
+.course-question { font-size:1.63cqw; font-weight:680; line-height:1.18; padding:.23cqw 0 .43cqw; }
+.course-open { display:flex; justify-content:center; gap:.5em; align-items:center; width:85%; margin-top:auto; padding:.33cqw .4cqw; border-radius:999px; color:var(--route-ink); background:var(--bussola-shine),var(--route-color); box-shadow:inset 0 1px 0 rgba(255,255,255,.46),0 3px 0 var(--route-shadow); font-size:1.06cqw; font-weight:810; }
+.gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1cqw 1.75cqw; }
+.gallery .photo-frame { aspect-ratio:auto; height:11.2cqw; }
+.experiences .gallery .photo-frame { height:14.5cqw; }
+.experiences .rows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.75cqw; margin-top:1.25cqw; }
+.slide.gallery { display:flex; }
+.slide.gallery .actions { margin-top:-.6cqw; }
+.qr-split { grid-template-columns:1fr .38fr; }
+.qr { display:grid; justify-items:center; gap:.8cqw; }
+.qr img { width:12.4cqw; min-width:110px; background:white; padding:.6cqw; border:.24cqw solid var(--lime); border-radius:.84cqw; box-shadow:0 0 2.4cqw rgba(119,206,25,.24); }
+.controls { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; min-height:54px; padding:5px max(12px,env(safe-area-inset-right)) 5px max(12px,env(safe-area-inset-left)); color:var(--ink); background:linear-gradient(#0a2638,#031624); border-top:2px solid #5daa19; }
+.tool-group { display:flex; align-items:center; gap:8px; }
+.tool-group.end { justify-content:flex-end; }
+.controls button { border:1px solid #648498; background:var(--bussola-glass); color:inherit; padding:7px 10px; min-height:34px; border-radius:5px; font-size:.84rem; white-space:nowrap; }
+.controls button:hover:not(:disabled) { background-color:#1a4357; }
+.controls button[aria-pressed="true"] { color:#0b2f47; border-color:var(--accent); background:var(--bussola-shine),var(--accent); }
+#music-volume { width:clamp(42px,6vw,85px); accent-color:var(--accent); cursor:pointer; }
+.sound-status { position:fixed; z-index:6; bottom:62px; right:12px; max-width:calc(100vw - 24px); padding:9px 13px; border:1px solid var(--bussola-glass-border); border-radius:8px; background:var(--nav); color:var(--ink); font-size:.88rem; }
+.controls output { min-width:62px; text-align:center; font-size:.85rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dialog-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; border-bottom:1px solid var(--line); }
+.dialog-head h2 { font-size:clamp(1.05rem,3vw,1.5rem); }
+.dialog-head button { font-size:1.65rem; line-height:1; padding:3px 9px; color:var(--ink); background:transparent; border:1px solid var(--line); border-radius:4px; }
+dialog { width:min(740px,94vw); max-height:90dvh; padding:0; border:1px solid var(--line); border-radius:10px; background:var(--bussola-depth); color:var(--ink); box-shadow:0 24px 80px rgba(0,0,0,.48); }
+dialog::backdrop { background:rgba(6,23,30,.76); }
+.dialog-body { padding:18px 20px; }
+.dialog-body p { margin-top:.6em; line-height:1.5; }
+.dialog-body .hint,.source { font-size:.85rem; color:var(--soft); }
+.index-list { display:grid; grid-template-columns:1fr 1fr; gap:12px 22px; }
+.index-list h3 { font-size:1rem; color:var(--accent); }
+.index-list ul { margin:.3em 0; padding-left:1.1em; }
+.index-list li { margin:.23em 0; }
+.index-list a { text-underline-offset:.18em; }
+.source { margin:0 20px 14px; }
+#media-dialog { width:min(1050px,94vw); }
+#media-body video,#media-body img { display:block; margin-inline:auto; max-width:100%; max-height:65dvh; object-fit:contain; background:var(--deep); }
+#media-body video { width:100%; aspect-ratio:16/9; }
+#media-body a { color:var(--accent); }
+.no-script { position:fixed; bottom:10px; left:12px; padding:12px; background:white; color:#0b2f47; }
+@media (max-aspect-ratio:1/1),(max-width:680px) {
+  body { min-height:100dvh; }
+  .deck { width:100%; align-self:stretch; }
+  .slide { min-height:calc(100dvh - 54px); aspect-ratio:auto; gap:18px; padding:24px 20px; font-size:clamp(1rem,3.8cqw,1.25rem); overflow:visible; }
+  .chapter { font-size:.76rem; margin-bottom:7px; }
+  .slide h2 { font-size:clamp(2rem,7.8cqw,3.8rem); max-width:100%; }
+  .lead,.cover .lead { font-size:clamp(1.02rem,4.2cqw,1.5rem); margin-top:8px; max-width:100%; }
+  .split { grid-template-columns:1fr; gap:18px; }
+  .rows > div { padding:8px 0; }
+  .rows dd { margin-top:3px; }
+  .foot { font-size:.92em; padding:8px 10px; border-left-width:3px; margin-top:12px; }
+  .action,.video-button { font-size:.92em; }
+  .actions { gap:8px 14px; margin-top:12px; }
+  .video-button { padding:8px 10px; border-radius:4px; }
+  .photo figcaption { font-size:.86rem; margin-top:4px; }
+  .photo-frame { max-height:340px; }
+  .cover { padding:0; }
+  .cover-content { position:relative; min-height:0; justify-content:flex-start; padding:27px 22px 11px; }
+  .cover-art { position:relative; top:auto; right:auto; align-self:center; width:min(63vw,300px); margin:1.4rem 0 2.2rem; }
+  .compass-crop { inset:1.5%; }
+  .compass-crop img { width:305%; top:-11%; }
+  .cover::before { mask-image:linear-gradient(150deg,transparent 12%,#000); }
+  .cover-actions { gap:8px; margin-top:16px; }
+  .cover-start { min-height:42px; padding:8px 12px; font-size:.94rem; border-radius:9px; }
+  .cover .brand { margin-bottom:27px; gap:8px; font-size:1rem; }
+  .brand img { width:43px; height:43px; padding:4px; border-radius:4px; }
+  .brand span { font-size:.85rem; }
+  .cover h1 { max-width:min(100%,700px); font-size:clamp(2.35rem,9.3cqw,5rem); }
+  .ai-demo { padding:13px; font-size:.96em; }
+  .ai-demo .caption { font-size:.74rem; margin-bottom:5px; }
+  .ai-demo p + p { margin-top:8px; }
+  .question { justify-content:center; gap:18px; }
+  .question h2 { font-size:clamp(2.6rem,9cqw,5rem); max-width:100%; }
+  #imparare { padding-top:min(49cqw,37vh); gap:9px; }
+  #imparare h2 { font-size:clamp(3rem,11.9cqw,6rem); }
+  #imparare .chapter { margin-bottom:8px; padding:5px 8px; }
+  #imparare .lead { font-size:clamp(1.05rem,4.7cqw,1.43rem); }
+  .opening-photo { height:min(66cqw,47vh); }
+  .question .lead { max-width:100%; font-size:clamp(1.05rem,4.7cqw,1.7rem); }
+  .question-body { width:100%; gap:13px; }
+  .choices { gap:8px; }
+  .choices button { min-height:42px; padding:8px 11px; border-radius:5px; font-size:.9em; }
+  .reveal,.panels .reveal { padding:9px 0; }
+  .reveal p { margin-top:5px; }
+  .metric > div { gap:12px; margin:7px 0; }
+  .metric strong { font-size:clamp(2.5rem,10cqw,5rem); }
+  .metric p { font-size:.85em; }
+  .ai-actions > .reveal { margin-top:12px; }
+  .chat-answer { font-size:1.75rem; margin:4px 0; }
+  .steps { gap:10px; margin:4px 0 12px; }
+  .steps li,.project .steps li,.course-spread .steps li,.diagram > .steps li { min-height:58px; padding:5px 2px; font-size:clamp(.9rem,3.8cqw,1.26rem); }
+  .steps li:not(:last-child)::after { right:-9px; font-size:12px; }
+  .diagram-lower,.project-spread,.course-spread { grid-template-columns:1fr; gap:15px; }
+  .diagram-lower .photo-frame { height:clamp(130px,35cqw,260px); }
+  .project h2 { font-size:clamp(2.7rem,9cqw,4.3rem); }
+  .project .lead { font-size:clamp(1.08rem,4.9cqw,1.62rem); }
+  .project .panels { gap:3px; margin-top:9px; }
+  .project .panels .reveal { padding:8px 0; }
+  .video-cover .video-button { font-size:clamp(.8rem,3.7cqw,1.2rem); }
+  .course-head h2 { display:block; font-size:clamp(1.28rem,5cqw,2.4rem); }
+  .course-head h2 strong { display:block; font-size:clamp(2.9rem,11cqw,5.5rem); margin-bottom:5px; }
+  .course-prompt { font-size:clamp(1.3rem,5.4cqw,2rem); }
+  .course-details,.course-spread .more-questions { font-size:.92em; }
+  .equation { gap:13px; margin:12px 0; }
+  .equation > div { padding:5px 0; }
+  .equation div[data-operator]::before { left:-10px; bottom:6px; }
+  .equation dt,.schedule .split > div > .rows dt { font-size:.86rem; }
+  .equation dd,.schedule .split > div > .rows dd { font-size:clamp(1.25rem,5.5cqw,2rem); }
+  .branches-body .rows { grid-template-columns:1fr; margin-top:0; gap:9px; }
+  .branches-body .rows > div { min-height:0; padding:10px 12px; border-radius:9px; }
+  .branches-body .rows > div::before { content:none; }
+  .branches-body dt { font-size:1.28rem; }
+  .source-list { grid-template-columns:1fr; gap:14px; }
+  .source-list h3 { font-size:1.15rem; }
+  .source-list ul { padding-left:20px; margin:6px 0; }
+  .statement-body .rows,.experiences .rows { grid-template-columns:1fr; }
+  .course-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .course-list li { border-top-width:4px; border-radius:15px; }
+  .course-list a { gap:5px; padding:10px 8px; }
+  .course-emblem { width:65px; }
+  .course-list strong { font-size:1.28rem; }
+  .course-question,.course-open { font-size:.9rem; }
+  .course-open { padding:4px; }
+  .gallery { gap:10px 12px; }
+  .gallery .photo-frame,.experiences .gallery .photo-frame { height:clamp(95px,25cqw,200px); }
+  .qr img { width:140px; }
+  .controls { position:sticky; bottom:0; z-index:5; }
+  .controls button { padding:6px; }
+}
+@media (max-width:600px) {
+  #music-volume { display:none; }
+}
+@media (max-width:425px) {
+  .controls { grid-template-columns:1fr auto auto; gap:5px; padding-inline:5px; }
+  .controls button { font-size:.73rem; }
+  .tool-group { gap:4px; }
+  .controls output { min-width:36px; font-size:.72rem; }
+  #music-toggle span { display:none; }
+  .index-list { grid-template-columns:1fr; }
+}
+@page { size: 12in 6.75in; margin:0; }
+@media print {
+  :root { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  body { display:block; }
+  .deck { width:12in; max-width:none; }
+  .slide,.slide[hidden] { display:flex !important; height:6.75in; min-height:0; break-after:page; overflow:hidden; }
+  .slide:last-child { break-after:auto; }
+  .controls,dialog,.no-script,.cover-actions,.sound-status { display:none !important; }
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-label="Presentazione per le famiglie">
+<section class="slide cover" id="inizio" aria-labelledby="titolo-inizio"><header class="cover-content"><div class="brand"><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/logo.jpeg" alt="" decoding="async"><p>IIS Meucci – Mattei<br><span>Sede di Decimomannu</span></p></div><p class="chapter">Orientamento · Incontro con le famiglie</p><h1 tabindex="-1" id="titolo-inizio">La scuola che <br><span>stiamo costruendo</span></h1><p class="lead">Come si impara, come si cresce e come si sceglie un percorso dopo la terza media.</p><div class="cover-actions"><button class="cover-start" id="start-with-music" type="button">Inizia con musica <span aria-hidden="true">♫</span></button><a class="cover-start cover-silent" id="start-silent" href="#imparare">Inizia senza musica <span aria-hidden="true">→</span></a></div></header><div class="cover-art" aria-hidden="true"><div class="compass-crop"><img src="https://spaziodocentimeuccimattei.github.io/assets/video/bussola-orientamento-copertina.jpg" alt="" fetchpriority="high" decoding="async"></div></div><template class="speaker">Dopo il saluto, passate subito alla domanda «A cosa serve imparare?». La cornice della campagna parte dall’idea di scuola e la collega alle esperienze della sede. Per la plenaria, dopo la mappa degli indirizzi scegliete i profili da aprire in base all’interesse della sala.</template><template class="speaker-sources"><ul><li>Commissione Orientamento · Cornice metodologica della campagna</li><li>Commissione Orientamento · Registro degli studi e dei temi</li></ul></template></section>
+<section class="slide question" id="imparare" aria-labelledby="titolo-imparare" hidden><div class="opening-photo"><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/scuola.webp" alt="La sede di Decimomannu" decoding="async"></div><header><p class="chapter">Come si impara</p><h2 tabindex="-1" id="titolo-imparare">A cosa serve <br><span>imparare?</span></h2><p class="lead">Tra cinque anni, che cosa vorreste che sapesse fare in autonomia?</p></header><div class="body question-body"><details class="reveal"><summary>Dalle risposte alla scuola</summary><p>Capire una situazione, usare quello che si sa e spiegare le proprie scelte.</p></details></div><template class="speaker">Fate una pausa di dieci secondi e prendete due risposte. Se emerge «cavarsela», chiedete di immaginare una situazione precisa. Lotti e Orlandini offrono una cornice per collegare studio e problemi reali nel territorio. Passate alla prova con il chatbot mentre la domanda è ancora aperta.</template><template class="speaker-sources"><ul><li>Commissione Orientamento · Cornice metodologica della campagna</li><li><a class="action" href="https://oaj.fupress.net/index.php/formare/article/download/13574/11454/47060" target="_blank" rel="noopener">Lotti e Orlandini, 2022 · Apprendimento e collaborazione scuola-territorio <span aria-hidden="true">↗</span></a></li></ul></template></section>
+<section class="slide ai" id="ia" aria-labelledby="titolo-ia" hidden><header><p class="chapter">Come si impara</p><h2 tabindex="-1" id="titolo-ia">L’IA risponde in un secondo. Ci credete?</h2></header><div class="body split"><div class="ai-demo"><p class="caption">Esempio costruito per l’incontro</p><p><strong>Domanda al chatbot</strong>Quante ore dormono in media i tredicenni in Sardegna? Indica la fonte.</p><p><strong>Risposta del chatbot</strong><span class="chat-answer">6 ore e 12 minuti</span><br>Secondo l’indagine «Giovani e sonno 2021».</p></div><div class="ai-actions"><div class="choices" role="group" aria-label="Risposte da discutere"><button type="button" data-choice aria-pressed="false">Mi convince</button><button type="button" data-choice aria-pressed="false">Prima voglio una prova</button></div><details class="reveal"><summary>Apri la verifica</summary><p>La fonte e il dato sono inventati per l’esempio. Cerchiamo il rapporto originale e controlliamo chi l’ha pubblicato, quando e su quale gruppo.</p></details></div></div><template class="speaker">Chiedete un’alzata di mano e segnate a schermo una delle risposte, se serve a rilanciare il confronto. Poi aprite la verifica. Riprendete a voce le altre domande dell’originale: se l’IA risponde a tutto, perché imparare? Chi decide, la macchina o la persona? In classe: ragionare prima, verificare le fonti, dichiarare l’aiuto ricevuto e proteggere i dati.</template></section>
+<section class="slide diagram" id="metodo" aria-labelledby="titolo-metodo" hidden><header><p class="chapter">Come si impara</p><h2 tabindex="-1" id="titolo-metodo">Come capiamo se ha imparato davvero?</h2><p class="lead">Metodologie operative · Progettare un’attività per un bisogno reale</p></header><ol class="steps"><li>Capire il bisogno</li><li>Provare una soluzione</li><li>Spiegare le scelte</li></ol><div class="body split diagram-lower"><div><details class="reveal"><summary>Che cosa guardereste nel lavoro?</summary><p>Perché hai scelto quest’attività? Che cosa cambieresti dopo averla provata?</p></details><div class="actions"><a class="action" href="#laboratori">Laboratori e tecnologie <span aria-hidden="true">→</span></a></div></div><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/metodologie-progetto.jpg" data-caption="Metodologie operative. Una proposta prende forma come attività di gruppo." aria-label="Ingrandisci: Metodologie operative. Una proposta prende forma come attività di gruppo."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/metodologie-progetto.jpg" alt="Metodologie operative. Una proposta prende forma come attività di gruppo." loading="lazy" decoding="async"></button></div><figcaption>Metodologie operative. Una proposta prende forma come attività di gruppo.</figcaption></figure></div><template class="speaker">Descrivete un elaborato che conoscete, con la scelta dell’attività, i materiali e il confronto tra gruppi. Il lavoro di Lotti e Orlandini analizza le narrazioni di docenti ed educatori all’avvio di progetti di Service-Learning. Qui usiamo la loro cornice per chiedere come lo studio aiuti a intervenire su un problema reale.</template><template class="speaker-sources"><ul><li><a class="action" href="https://oaj.fupress.net/index.php/formare/article/download/13574/11454/47060" target="_blank" rel="noopener">Lotti e Orlandini, 2022 · Apprendimento e collaborazione scuola-territorio <span aria-hidden="true">↗</span></a></li></ul></template></section>
+<section class="slide standard" id="accompagnare" aria-labelledby="titolo-accompagnare" hidden><header><p class="chapter">Crescere a scuola</p><h2 tabindex="-1" id="titolo-accompagnare">Se un ragazzo resta ai margini, chi se ne accorge?</h2><p class="lead">Una studentessa osserva la classe al lavoro. Interviene poco. Che cosa le chiedereste?</p></header><div class="body split"><div><details class="reveal"><summary>Una domanda da provare</summary><p>«Che cosa ti aiuterebbe a partecipare?» Può servire un ruolo chiaro, uno strumento diverso o più tempo. Studente, famiglia e docenti possono partire da ciò che ha già funzionato.</p></details></div><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/vela-1.jpg" data-caption="Vela accessibile. L’accompagnamento e gli strumenti permettono di partecipare all’esperienza." aria-label="Ingrandisci: Vela accessibile. L’accompagnamento e gli strumenti permettono di partecipare all’esperienza."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/vela-1.jpg" alt="Vela accessibile. L’accompagnamento e gli strumenti permettono di partecipare all’esperienza." loading="lazy" decoding="async"></button></div><figcaption>Vela accessibile. L’accompagnamento e gli strumenti permettono di partecipare all’esperienza.</figcaption></figure></div><template class="speaker">La situazione di gruppo è ipotetica. La foto mostra un’esperienza effettiva di vela accessibile. Lo studio qualitativo di Mura, Bullegas e Scanu usa undici interviste a persone sorde per rilevare barriere e facilitatori. Riprendete il valore di ascoltare chi incontra l’ostacolo. Se si chiede «A chi mi rivolgo?», invitate a contattare la sede per individuare il referente adatto.</template><template class="speaker-sources"><ul><li><a class="action" href="https://ojs.pensamultimedia.it/index.php/sipes/article/view/7856" target="_blank" rel="noopener">Mura, Bullegas e Scanu, 2025 · Ascolto e barriere alla partecipazione <span aria-hidden="true">↗</span></a></li></ul></template></section>
+<section class="slide project" id="spazi" aria-labelledby="titolo-spazi" hidden><div class="body project-spread"><div><header><p class="chapter">Il progetto della sede · Partecipo e Conto</p><h2 tabindex="-1" id="titolo-spazi">Abitare la scuola</h2><p class="lead">Se i ragazzi potessero cambiare uno spazio, da dove partirebbero?</p></header><ol class="steps"><li>Proporre</li><li>Discutere</li><li>Votare</li></ol><div class="actions"><button class="action reveal-action" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/agora-possibilita.png" data-caption="Una possibile Agorà. Immagine di progetto.">Una possibile Agorà <span aria-hidden="true">↗</span></button></div></div><div><div class="video-cover"><figure class="photo"><div class="photo-frame"><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/abitare-poster.jpg" alt="Anteprima del video sul piano di quest’anno" loading="lazy" decoding="async"></div><figcaption>Anteprima del video sul piano di quest’anno</figcaption></figure><button class="video-button" type="button" data-video="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/scuola-costruire.mp4" data-label="Il piano di quest’anno" data-start="41"><span class="play-icon" aria-hidden="true">▶</span> Il piano di quest’anno <small>dal minuto 0:41</small></button></div><div class="panels"><details class="reveal" name="proposte-spazi"><summary>Agorà</summary><p>In progetto. Uno spazio nell’atrio per leggere, studiare e incontrarsi.</p></details><details class="reveal" name="proposte-spazi"><summary>Cortile</summary><p>In progetto. Attrezzare spazi per osservare e svolgere attività all’aperto.</p></details><details class="reveal" name="proposte-spazi"><summary>Orto</summary><p>Già esistente. Riorganizzare compiti e strumenti per renderlo più accessibile.</p></details></div></div></div><template class="speaker">Chiedete alla sala di nominare uno spazio e aprite la relativa scheda. Prima della clip chiedete «Su che cosa potranno incidere davvero i ragazzi?». Augenti offre un contributo teorico sul ruolo di autonomia, sostegno adulto e occasioni reali di partecipazione. Nell’esempio della sede il passaggio concreto è proporre, discutere e votare sugli spazi.</template><template class="speaker-sources"><ul><li><a class="action" href="https://ojs.pensamultimedia.it/index.php/sipes/article/view/8807" target="_blank" rel="noopener">Augenti, 2026 · Autodeterminazione e partecipazione a scuola <span aria-hidden="true">↗</span></a></li></ul></template></section>
+<section class="slide question" id="confronto" aria-labelledby="titolo-confronto" hidden><header><p class="chapter">Il progetto della sede</p><h2 tabindex="-1" id="titolo-confronto">Di che cosa vorreste discutere con gli studenti?</h2><p class="lead">Proposta di convegno aperto a studenti, famiglie, docenti e territorio</p></header><div class="body question-body"><div class="choices" role="group" aria-label="Risposte da discutere"><button type="button" data-choice aria-pressed="false">Stare bene a scuola</button><button type="button" data-choice aria-pressed="false">Apprendere ed essere valutati</button><button type="button" data-choice aria-pressed="false">Studiare con l’IA</button><button type="button" data-choice aria-pressed="false">Vivere gli spazi della scuola</button></div></div><template class="speaker">Presentate il convegno come proposta. Chiedete quale argomento la sala vorrebbe portare al confronto e raccogliete una domanda concreta. Si può tornare al tema durante il dialogo conclusivo.</template></section>
+<section class="slide question" id="territorio" aria-labelledby="titolo-territorio" hidden><header><p class="chapter">Il progetto della sede</p><h2 tabindex="-1" id="titolo-territorio">Quanti coetanei vivono qui intorno?</h2><p class="lead">Nei 15 comuni del bacino della sede, quanti hanno l’età di chi è in terza media?</p></header><div class="body question-body"><div class="choices" role="group" aria-label="Risposte da discutere"><button type="button" data-choice aria-pressed="false">Circa 600</button><button type="button" data-choice aria-pressed="false">Circa 1.000</button><button type="button" data-choice aria-pressed="false">Circa 1.500</button></div><details class="reveal metric"><summary>Scopri il dato</summary><div><strong>1.064</strong><p>Residenti di 12 anni al 1° gennaio 2026 nei 15 comuni. Stima ISTAT, analisi della Commissione Orientamento.</p></div></details><div class="actions"><button class="video-button" type="button" data-video="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/storia-mattei.mp4" data-label="La storia del Mattei" data-start="0"><span class="play-icon" aria-hidden="true">▶</span> La storia del Mattei <small>1:39</small></button></div></div><template class="speaker">Chiedete un’ipotesi prima di aprire il dato. Il totale aggiornato viene dall’allegato per l’Open Day dell’11 dicembre. È un dato di residenza, su un perimetro di 15 comuni, e non misura le future iscrizioni. Chiedete «Che cosa possiamo fare insieme per questi ragazzi?». La lettura di Righi e Taddei aiuta a pensare la scuola dentro il territorio. La clip racconta la sede dal 1977, dalla sezione del Pietro Martini ai percorsi di oggi.</template><template class="speaker-sources"><ul><li>Commissione Orientamento · Analisi del territorio</li><li><a class="action" href="https://ojs.pensamultimedia.it/index.php/sipes/article/view/8817" target="_blank" rel="noopener">Righi e Taddei, 2026 · La città educativa <span aria-hidden="true">↗</span></a></li></ul></template></section>
+<section class="slide question" id="scelta" aria-labelledby="titolo-scelta" hidden><header><p class="chapter">Scegliere l’indirizzo</p><h2 tabindex="-1" id="titolo-scelta">«Vado dove vanno i miei amici»</h2><p class="lead">Come rispondereste? Che cosa gli o le proporreste di scoprire prima di scegliere?</p></header><div class="body question-body"><div class="choices" role="group" aria-label="Risposte da discutere"><button type="button" data-choice aria-pressed="false">La giornata di chi la frequenta</button><button type="button" data-choice aria-pressed="false">Una prova di laboratorio</button><button type="button" data-choice aria-pressed="false">Materie e tragitto</button></div><details class="reveal"><summary>Una risposta da provare a casa</summary><p>«Che cosa ti dà sicurezza di quella scelta? Se visitassimo anche un’altra scuola, che cosa vorresti vedere per poterle confrontare?»</p></details></div><template class="speaker">Date mezzo minuto per pensare a una risposta. Chiedete che cosa farebbe sentire il ragazzo ascoltato e quale esperienza concreta gli darebbe un’informazione in più. Lo studio di Zambelli e colleghi con 341 studenti di seconda media dell’Emilia-Romagna rileva associazioni tra supporto familiare percepito e risorse per affrontare il futuro. Le analisi longitudinali OCSE collegano le conversazioni sul futuro agli esiti successivi. Usate queste fonti per motivare il dialogo, senza attribuire loro una ricetta o una garanzia sulla singola scelta.</template><template class="speaker-sources"><ul><li><a class="action" href="https://rivistedigitali.erickson.it/counseling/archivio/vol-14-n-2/il-ruolo-dei-genitori-nel-processo-di-scelta-della-scuola-secondaria/" target="_blank" rel="noopener">Zambelli e colleghi, 2021 · Il ruolo dei genitori nella scelta della scuola <span aria-hidden="true">↗</span></a></li><li><a class="action" href="https://www.oecd.org/en/publications/career-conversations_15b83760-en.html" target="_blank" rel="noopener">OCSE, 2021 · Conversazioni sul futuro con famiglia, docenti e amici <span aria-hidden="true">↗</span></a></li><li><a class="action" href="https://www.mim.gov.it/documents/20182/6735034/m_pi.AOOGABMI.Registro%2BDecreti.R.0000328.22-12-2022.pdf/d634198a-8dfa-9117-9dac-282e7baff036?t=1672213318764&amp;version=1.0" target="_blank" rel="noopener">MIM, 2022 · Linee guida per l’orientamento <span aria-hidden="true">↗</span></a></li></ul></template></section>
+<section class="slide courses" id="indirizzi" aria-labelledby="titolo-indirizzi" hidden><header><p class="chapter">Scegliere l’indirizzo</p><h2 tabindex="-1" id="titolo-indirizzi">Quattro indirizzi e l’articolazione SIA</h2><p class="lead">Quale di queste domande accenderebbe la curiosità di vostro figlio o vostra figlia?</p></header><div class="body"><ul class="course-list"><li data-course="cat"><a href="#cat" aria-label="CAT · Costruzioni, Ambiente e Territorio"><span class="course-emblem"><img src="https://spaziodocentimeuccimattei.github.io/assets/attestati/cat-edificio.svg" alt="" decoding="async" loading="lazy"></span><strong>CAT</strong><span class="course-question">Spazi e progetto</span><span class="course-open" aria-hidden="true">Apri <span>→</span></span></a></li><li data-course="afm"><a href="#afm" aria-label="AFM · Amministrazione, Finanza e Marketing"><span class="course-emblem"><img src="https://spaziodocentimeuccimattei.github.io/assets/attestati/afm.svg" alt="" decoding="async" loading="lazy"></span><strong>AFM</strong><span class="course-question">Impresa e risorse</span><span class="course-open" aria-hidden="true">Apri <span>→</span></span></a></li><li data-course="sia"><a href="#sia" aria-label="SIA · Sistemi Informativi Aziendali"><span class="course-emblem"><img src="https://spaziodocentimeuccimattei.github.io/assets/attestati/sia.svg" alt="" decoding="async" loading="lazy"></span><strong>SIA</strong><span class="course-question">Dati e programmi</span><span class="course-open" aria-hidden="true">Apri <span>→</span></span></a></li><li data-course="turismo"><a href="#turismo" aria-label="Turismo · Lingue, patrimonio e accoglienza"><span class="course-emblem"><img src="https://spaziodocentimeuccimattei.github.io/assets/attestati/turismo.svg" alt="" decoding="async" loading="lazy"></span><strong>Turismo</strong><span class="course-question">Lingue e territorio</span><span class="course-open" aria-hidden="true">Apri <span>→</span></span></a></li><li data-course="ssas"><a href="#ssas" aria-label="SSAS · Servizi per la Sanità e l’Assistenza Sociale"><span class="course-emblem"><img src="https://spaziodocentimeuccimattei.github.io/assets/attestati/ssas.svg" alt="" decoding="async" loading="lazy"></span><strong>SSAS</strong><span class="course-question">Persone e cura</span><span class="course-open" aria-hidden="true">Apri <span>→</span></span></a></li></ul><p class="foot">Per SIA in prima si sceglie AFM. L’articolazione si sceglie dal terzo anno.</p><div class="actions"><a class="action" href="#opportunita">Vai a esperienze di studio e lavoro <span aria-hidden="true">→</span></a></div></div><template class="speaker">In plenaria potete mostrare questo quadro e aprire i percorsi che suscitano interesse, oppure passare a «Esperienze di studio e lavoro» e riprendere gli indirizzi durante le domande. I cinque video durano insieme 7 minuti e 59 secondi. Se ne mostrate uno, date comunque un esempio per ciascun percorso.</template></section>
+<section class="slide standard" id="cat" data-course="cat" aria-labelledby="titolo-cat" hidden><header class="course-head"><p class="chapter">Scegliere l’indirizzo</p><h2 tabindex="-1" id="titolo-cat"><strong>CAT</strong> <span>Costruzioni, Ambiente e Territorio</span></h2></header><div class="body split course-spread"><div><p class="course-prompt">Se poteste ridisegnare un posto del vostro paese, quale scegliereste?</p><ol class="steps"><li>Rilevare</li><li>Disegnare</li><li>Progettare</li></ol><p class="foot">Il CAT quinquennale fa parte dell’offerta della sede. Il video presenta la proposta 4+2, con attivazione da confermare.</p><details class="reveal course-details"><summary>Materie ed esempio</summary><dl class="rows"><div><dt>Materie di indirizzo</dt><dd>Progettazione, costruzioni e impianti, rilievo e geomatica, estimo, cantiere e sicurezza.</dd></div><div><dt>Un esempio</dt><dd>Rilevare un luogo e usare disegni o modelli digitali per proporre una soluzione.</dd></div></dl></details><details class="reveal more-questions"><summary>Altre domande da fare in sala</summary><ul><li>Chi costruiva case con i Lego o con Minecraft?</li><li>Progettereste una casa sull’albero o una casa sott’acqua? Quale sarebbe il primo problema da risolvere?</li></ul></details></div><div class="video-cover"><figure class="photo"><div class="photo-frame"><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/pcto-cat.jpg" alt="Attività CAT. Stage, catamarano e rilievo con drone." loading="lazy" decoding="async"></div><figcaption>Attività CAT. Stage, catamarano e rilievo con drone.</figcaption></figure><button class="video-button" type="button" data-video="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/video/cat.mp4" data-label="Video CAT" data-start="0"><span class="play-icon" aria-hidden="true">▶</span> Video CAT <small>1:40</small></button></div></div><template class="speaker">Un modo per esplorare l’interesse a casa: chiedere quale spazio del paese vorrebbe ridisegnare e quale problema risolverebbe. Prima del video chiarite la differenza tra il CAT quinquennale e la proposta 4+2. Per l’anno di ingresso, invitate a confermare l’attivazione con la sede.</template></section>
+<section class="slide standard" id="afm" data-course="afm" aria-labelledby="titolo-afm" hidden><header class="course-head"><p class="chapter">Scegliere l’indirizzo</p><h2 tabindex="-1" id="titolo-afm"><strong>AFM</strong> <span>Amministrazione, Finanza e Marketing</span></h2></header><div class="body split course-spread"><div><p class="course-prompt">Avete cento euro per avviare una piccola attività. Da che cosa partite?</p><dl class="equation"><div><dt>Entrate</dt><dd>1.200 €</dd></div><div data-operator="−"><dt>Costi</dt><dd>800 €</dd></div><div data-operator="="><dt>Risultato</dt><dd>400 €</dd></div></dl><details class="reveal course-details"><summary>Materie ed esempio</summary><dl class="rows"><div><dt>Materie di indirizzo</dt><dd>Economia aziendale, diritto, economia politica, informatica e due lingue straniere.</dd></div><div><dt>Un esempio</dt><dd>Stimare costi e ricavi di un’attività e vedere come cambia il risultato se aumentano le spese.</dd></div></dl></details><details class="reveal more-questions"><summary>Altre domande da fare in sala</summary><ul><li>Chi fa i conti quando si ordina la pizza fra amici?</li><li>Vi incuriosisce di più inventare il prodotto o capire come venderlo?</li></ul></details></div><div class="video-cover"><figure class="photo"><div class="photo-frame"><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/video/afm-copertina.jpg" alt="Copertina originale del video AFM" loading="lazy" decoding="async"></div><figcaption>Copertina originale del video AFM</figcaption></figure><button class="video-button" type="button" data-video="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/video/afm.mp4" data-label="Video AFM" data-start="0"><span class="play-icon" aria-hidden="true">▶</span> Video AFM <small>1:40</small></button></div></div><template class="speaker">Riprendete il caso dell’originale: con 1.200 euro di entrate e 800 di costi, che cosa succede se le spese crescono? Il ragionamento riguarda la decisione da prendere, oltre al calcolo. A casa si può partire dall’idea di una piccola attività da aprire nel proprio paese.</template></section>
+<section class="slide standard" id="sia" data-course="sia" aria-labelledby="titolo-sia" hidden><header class="course-head"><p class="chapter">Scegliere l’indirizzo</p><h2 tabindex="-1" id="titolo-sia"><strong>SIA</strong> <span>Sistemi Informativi Aziendali</span></h2></header><div class="body split course-spread"><div><p class="course-prompt">Se foste l’informatico di una pizzeria, che cosa fareste fare al computer?</p><ol class="steps"><li>Ordini</li><li>Dati</li><li>Programma</li></ol><p class="foot">SIA è un’articolazione di AFM. In prima si entra in AFM e si sceglie SIA dal terzo anno.</p><details class="reveal course-details"><summary>Materie ed esempio</summary><dl class="rows"><div><dt>Materie di indirizzo</dt><dd>Informatica, economia aziendale, diritto, economia politica e lingue straniere.</dd></div><div><dt>Un esempio</dt><dd>Organizzare gli ordini di una pizzeria, decidere quali dati servono e progettare come gestirli.</dd></div></dl></details><details class="reveal more-questions"><summary>Altre domande da fare in sala</summary><ul><li>Vi è mai capitato di pensare «Questa app la farei meglio io»?</li><li>Quale compito noioso della giornata affidereste a un programma?</li></ul></details></div><div class="video-cover"><figure class="photo"><div class="photo-frame"><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/informatica.jpg" alt="Laboratorio di informatica. Lavorare con dati e strumenti digitali." loading="lazy" decoding="async"></div><figcaption>Laboratorio di informatica. Lavorare con dati e strumenti digitali.</figcaption></figure><button class="video-button" type="button" data-video="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/video/sia.mp4" data-label="Video SIA" data-start="0"><span class="play-icon" aria-hidden="true">▶</span> Video SIA <small>1:37</small></button></div></div><template class="speaker">L’esempio della pizzeria è uno spunto di orientamento: quali operazioni faresti svolgere a un programma e quali informazioni gli servirebbero? Evidenziate il legame tra informatica e organizzazione aziendale. Ripetete la modalità d’iscrizione.</template></section>
+<section class="slide standard" id="turismo" data-course="turismo" aria-labelledby="titolo-turismo" hidden><header class="course-head"><p class="chapter">Scegliere l’indirizzo</p><h2 tabindex="-1" id="titolo-turismo"><strong>Turismo</strong> <span>Lingue, patrimonio e accoglienza</span></h2></header><div class="body split course-spread"><div><p class="course-prompt">Un turista ha un solo giorno. Dove lo portate?</p><ol class="steps"><li>Scegliere i luoghi</li><li>Preparare l’itinerario</li><li>Raccontarlo</li></ol><details class="reveal course-details"><summary>Materie ed esempio</summary><dl class="rows"><div><dt>Materie di indirizzo</dt><dd>Tre lingue straniere, geografia turistica, arte e territorio, discipline turistiche e aziendali, legislazione turistica.</dd></div><div><dt>Un esempio</dt><dd>Progettare un itinerario e raccontare un bene culturale a visitatori con interessi e lingue diverse.</dd></div></dl></details><details class="reveal more-questions"><summary>Altre domande da fare in sala</summary><ul><li>Sapreste accogliere un visitatore in tre lingue?</li><li>Per un viaggio di un giorno scegliereste mare, montagna o città d’arte? Come lo proporreste a chi ha gusti diversi?</li></ul></details></div><div class="video-cover"><figure class="photo"><div class="photo-frame"><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/romanico-1.jpg" alt="Giovani guide del Romanico. Raccontare un monumento." loading="lazy" decoding="async"></div><figcaption>Giovani guide del Romanico. Raccontare un monumento.</figcaption></figure><button class="video-button" type="button" data-video="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/video/turismo.mp4" data-label="Video Turismo" data-start="0"><span class="play-icon" aria-hidden="true">▶</span> Video Turismo <small>1:24</small></button></div></div><template class="speaker">Mostrate il lavoro delle Giovani guide del Romanico. La domanda da riproporre a casa può essere «Se un visitatore avesse un giorno nel nostro paese, dove lo porteresti e che cosa gli racconteresti?». Collegate l’esempio a lingue, patrimonio e accoglienza.</template></section>
+<section class="slide standard" id="ssas" data-course="ssas" aria-labelledby="titolo-ssas" hidden><header class="course-head"><p class="chapter">Scegliere l’indirizzo</p><h2 tabindex="-1" id="titolo-ssas"><strong>SSAS</strong> <span>Servizi per la Sanità e l’Assistenza Sociale</span></h2></header><div class="body split course-spread"><div><p class="course-prompt">Una vicina vive sola. Che cosa le chiedereste?</p><ol class="steps"><li>Ascoltare</li><li>Capire i bisogni</li><li>Progettare</li></ol><details class="reveal course-details"><summary>Materie ed esempio</summary><dl class="rows"><div><dt>Materie di indirizzo</dt><dd>Metodologie operative, psicologia, igiene e cultura medico-sanitaria, scienze umane e sociali.</dd></div><div><dt>Un esempio</dt><dd>Partire dai bisogni di una persona, proporre un’attività e progettare come renderla accessibile.</dd></div></dl></details><details class="reveal more-questions"><summary>Altre domande da fare in sala</summary><ul><li>A chi si rivolge vostro figlio o vostra figlia quando è giù? Quali gesti aiutano un amico in quel momento?</li><li>Se capire subito come si sente un’altra persona fosse un superpotere, come lo chiamereste?</li></ul></details></div><div class="video-cover"><figure class="photo"><div class="photo-frame"><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/mo-relazioni.jpg" alt="Metodologie operative. Relazioni e collaborazione nel gruppo." loading="lazy" decoding="async"></div><figcaption>Metodologie operative. Relazioni e collaborazione nel gruppo.</figcaption></figure><button class="video-button" type="button" data-video="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/video/ssas.mp4" data-label="Video SSAS" data-start="0"><span class="play-icon" aria-hidden="true">▶</span> Video SSAS <small>1:38</small></button></div></div><template class="speaker">Recuperate l’esempio dell’anziana che vive sola. Prima di proporre qualcosa, quali interessi, desideri o difficoltà cercheresti di capire? Il percorso coltiva anche metodo, progettazione e capacità di lavorare con altri. Su richiesta, mostrate la galleria di Metodologie operative.</template></section>
+<section class="slide standard" id="opportunita" aria-labelledby="titolo-opportunita" hidden><header><p class="chapter">Esperienze oltre l’aula</p><h2 tabindex="-1" id="titolo-opportunita">Esperienze di studio e lavoro</h2></header><div class="body experiences"><div class="gallery"><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/pcto-lavoro.jpg" data-caption="Formazione scuola-lavoro. Contesti di lavoro e professionisti." aria-label="Ingrandisci: Formazione scuola-lavoro. Contesti di lavoro e professionisti."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/pcto-lavoro.jpg" alt="Formazione scuola-lavoro. Contesti di lavoro e professionisti." loading="lazy" decoding="async"></button></div><figcaption>Formazione scuola-lavoro. Contesti di lavoro e professionisti.</figcaption></figure><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/erasmus-studenti.jpg" data-caption="Erasmus+. Esperienze europee degli studenti." aria-label="Ingrandisci: Erasmus+. Esperienze europee degli studenti."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/erasmus-studenti.jpg" alt="Erasmus+. Esperienze europee degli studenti." loading="lazy" decoding="async"></button></div><figcaption>Erasmus+. Esperienze europee degli studenti.</figcaption></figure></div><dl class="rows"><div><dt>Stage e formazione scuola-lavoro</dt><dd>Esperienze presso imprese, enti e servizi per mettersi alla prova e capire meglio le proprie scelte.</dd></div><div><dt>Erasmus+ e lingue</dt><dd>Mobilità, stage e scambi. Certificazioni Cambridge, DELF e DELE.</dd></div></dl></div><template class="speaker">Usate un esempio reale di formazione scuola-lavoro e spiegate che cosa permette di capire a un ragazzo sul lavoro e sui propri interessi. Per Erasmus+, ricordate che la sede è accreditata nel periodo 2021–2027 secondo la presentazione di partenza. Per partecipazione, selezioni e condizioni, rimandate alle informazioni della sede.</template></section>
+<section class="slide branches" id="diploma" aria-labelledby="titolo-diploma" hidden><header><p class="chapter">Esperienze oltre l’aula</p><h2 tabindex="-1" id="titolo-diploma">Dopo il diploma</h2></header><div class="body branches-body"><dl class="rows"><div><dt>Università</dt><dd>Proseguire gli studi</dd></div><div><dt>ITS Academy</dt><dd>Specializzarsi con le imprese</dd></div><div><dt>Lavoro</dt><dd>Mettere in pratica le competenze</dd></div></dl><div class="actions"><a class="action" href="https://www.mim.gov.it/documents/9081911/0/La%2BBussola.pdf/f33c86a0-5249-ad13-12ac-373163beabd0?t=1746714913167#page=6" target="_blank" rel="noopener">Guida ai percorsi di studio del Ministero <span aria-hidden="true">↗</span></a></div></div><template class="speaker">Presentate università, ITS Academy e lavoro come possibilità generali dopo il diploma, secondo le condizioni di accesso del percorso scelto. Per raccontare le scelte degli ex studenti della sede, usate eventuali esperienze che conoscete direttamente. La guida del Ministero è collegata nella slide.</template></section>
+<section class="slide gallery" id="vita" aria-labelledby="titolo-vita" hidden><header><p class="chapter">Esperienze oltre l’aula</p><h2 tabindex="-1" id="titolo-vita">La vita della scuola, in quattro esperienze</h2></header><div class="body gallery"><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/incontro-autore-barbara-serra.jpg" data-caption="Incontri con l’autore. Libri, domande e confronto." aria-label="Ingrandisci: Incontri con l’autore. Libri, domande e confronto."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/incontro-autore-barbara-serra.jpg" alt="Incontri con l’autore. Libri, domande e confronto." loading="lazy" decoding="async"></button></div><figcaption>Incontri con l’autore. Libri, domande e confronto.</figcaption></figure><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/romanico-3.jpg" data-caption="Giovani guide del Romanico. Raccontare il patrimonio." aria-label="Ingrandisci: Giovani guide del Romanico. Raccontare il patrimonio."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/romanico-3.jpg" alt="Giovani guide del Romanico. Raccontare il patrimonio." loading="lazy" decoding="async"></button></div><figcaption>Giovani guide del Romanico. Raccontare il patrimonio.</figcaption></figure><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/mo-role-playing.jpg" data-caption="Metodologie operative. Mettersi nei panni di un’altra persona." aria-label="Ingrandisci: Metodologie operative. Mettersi nei panni di un’altra persona."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/mo-role-playing.jpg" alt="Metodologie operative. Mettersi nei panni di un’altra persona." loading="lazy" decoding="async"></button></div><figcaption>Metodologie operative. Mettersi nei panni di un’altra persona.</figcaption></figure><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/vela-2.jpg" data-caption="Vela accessibile. Collaborare in barca." aria-label="Ingrandisci: Vela accessibile. Collaborare in barca."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/vela-2.jpg" alt="Vela accessibile. Collaborare in barca." loading="lazy" decoding="async"></button></div><figcaption>Vela accessibile. Collaborare in barca.</figcaption></figure></div><div class="actions"><a class="action" href="#uscite">Altre esperienze sul territorio <span aria-hidden="true">→</span></a></div><template class="speaker">Scegliete due fotografie e spiegate che cosa fanno concretamente gli studenti. Potete associare a ciascuna immagine un’azione: discutere un libro, raccontare un luogo, interpretare un ruolo, collaborare in barca. Invitate a visitare i laboratori per farsi un’idea diretta.</template></section>
+<section class="slide schedule" id="quotidiano" aria-labelledby="titolo-quotidiano" hidden><header><p class="chapter">Informazioni per la scelta</p><h2 tabindex="-1" id="titolo-quotidiano">Si comincia alle 8:30</h2><p class="lead">Via Ugo Foscolo 48, Decimomannu</p></header><div class="body split"><div><dl class="rows"><div><dt>Lunedì, mercoledì, venerdì e sabato</dt><dd>8:30–13:30</dd></div><div><dt>Martedì e giovedì</dt><dd>8:30–14:30</dd></div></dl><details class="reveal"><summary>Collegamenti e visite</summary><dl class="rows"><div><dt>Come arrivare</dt><dd>Treno, ARST e CTM. Stazione e fermate in paese.</dd></div><div><dt>Visitare la scuola</dt><dd>Open Day e visite su appuntamento.</dd></div></dl><p class="foot">Orari riportati nella presentazione della sede. Per l’anno di ingresso, verificateli con la scuola.</p></details><div class="actions"><a class="action" href="mailto:orientamattei@gmail.com?subject=Orientamento%20-%20Visita%20alla%20sede">Chiedi una visita <span aria-hidden="true">→</span></a><a class="action" href="#serali">Percorsi serali <span aria-hidden="true">→</span></a></div></div><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/scuola.webp" data-caption="La sede di Decimomannu" aria-label="Ingrandisci: La sede di Decimomannu"><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/scuola.webp" alt="La sede di Decimomannu" loading="lazy" decoding="async"></button></div><figcaption>La sede di Decimomannu</figcaption></figure></div><template class="speaker">Lasciate tempo per leggere gli orari, incluso il sabato. Per chi viene da fuori, invitate a verificare il collegamento effettivo dal proprio comune negli orari di entrata e uscita. Proponete una visita a chi vuole vedere laboratori, spazi e lavoro degli studenti.</template></section>
+<section class="slide qr" id="bussola" aria-labelledby="titolo-bussola" hidden><header><p class="chapter">Informazioni per la scelta</p><h2 tabindex="-1" id="titolo-bussola">Che cosa hai scoperto? Che cosa vorresti provare?</h2><p class="lead">La Bussola · Da usare insieme a casa</p></header><div class="body split qr-split"><div><ol class="steps"><li>12 domande</li><li>Un’attività da provare</li><li>Un confronto a casa</li></ol><details class="reveal"><summary>Se escono due indirizzi?</summary><p>Scegliete una prova per ciascuno. Confrontate che cosa vi ha incuriosito e portate alla visita una domanda nata dall’esperienza.</p></details></div><figure class="qr"><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/qr-bussola.svg" alt="QR per aprire La Bussola" loading="lazy"><figcaption><a class="action" href="https://spaziodocentimeuccimattei.github.io/bussola.html" target="_blank" rel="noopener">Apri la Bussola <span aria-hidden="true">↗</span></a></figcaption></figure></div><template class="speaker">Il progetto della sede usa la Bussola per esplorare più possibilità, senza diagnosi attitudinali. Il fascicolo Orientarsi prevede che gli studenti del triennio accompagnino quelli di terza media nelle prove. Se in sala ci sono ragazzi, date loro la prima parola: «Quale attività proveresti davvero?». Invitate le famiglie a inquadrare il QR o aprite un esempio in diretta.</template><template class="speaker-sources"><ul><li>Commissione Orientamento · La Bussola per l’orientamento</li><li>Commissione Orientamento · Orientarsi, fascicolo FSL</li><li><a class="action" href="https://www.mim.gov.it/documents/20182/6735034/m_pi.AOOGABMI.Registro%2BDecreti.R.0000328.22-12-2022.pdf/d634198a-8dfa-9117-9dac-282e7baff036?t=1672213318764&amp;version=1.0" target="_blank" rel="noopener">MIM, 2022 · Linee guida per l’orientamento <span aria-hidden="true">↗</span></a></li></ul></template></section>
+<section class="slide qr" id="contatti" aria-labelledby="titolo-contatti" hidden><header><p class="chapter">Informazioni per la scelta</p><h2 tabindex="-1" id="titolo-contatti">Visite, iscrizioni e domande</h2><p class="lead">IIS Meucci – Mattei · Sede di Decimomannu</p></header><div class="body split qr-split"><div><dl class="rows"><div><dt>Contatta la sede</dt><dd>070 4657043 · orientamattei@gmail.com</dd></div><div><dt>Iscriviti su Unica</dt><dd>Verificate date e codice con la sede. Per SIA si sceglie AFM.</dd></div><div><dt>Parliamone</dt><dd>Che cosa vi aiuterebbe a scegliere?</dd></div></dl><div class="actions"><a class="action" href="https://spaziodocentimeuccimattei.github.io/iscrizioni.html" target="_blank" rel="noopener">Guida all’iscrizione <span aria-hidden="true">↗</span></a><a class="action" href="https://unica.istruzione.gov.it/portale/it/orientamento/iscrizioni" target="_blank" rel="noopener">Portale Unica <span aria-hidden="true">↗</span></a></div></div><figure class="qr"><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/qr-contatti.svg" alt="QR per salvare i contatti della sede" loading="lazy"><figcaption><a class="action" href="mailto:orientamattei@gmail.com">Scrivi alla sede <span aria-hidden="true">→</span></a></figcaption></figure></div><template class="speaker">Chiudete con uno spazio per le domande. Riprendete la domanda iniziale e invitate ad approfondire in sede i dubbi sul singolo percorso. Per l’iscrizione, ricordate di controllare l’inoltro della domanda, gli aggiornamenti di Unica e i documenti richiesti dalla segreteria dopo l’esame di terza media.</template></section>
+<section class="slide gallery" id="laboratori" aria-labelledby="titolo-laboratori" hidden><header><p class="chapter">Approfondimenti</p><h2 tabindex="-1" id="titolo-laboratori">Laboratori, strumenti e progetti</h2><p class="lead">Scienze, informatica, lingue, topografia e disegno, musica.</p></header><div class="body gallery"><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/scienze.jpg" data-caption="Scienze. Osservare e sperimentare." aria-label="Ingrandisci: Scienze. Osservare e sperimentare."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/scienze.jpg" alt="Scienze. Osservare e sperimentare." loading="lazy" decoding="async"></button></div><figcaption>Scienze. Osservare e sperimentare.</figcaption></figure><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/topografia.jpg" data-caption="Topografia e disegno. Leggere gli spazi e fare rilievi." aria-label="Ingrandisci: Topografia e disegno. Leggere gli spazi e fare rilievi."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/topografia.jpg" alt="Topografia e disegno. Leggere gli spazi e fare rilievi." loading="lazy" decoding="async"></button></div><figcaption>Topografia e disegno. Leggere gli spazi e fare rilievi.</figcaption></figure><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/stampa-3d.jpg" data-caption="Modelli digitali, rilievo con drone e stampa 3D." aria-label="Ingrandisci: Modelli digitali, rilievo con drone e stampa 3D."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/stampa-3d.jpg" alt="Modelli digitali, rilievo con drone e stampa 3D." loading="lazy" decoding="async"></button></div><figcaption>Modelli digitali, rilievo con drone e stampa 3D.</figcaption></figure><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/musica.jpg" data-caption="Aula musica. Suonare e ascoltare insieme." aria-label="Ingrandisci: Aula musica. Suonare e ascoltare insieme."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/musica.jpg" alt="Aula musica. Suonare e ascoltare insieme." loading="lazy" decoding="async"></button></div><figcaption>Aula musica. Suonare e ascoltare insieme.</figcaption></figure></div><template class="speaker">Mostrate come si passa da un’idea a una misura, un modello o un oggetto. Per SSAS potete richiamare scrittura autobiografica, giochi di ruolo, attività sensoriali e progetti di gruppo. Nella versione originale sono disponibili tutte le fotografie dei laboratori e di Metodologie operative.</template></section>
+<section class="slide gallery" id="uscite" aria-labelledby="titolo-uscite" hidden><header><p class="chapter">Approfondimenti</p><h2 tabindex="-1" id="titolo-uscite">Uscite didattiche e progetti sul territorio</h2></header><div class="body gallery"><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/museo-m9.jpg" data-caption="M9, Museo del ’900. Incontrare la storia." aria-label="Ingrandisci: M9, Museo del ’900. Incontrare la storia."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/museo-m9.jpg" alt="M9, Museo del ’900. Incontrare la storia." loading="lazy" decoding="async"></button></div><figcaption>M9, Museo del ’900. Incontrare la storia.</figcaption></figure><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/monumenti-aperti.jpg" data-caption="Monumenti Aperti. Raccontare il patrimonio." aria-label="Ingrandisci: Monumenti Aperti. Raccontare il patrimonio."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/monumenti-aperti.jpg" alt="Monumenti Aperti. Raccontare il patrimonio." loading="lazy" decoding="async"></button></div><figcaption>Monumenti Aperti. Raccontare il patrimonio.</figcaption></figure><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/romanico-2.jpg" data-caption="Giovani guide del Romanico. Prepararsi sul campo." aria-label="Ingrandisci: Giovani guide del Romanico. Prepararsi sul campo."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/romanico-2.jpg" alt="Giovani guide del Romanico. Prepararsi sul campo." loading="lazy" decoding="async"></button></div><figcaption>Giovani guide del Romanico. Prepararsi sul campo.</figcaption></figure><figure class="photo"><div class="photo-frame"><button class="photo-open" type="button" data-picture="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/uscita-citta.jpg" data-caption="In viaggio. Osservare e interpretare la città." aria-label="Ingrandisci: In viaggio. Osservare e interpretare la città."><img src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/uscita-citta.jpg" alt="In viaggio. Osservare e interpretare la città." loading="lazy" decoding="async"></button></div><figcaption>In viaggio. Osservare e interpretare la città.</figcaption></figure></div><template class="speaker">Collegate le uscite alle materie: leggere un luogo, preparare una spiegazione, raccogliere osservazioni e restituire ciò che si è imparato.</template></section>
+<section class="slide statement" id="serali" aria-labelledby="titolo-serali" hidden><header><p class="chapter">Approfondimenti</p><h2 tabindex="-1" id="titolo-serali">Riprendere gli studi con il serale</h2><p class="lead">Percorsi per adulti con riconoscimento dei crediti e formazione personalizzata.</p></header><div class="body statement-body"><dl class="rows"><div><dt>Percorsi indicati</dt><dd>AFM e SSAS. Per la disponibilità serale del CAT, chiedere alla sede.</dd></div><div><dt>Organizzazione</dt><dd>Tre periodi didattici. La scuola valuta crediti e percorso individuale.</dd></div><div><dt>Orario indicato</dt><dd>Ingresso alle 17:30 per le classi nell’orario della sede. Verificare attivazione e orario con la scuola.</dd></div></dl><div class="actions"><a class="action" href="mailto:orientamattei@gmail.com?subject=Informazioni%20percorsi%20serali">Contatta la sede <span aria-hidden="true">→</span></a></div></div><template class="speaker">Usate questa scheda se in sala ci sono adulti interessati a riprendere gli studi. Rimandate alla sede per le condizioni di accesso, la disponibilità dei corsi e il riconoscimento dei crediti.</template></section>
+<section class="slide sources" id="fonti" aria-labelledby="titolo-fonti" hidden><header><p class="chapter">Approfondimenti</p><h2 tabindex="-1" id="titolo-fonti">Fonti per approfondire</h2></header><div class="body source-list"><section><h3>Ricerca educativa</h3><ul><li><a class="action" href="https://oaj.fupress.net/index.php/formare/article/download/13574/11454/47060" target="_blank" rel="noopener">Lotti e Orlandini, 2022 · Apprendimento e collaborazione scuola-territorio <span aria-hidden="true">↗</span></a></li><li><a class="action" href="https://ojs.pensamultimedia.it/index.php/sipes/article/view/7856" target="_blank" rel="noopener">Mura, Bullegas e Scanu, 2025 · Ascolto e barriere alla partecipazione <span aria-hidden="true">↗</span></a></li><li><a class="action" href="https://ojs.pensamultimedia.it/index.php/sipes/article/view/8807" target="_blank" rel="noopener">Augenti, 2026 · Autodeterminazione e partecipazione a scuola <span aria-hidden="true">↗</span></a></li><li><a class="action" href="https://ojs.pensamultimedia.it/index.php/sipes/article/view/8817" target="_blank" rel="noopener">Righi e Taddei, 2026 · La città educativa <span aria-hidden="true">↗</span></a></li><li><a class="action" href="https://rivistedigitali.erickson.it/counseling/archivio/vol-14-n-2/il-ruolo-dei-genitori-nel-processo-di-scelta-della-scuola-secondaria/" target="_blank" rel="noopener">Zambelli e colleghi, 2021 · Il ruolo dei genitori nella scelta della scuola <span aria-hidden="true">↗</span></a></li><li><a class="action" href="https://www.oecd.org/en/publications/career-conversations_15b83760-en.html" target="_blank" rel="noopener">OCSE, 2021 · Conversazioni sul futuro con famiglia, docenti e amici <span aria-hidden="true">↗</span></a></li></ul></section><section><h3>Orientamento e materiali della sede</h3><ul><li><a class="action" href="https://www.mim.gov.it/documents/20182/6735034/m_pi.AOOGABMI.Registro%2BDecreti.R.0000328.22-12-2022.pdf/d634198a-8dfa-9117-9dac-282e7baff036?t=1672213318764&amp;version=1.0" target="_blank" rel="noopener">MIM, 2022 · Linee guida per l’orientamento <span aria-hidden="true">↗</span></a></li><li>Commissione Orientamento · Cornice metodologica della campagna</li><li>Commissione Orientamento · Registro degli studi e dei temi</li><li>Commissione Orientamento · Analisi del territorio</li><li>Commissione Orientamento · La Bussola per l’orientamento</li><li>Commissione Orientamento · Orientarsi, fascicolo FSL</li></ul></section></div><template class="speaker">I riferimenti sono anche nelle note delle singole slide. Il registro e la cornice sono materiali di lavoro della Commissione. Gli articoli e le analisi sostengono le domande della presentazione. Gli esempi di progetto e le esperienze mostrate sono riferiti alla sede di Decimomannu.</template></section>
+</main>
+<nav class="controls" aria-label="Comandi della presentazione">
+  <div class="tool-group"><button id="open-index" type="button" aria-keyshortcuts="I">Indice</button><button id="open-notes" type="button" aria-keyshortcuts="N">Note relatore</button></div>
+  <div class="tool-group"><button id="back" type="button" aria-label="Slide precedente" aria-keyshortcuts="ArrowLeft">←</button><output id="count" aria-live="polite"></output><button id="next" type="button" aria-label="Slide successiva" aria-keyshortcuts="ArrowRight">→</button></div>
+  <div class="tool-group end"><button id="music-toggle" type="button" aria-label="Musica di sottofondo" aria-pressed="false" aria-keyshortcuts="M" title="Attiva o spegni Going Higher">♫ <span>Musica</span></button><input id="music-volume" type="range" min="0" max="100" value="26" aria-label="Volume del sottofondo"><button id="fullscreen" type="button" aria-keyshortcuts="F">Schermo intero</button></div>
+</nav>
+<audio id="soundtrack" src="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/assets/bensound-goinghigher.mp3" preload="none" loop></audio>
+<p id="sound-status" class="sound-status" role="status" hidden></p>
+<dialog id="index-dialog" aria-labelledby="index-title"><div class="dialog-head"><h2 id="index-title">Indice</h2><form method="dialog"><button type="submit" aria-label="Chiudi indice">×</button></form></div><div class="dialog-body index-list"><section><h3>Incontro con le famiglie</h3><ul><li><a href="#inizio">La scuola che stiamo costruendo</a></li></ul></section><section><h3>Come si impara</h3><ul><li><a href="#imparare">A cosa serve imparare?</a></li><li><a href="#ia">L’IA risponde in un secondo. Ci credete?</a></li><li><a href="#metodo">Come capiamo se ha imparato davvero?</a></li></ul></section><section><h3>Crescere a scuola</h3><ul><li><a href="#accompagnare">Se un ragazzo resta ai margini, chi se ne accorge?</a></li></ul></section><section><h3>Il progetto della sede · Partecipo e Conto</h3><ul><li><a href="#spazi">Abitare la scuola</a></li></ul></section><section><h3>Il progetto della sede</h3><ul><li><a href="#confronto">Di che cosa vorreste discutere con gli studenti?</a></li><li><a href="#territorio">Quanti coetanei vivono qui intorno?</a></li></ul></section><section><h3>Scegliere l’indirizzo</h3><ul><li><a href="#scelta">«Vado dove vanno i miei amici»</a></li><li><a href="#indirizzi">Quattro indirizzi e l’articolazione SIA</a></li><li><a href="#cat">CAT · Costruzioni, Ambiente e Territorio</a></li><li><a href="#afm">AFM · Amministrazione, Finanza e Marketing</a></li><li><a href="#sia">SIA · Sistemi Informativi Aziendali</a></li><li><a href="#turismo">Turismo · Lingue, patrimonio e accoglienza</a></li><li><a href="#ssas">SSAS · Servizi per la Sanità e l’Assistenza Sociale</a></li></ul></section><section><h3>Esperienze oltre l’aula</h3><ul><li><a href="#opportunita">Esperienze di studio e lavoro</a></li><li><a href="#diploma">Dopo il diploma</a></li><li><a href="#vita">La vita della scuola, in quattro esperienze</a></li></ul></section><section><h3>Informazioni per la scelta</h3><ul><li><a href="#quotidiano">Si comincia alle 8:30</a></li><li><a href="#bussola">Che cosa hai scoperto? Che cosa vorresti provare?</a></li><li><a href="#contatti">Visite, iscrizioni e domande</a></li></ul></section><section><h3>Approfondimenti</h3><ul><li><a href="#laboratori">Laboratori, strumenti e progetti</a></li><li><a href="#uscite">Uscite didattiche e progetti sul territorio</a></li><li><a href="#serali">Riprendere gli studi con il serale</a></li><li><a href="#fonti">Fonti per approfondire</a></li></ul></section></div><p class="source">Going Higher · Benjamin Tissot · <a href="https://www.bensound.com/royalty-free-music" target="_blank" rel="noopener">Music by Bensound.com</a> · Codice licenza BPNQQTZD9YDFTPOS.<br><a href="https://spaziodocentimeuccimattei.github.io/presentazione-orientamento/" target="_blank" rel="noopener">Presentazione di orientamento di partenza ↗</a></p></dialog>
+<dialog id="notes-dialog" aria-labelledby="notes-title"><div class="dialog-head"><h2 id="notes-title">Note per chi presenta</h2><form method="dialog"><button type="submit" aria-label="Chiudi note">×</button></form></div><div class="dialog-body"><h3 id="note-slide"></h3><p id="note-text"></p><div id="note-sources"></div><p class="hint">Premi N per aprire o chiudere le note. Usa le frecce per cambiare slide.</p></div></dialog>
+<dialog id="media-dialog" aria-labelledby="media-title"><div class="dialog-head"><h2 id="media-title"></h2><form method="dialog"><button type="submit" aria-label="Chiudi contenuto multimediale">×</button></form></div><div class="dialog-body" id="media-body"></div></dialog>
+<noscript><p class="no-script">Per muoverti tra le slide, abilita JavaScript nel browser.</p></noscript>
+<script>(() => {
+  'use strict';
+  const slides = [...document.querySelectorAll('.slide')];
+  const byId = id => document.getElementById(id);
+  const previous = byId('back');
+  const next = byId('next');
+  const counter = byId('count');
+  const index = byId('index-dialog');
+  const notes = byId('notes-dialog');
+  const media = byId('media-dialog');
+  const mediaBody = byId('media-body');
+  const full = byId('fullscreen');
+  const music = byId('soundtrack');
+  const musicToggle = byId('music-toggle');
+  const volume = byId('music-volume');
+  const soundStatus = byId('sound-status');
+  let current = 0;
+  let musicWanted = false;
+  let musicSuppressed = false;
+  let musicAttempt = 0;
+
+  function updateMusic() {
+    const attempt = ++musicAttempt;
+    musicToggle.setAttribute('aria-pressed', String(musicWanted));
+    soundStatus.hidden = true;
+    if (!musicWanted || musicSuppressed) {
+      music.pause();
+      return;
+    }
+    music.play().catch(() => {
+      if (attempt !== musicAttempt) return;
+      musicWanted = false;
+      musicToggle.setAttribute('aria-pressed', 'false');
+      soundStatus.textContent = 'Sottofondo non disponibile. Riprova dal pulsante Musica.';
+      soundStatus.hidden = false;
+    });
+  }
+
+  function toggleMusic() {
+    musicWanted = !musicWanted;
+    updateMusic();
+  }
+
+  function updateNotes() {
+    const slide = slides[current];
+    byId('note-slide').textContent = slide.querySelector('h1,h2').textContent;
+    byId('note-text').textContent = slide.querySelector('.speaker').content.textContent;
+    const sources = slide.querySelector('.speaker-sources');
+    byId('note-sources').replaceChildren();
+    if (sources) byId('note-sources').append(sources.content.cloneNode(true));
+  }
+
+  function show(position, focusHeading = false) {
+    slides[current].hidden = true;
+    current = position;
+    const slide = slides[current];
+    slide.hidden = false;
+    previous.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    index.querySelectorAll('[aria-current]').forEach(link => link.removeAttribute('aria-current'));
+    index.querySelector(`a[href="#${slide.id}"]`)?.setAttribute('aria-current', 'page');
+    updateNotes();
+    if (focusHeading && !notes.open) slide.querySelector('h1,h2').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+
+  function navigate(position) {
+    if (position < 0 || position >= slides.length || position === current) return;
+    window.location.hash = slides[position].id;
+  }
+
+  function syncHash(focusHeading = false) {
+    const position = slides.findIndex(slide => `#${slide.id}` === window.location.hash);
+    show(position === -1 ? 0 : position, focusHeading);
+  }
+
+  function toggleDialog(dialog) {
+    if (dialog.open) dialog.close();
+    else dialog.showModal();
+  }
+
+  function openMedia(button) {
+    const isVideo = Boolean(button.dataset.video);
+    byId('media-title').textContent = isVideo ? button.dataset.label : button.dataset.caption;
+    const element = document.createElement(isVideo ? 'video' : 'img');
+    mediaBody.replaceChildren(element);
+    if (!isVideo) {
+      element.alt = button.dataset.caption;
+      element.src = button.dataset.picture;
+      media.showModal();
+      return;
+    }
+
+    const start = Number(button.dataset.start);
+    musicSuppressed = true;
+    updateMusic();
+    element.controls = true;
+    element.playsInline = true;
+    element.src = `${button.dataset.video}${start ? `#t=${start}` : ''}`;
+    const help = document.createElement('p');
+    const link = document.createElement('a');
+    link.href = element.src;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Apri il video originale in un’altra scheda ↗';
+    help.append(link);
+    mediaBody.append(help);
+    element.addEventListener('error', () => {
+      help.prepend('Il video non è disponibile qui. Controlla la connessione o prova il link originale. ');
+    }, {once:true});
+    media.showModal();
+    element.play().catch(() => {});
+  }
+
+  function changeFullscreen() {
+    const operation = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+    operation?.catch(() => {});
+  }
+
+  previous.addEventListener('click', () => navigate(current - 1));
+  next.addEventListener('click', () => navigate(current + 1));
+  byId('open-index').addEventListener('click', () => toggleDialog(index));
+  byId('open-notes').addEventListener('click', () => toggleDialog(notes));
+  byId('start-with-music').addEventListener('click', () => {
+    musicWanted = true;
+    updateMusic();
+    window.location.hash = 'imparare';
+  });
+  byId('start-silent').addEventListener('click', () => {
+    musicWanted = false;
+    updateMusic();
+  });
+  musicToggle.addEventListener('click', toggleMusic);
+  music.volume = Number(volume.value) / 100;
+  volume.addEventListener('input', () => { music.volume = Number(volume.value) / 100; });
+  full.addEventListener('click', changeFullscreen);
+  full.hidden = !document.fullscreenEnabled;
+  document.addEventListener('fullscreenchange', () => {
+    full.textContent = document.fullscreenElement ? 'Esci da schermo intero' : 'Schermo intero';
+  });
+  index.addEventListener('click', event => {
+    if (event.target.closest('a[href^="#"]')) index.close();
+  });
+  byId('deck').addEventListener('click', event => {
+    const choice = event.target.closest('button[data-choice]');
+    if (choice) {
+      const selected = choice.getAttribute('aria-pressed') === 'true';
+      for (const option of choice.closest('.choices').querySelectorAll('button')) {
+        option.setAttribute('aria-pressed', String(option === choice && !selected));
+      }
+      return;
+    }
+    const button = event.target.closest('button[data-video],button[data-picture]');
+    if (button) openMedia(button);
+  });
+  media.addEventListener('close', () => {
+    const video = mediaBody.querySelector('video');
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      musicSuppressed = false;
+      updateMusic();
+    }
+    mediaBody.replaceChildren();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || index.open || media.open || event.target.matches?.('input,textarea,select')) return;
+    const key = event.key.toLowerCase();
+    if (key === 'arrowright' || key === 'pagedown') navigate(current + 1);
+    else if (key === 'arrowleft' || key === 'pageup') navigate(current - 1);
+    else if (key === 'n') toggleDialog(notes);
+    else if (key === 'i' && !notes.open) toggleDialog(index);
+    else if (key === 'f' && !notes.open && !full.hidden) changeFullscreen();
+    else if (key === 'm' && !notes.open) toggleMusic();
+    else if (key === ' ' && !notes.open && !event.target.closest('button,a,summary')) navigate(current + 1);
+    else return;
+    event.preventDefault();
+  });
+  window.addEventListener('hashchange', () => syncHash(true));
+  syncHash();
+})();
+</script>
+</body>
+</html>
