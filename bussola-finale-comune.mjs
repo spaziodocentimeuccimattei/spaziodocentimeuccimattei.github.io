@@ -1,6 +1,4 @@
-// Finale unico dei cinque percorsi: quattro schermi in fila, ciascuno con un solo «Avanti» (riordino novembre 2026, agente A3).
-//  1. «In questo indirizzo fai tre cose»   2. l'attestato che esplode (+ QR per il ritorno da casa)
-//  3. il video dell'indirizzo               4. «Prova un altro indirizzo»
+// Finale comune: parere facoltativo, riepilogo, attestato, video e altre prove.
 // Firma e istruzioni: docs/bussola/riordino-2026-11/INGRESSO-FINALE.md
 import {esplosione, premio} from './bussola-effetti.mjs?v=20261115-riordino';
 import { prossimiOpenDay } from './orientamento-informazioni.mjs';
@@ -10,6 +8,7 @@ import {qrElemento} from './bussola-qr.mjs?v=20261115-riordino';
 import {CODICE_BREVE_ATTIVO} from './bussola-interruttori.mjs?v=20261118-qr';
 import {pulsanteImmagine, pulsanteAttestato} from './bussola-scarica.mjs?v=20261118-qr';
 import {bloccoEmailAttestato} from './bussola-email-attestato.mjs?v=20261118-qr';
+import {creaFeedback} from './bussola-feedback.mjs?v=20261210-orientamento';
 
 function el(tag, attributi = {}, ...figli) {
   const nodo = document.createElement(tag);
@@ -75,7 +74,7 @@ export function mostraFinale({corso, contenitore, nome = '', treCose = [], apriA
   principale?.classList.add('bt-scuro');
   const conclusi = aggiungiDistintivo(corso);            // il distintivo si ottiene a fine prova
   const voci = (treCose || []).filter(t => typeof t === 'string' && t.trim()).slice(0, 3);
-  const passi = [...(voci.length === 3 ? ['cose'] : []), 'attestato', 'video', 'altri'];
+  const passi = ['feedback', ...(voci.length === 3 ? ['cose'] : []), 'attestato', 'video', 'altri'];
   let indice = 0, attestatoPronto = null, esploso = false, nomeMostrato = nome;
   const radice = el('div', {class: 'bt-finale', 'data-corso': corso});
   contenitore.replaceChildren(radice);
@@ -99,6 +98,15 @@ export function mostraFinale({corso, contenitore, nome = '', treCose = [], apriA
   };
 
   // ---- schermi ----------------------------------------------------------------------------------
+  const feedback = creaFeedback(el, corso, () => vai(1));
+  function schermoFeedback() {
+    return el('section', {class: 'bt-schermo bt-feedback', 'aria-labelledby': 'finaleTitolo'},
+      barra(),
+      el('h1', {class: 'bt-titolo bt-titolo--medio', id: 'finaleTitolo', tabindex: '-1'}, 'Com’è andata la prova?'),
+      el('p', {class: 'bt-frase'}, 'Il tuo parere ci aiuta a migliorare la prova di ', NOMI_BREVI[corso], '.'),
+      feedback, piede());
+  }
+
   function schermoCose() {
     return el('section', {class: 'bt-schermo', 'aria-labelledby': 'finaleTitolo'},
       barra(),
@@ -203,7 +211,7 @@ export function mostraFinale({corso, contenitore, nome = '', treCose = [], apriA
   }
 
   function disegna() {
-    const costruttori = {cose: schermoCose, attestato: schermoAttestato, video: schermoVideo, altri: schermoAltri};
+    const costruttori = {feedback: schermoFeedback, cose: schermoCose, attestato: schermoAttestato, video: schermoVideo, altri: schermoAltri};
     radice.replaceChildren(costruttori[passi[indice]]());
     radice.querySelector('#finaleTitolo')?.focus({preventScroll: true});
   }

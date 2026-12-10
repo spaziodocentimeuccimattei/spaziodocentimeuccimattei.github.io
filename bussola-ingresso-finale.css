@@ -28,6 +28,30 @@
 .bt-finale__passi { margin: 0 0 4px; }
 .bt-finale__piede { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin-top: 8px; }
 
+/* Parere al termine della prova */
+.bt-feedback .bt-frase { margin: 0; }
+.bt-feedback__modulo { width: min(100%, 620px); margin: 0 auto; display: grid; gap: 14px; }
+.bt-feedback__dati { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 0; border: 0; text-align: left; }
+.bt-feedback__nota { margin: 0; font-size: .95rem; }
+.bt-feedback__domanda { min-width: 0; margin: 0; padding: 0; border: 0; }
+.bt-feedback__domanda legend, .bt-feedback__miglioria { font-weight: 700; }
+.bt-feedback__scala { display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 6px; margin-top: 6px; }
+.bt-feedback__scala label { display: flex; gap: 7px; align-items: center; min-height: 44px; padding: 4px 8px; border: 1px solid currentColor; border-radius: 8px; cursor: pointer; }
+.bt-feedback__scala input { flex: 0 0 auto; margin: 0; accent-color: var(--bt-lime); }
+.bt-feedback__scala--breve { grid-template-columns: repeat(2, minmax(0, 100px)); }
+.bt-feedback__risposte-finali { grid-template-columns: repeat(auto-fit, minmax(min(100%, 174px), 1fr)); }
+.bt-feedback__visita { display: grid; gap: 14px; }
+.bt-feedback__visita[hidden], .bt-feedback__domanda[hidden] { display: none; }
+.bt-feedback__esenzione label { display: inline-flex; min-height: 44px; align-items: center; gap: 7px; cursor: pointer; }
+.bt-feedback__esenzione input { margin: 0; accent-color: var(--bt-lime); }
+.bt-feedback__dati details summary { min-height: 32px; cursor: pointer; }
+.bt-feedback__miglioria { display: grid; gap: 6px; }
+.bt-feedback__miglioria select { box-sizing: border-box; width: 100%; min-height: 44px; padding: 6px 10px; font: inherit; font-weight: 500; border-radius: 8px; color: var(--bt-inchiostro); background: var(--bt-carta); }
+.bt-feedback__azioni { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+.bt-feedback__azioni .bt-link { min-height: 44px; }
+.bt-feedback__stato { min-height: 0; margin: 0; }
+.bt-feedback__stato:empty { display: none; }
+
 /* 1 · tre cose */
 .bt-trecose { display: grid; gap: 12px; width: min(100%, 560px); margin: 6px 0 0; padding: 0; list-style: none; counter-reset: cosa; }
 .bt-trecose li {
