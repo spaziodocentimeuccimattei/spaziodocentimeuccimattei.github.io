@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="portal.css?v=20261009-home">
   <link rel="stylesheet" href="orientamento-modulo.css?v=20260925-1">
   <link rel="stylesheet" href="gestione.css?v=20261210-feedback">
+  <link rel="stylesheet" href="gestione-report-bussola.css?v=20261211b">
   <link rel="stylesheet" href="bussola-gestione.css?v=20261014-leggibilita">
   <link rel="stylesheet" href="bussola-tema.css?v=20261115-riordino">
   <link rel="stylesheet" href="portale-lucido.css?v=20261129-pagine-lucide">
@@ -59,6 +60,7 @@
         <p id="globalMessage" class="global-message" role="status" aria-live="polite"></p>
         <nav class="manage-nav" aria-label="Gestione orientamento">
           <button type="button" data-tab="panoramica" hidden>← Tutte le visite</button>
+          <button type="button" data-tab="report">Report Bussola</button>
           <button type="button" data-tab="feedback">Feedback Open Day</button>
           <details id="otherTools" class="manage-tools">
             <summary>Apri gli strumenti di gestione</summary>
@@ -147,6 +149,28 @@
         <section class="tab-panel" data-panel="datePassate" tabindex="-1" hidden>
           <h2 class="panel-title">Date passate in agenda</h2>
           <ul class="agenda-list visit-list" id="pastAppointments"></ul>
+        </section>
+
+        <section class="tab-panel" data-panel="report" tabindex="-1" aria-labelledby="reportBussolaTitle" hidden>
+          <h2 class="panel-title" id="reportBussolaTitle">Report Bussola</h2>
+          <p class="panel-help">Partecipanti, attività per indirizzo, scelte, questionario e parere finale. Solo numeri aggregati e anonimi: nessun nome.</p>
+          <form id="reportBussolaForm" class="rb-form">
+            <label>Periodo<select name="periodo">
+              <option value="tutto">Tutto il periodo</option><option value="oggi">Oggi</option>
+              <option value="7">Ultimi 7 giorni</option><option value="30">Ultimi 30 giorni</option>
+              <option value="mese">Questo mese</option><option value="libero">Date a scelta</option>
+            </select></label>
+            <label>Dal <input name="dal" type="date" min="2026-09-01"></label>
+            <label>Al <input name="al" type="date" min="2026-09-01"></label>
+            <button type="submit">Aggiorna il report</button>
+          </form>
+          <div class="rb-downloads" aria-label="Scarica il report">
+            <button type="button" class="rb-pdf" id="reportBussolaPdf" disabled>Scarica PDF</button>
+            <button type="button" class="rb-xlsx" id="reportBussolaXlsx" disabled>Scarica Excel</button>
+            <button type="button" class="rb-csv" id="reportBussolaCsv" disabled>Scarica CSV</button>
+          </div>
+          <p class="global-message" id="reportBussolaStatus" role="status" aria-live="polite"></p>
+          <div class="rb-results" id="reportBussolaResults"></div>
         </section>
 
         <section class="tab-panel" data-panel="feedback" tabindex="-1" aria-labelledby="feedbackBussolaTitle" hidden>
@@ -323,7 +347,7 @@
     <p>IIS Meucci - Mattei | Decimomannu</p>
     <p>Area riservata alla Funzione Strumentale per l’orientamento.</p>
   </footer>
-  <script type="module" src="gestione.js?v=20261210-feedback"></script>
+  <script type="module" src="gestione.js?v=20261211-report-b"></script>
 <script type="module" src="bussola-gestione.mjs?v=20261115-riordino"></script>
 </body>
 </html>
