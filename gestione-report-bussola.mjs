@@ -1,4 +1,4 @@
-// Report Bussola per la Funzione Strumentale (11/12/2026).
+// Report Bussola per la Funzione Strumentale (11/12/2026; visite e open day aggiunti lo stesso giorno).
 // Solo numeri aggregati: nessun nome, nessun testo libero. I dati arrivano dalla funzione
 // Edge `bussola-report`, che ricontrolla la sessione FS e chiama `public.bussola_report`.
 import { csvCell } from './bussola-records-core.mjs?v=20261115-riordino';
@@ -56,6 +56,9 @@ export function tabelleReport(r) {
     righe: (r.questionario || []).map((q) => [q.ord_domanda, q.domanda, q.opzione, q.indirizzo, q.n]) });
   t.push({ nome: 'Indirizzo che emerge', colonne: ['Indirizzo', 'Questionari in cui prevale', 'Scelte collegate', 'Opzioni collegate', 'Scelte per opzione'],
     righe: (r.prevalente || []).slice().sort((a, b) => a.ordine - b.ordine).map((p) => [p.indirizzo, p.prevalente, p.scelte, p.opzioni, p.scelte_per_opzione]) });
+  t.push({ nome: 'Visite e open day', colonne: ['Giorno', 'Stato', 'Dove e che cosa', 'Dispositivi', 'Attività', 'Concluse', 'Questionari completi', 'Pareri', 'Pareri «sì»', ...CORSI],
+    righe: (r.visite || []).map((v) => [v.data, v.futura ? 'In programma' : 'Svolta', (v.eventi || []).map((e) => `${e.luogo} (${e.tipo})`).join('; '),
+      v.dispositivi, v.attivita, v.concluse, v.questionari_completi, v.pareri, v.pareri_si, ...CORSI.map((c) => (v.per_indirizzo || {})[c] || 0)]), date: true });
   t.push({ nome: 'Attività per giorno', colonne: ['Giorno', 'Attività'], righe: (r.giorni || []).map((g) => [g.giorno, g.attivita]), date: true });
   t.push({ nome: 'Parere finale', colonne: ['Intenzione di iscriversi', 'Risposte'],
     righe: (r.parere || []).slice().sort((a, b) => a.ordine - b.ordine).map((p) => [(INTENZIONI.find((i) => i[0] === p.intenzione) || [, p.intenzione])[1], p.n]) });
@@ -123,6 +126,55 @@ function impilata(parti, totale, etichetta) {
   return track;
 }
 
+const COLORE_VISITA = '#d9822b';
+function cardVisite(r) {
+  const v = r.visite || [];
+  const c = card('Visite svolte e open day', 'Entrano da sole appena una visita viene confermata nel calendario della Commissione. Per ogni giornata: dove eravamo e quanti hanno aperto la Bussola per la prima volta quel giorno.');
+  c.dataset.rb = 'visite';
+  if (!v.length) { c.append(el('p', 'rb-vuoto', 'Nessuna visita confermata nel periodo scelto.')); return c; }
+  const svolte = v.filter((x) => !x.futura);
+  const somma = (k) => svolte.reduce((s, x) => s + (x[k] || 0), 0);
+  const res = el('div', 'rb-res');
+  for (const [n, l] of [[svolte.length, 'giornate svolte'], [v.length - svolte.length, 'in programma'], [somma('dispositivi'), 'dispositivi'], [somma('attivita'), 'attività'], [somma('concluse'), 'concluse'], [somma('questionari_completi'), 'questionari completi']]) {
+    const s = el('span'); s.append(el('b', null, nf.format(n)), ` ${l}`); res.append(s);
+  }
+  c.append(res, legenda([['Attività concluse con attestato', '#2f8f5b'], ['Altre attività', '#9fb3bf'], ['Open day a scuola', COLORE_VISITA]]));
+  const max = Math.max(1, ...v.map((x) => x.attivita));
+  const lista = el('ol', 'rb-visite');
+  for (const x of v) {
+    const li = el('li', `rb-visita${x.futura ? ' is-futura' : ''}`);
+    const testa = el('div', 'rb-vtesta');
+    testa.append(el('strong', 'rb-vdata', dataIt(x.data)));
+    for (const e of x.eventi || []) testa.append(el('span', `rb-vtag${e.dove === 'sede' ? ' is-sede' : ''}`, `${e.luogo} · ${e.tipo}`));
+    li.append(testa);
+    if (x.futura) li.append(el('div', 'rb-vnum', 'In programma: i numeri arrivano dopo la visita.'));
+    else if (!x.attivita && !x.questionari_completi) li.append(el('div', 'rb-vnum', 'Nessun nuovo accesso alla Bussola quel giorno.'));
+    else {
+      const track = el('div', 'rb-vtrack');
+      track.style.width = `${Math.max(3, (100 * x.attivita) / max)}%`;
+      track.append(impilata([{ nome: 'Concluse con attestato', n: x.concluse, colore: '#2f8f5b' }, { nome: 'Altre attività', n: x.attivita - x.concluse, colore: '#9fb3bf' }], x.attivita, `${x.attivita} attività, ${x.concluse} concluse`));
+      const num = el('div', 'rb-vnum');
+      const pl = (n, uno, tanti) => (n === 1 ? uno : tanti);
+      num.append(el('b', null, nf.format(x.dispositivi)), pl(x.dispositivi, ' dispositivo · ', ' dispositivi · '), el('b', null, nf.format(x.attivita)), ' attività · ',
+        el('b', null, nf.format(x.concluse)), pl(x.concluse, ' conclusa · ', ' concluse · '),
+        el('b', null, nf.format(x.questionari_completi)), pl(x.questionari_completi, ' questionario completo', ' questionari completi'));
+      if (x.pareri) num.append(` · ${nf.format(x.pareri)} ${pl(x.pareri, 'parere', 'pareri')}, ${nf.format(x.pareri_si)} «sì, penso di iscrivermi»`);
+      const chips = el('div', 'rb-vchips');
+      for (const corso of CORSI) {
+        const n = (x.per_indirizzo || {})[corso];
+        if (!n) continue;
+        const chip = el('span', 'rb-vchip', `${corso} ${n}`);
+        chip.style.borderColor = COLORI[corso]; chip.style.color = COLORI[corso];
+        chips.append(chip);
+      }
+      li.append(track, num, chips);
+    }
+    lista.append(li);
+  }
+  c.append(lista);
+  return c;
+}
+
 export function disegnaReport(dest, r, periodo, corsoScelte = 'SSAS') {
   const k = r.kpi || {};
   const out = [];
@@ -143,6 +195,7 @@ export function disegnaReport(dest, r, periodo, corsoScelte = 'SSAS') {
     tiles.append(t);
   }
   out.push(tiles);
+  out.push(cardVisite(r));
 
   // Esiti per indirizzo
   const esiti = card('Come finiscono le attività, per indirizzo', 'Ogni barra è un indirizzo; i colori dicono a che punto sono arrivati.');
@@ -160,6 +213,7 @@ export function disegnaReport(dest, r, periodo, corsoScelte = 'SSAS') {
 
   // Scelte nelle attività
   const scelte = card('Che cosa hanno scelto nelle attività', 'Solo i lavori conclusi con attestato.');
+  scelte.dataset.rb = 'scelte';
   const ctrl = el('label', 'rb-ctrl', 'Indirizzo ');
   const sel = el('select', 'rb-select');
   sel.dataset.rbCorso = '';
@@ -232,16 +286,20 @@ export function disegnaReport(dest, r, periodo, corsoScelte = 'SSAS') {
   out.push(dom);
 
   // Giorni
-  const giorni = card('Quando: attività per giorno', 'Giorno dell’ultimo salvataggio di ogni attività.');
+  const giorni = card('Calendario generale: attività per giorno', 'Tutti i giorni, con o senza visita. Giorno dell’ultimo salvataggio di ogni attività; in arancione i giorni con una visita o un open day.');
   const g = r.giorni || [];
+  const giorniVisita = new Map((r.visite || []).filter((x) => !x.futura).map((x) => [x.data, (x.eventi || []).map((e) => e.luogo).join(', ')]));
   if (!g.length) giorni.append(el('p', 'rb-vuoto', 'Nessuna attività nel periodo scelto.'));
   else {
+    giorni.append(legenda([['Giorno con visita o open day', COLORE_VISITA], ['Altri giorni', '#2a7f62']]));
     const max = Math.max(...g.map((x) => x.attivita));
     const area = el('div', 'rb-cols');
     for (const x of g) {
       const col = el('div', 'rb-col');
-      col.title = `${dataIt(x.giorno)}: ${x.attivita} attività`;
+      const visita = giorniVisita.get(x.giorno);
+      col.title = `${dataIt(x.giorno)}: ${x.attivita} attività${visita ? ` · ${visita}` : ''}`;
       const b = el('div', 'rb-colbar'); b.style.height = `${Math.max(2, (100 * x.attivita) / max)}%`;
+      if (visita) b.style.background = COLORE_VISITA;
       if (x.attivita === max) col.append(el('span', 'rb-colval', String(x.attivita)));
       col.append(b);
       area.append(col);
@@ -258,7 +316,7 @@ export function disegnaReport(dest, r, periodo, corsoScelte = 'SSAS') {
   out.push(parere);
 
   const note = el('p', 'rb-nota');
-  note.textContent = 'Come si conta: la Bussola è anonima, un partecipante è un link o un dispositivo, non uno studente identificato. Le prove tecniche sono escluse. Il periodo usa il giorno dell’ultimo salvataggio di attività e questionari. «Concluse» = attestato generato; «portate in fondo» comprende chi ha fatto tutti i passaggi senza generarlo.';
+  note.textContent = 'Come si conta: la Bussola è anonima, un partecipante è un link o un dispositivo, non uno studente identificato. Le prove tecniche sono escluse. Il periodo usa il giorno dell’ultimo salvataggio di attività e questionari; le visite usano invece il giorno del primo accesso, così ogni dispositivo conta una volta sola, nel giorno in cui ha cominciato. «Concluse» = attestato generato; «portate in fondo» comprende chi ha fatto tutti i passaggi senza generarlo.';
   out.push(note);
 
   dest.replaceChildren(...out);
@@ -276,13 +334,13 @@ export function contenutoStampa(report, periodo) {
   const base = document.createElement('div');
   base.className = 'rb-results';
   disegnaReport(base, report, periodo, CORSI[0]);
-  const scelteBase = base.children[3];
+  const scelteBase = base.querySelector('[data-rb="scelte"]');
   scelteBase.querySelector('.rb-h').textContent = `Che cosa hanno scelto nelle attività · ${CORSI[0]}`;
   let dopo = scelteBase;
   for (const corso of CORSI.slice(1)) {
     const tmp = document.createElement('div');
     disegnaReport(tmp, report, periodo, corso);
-    const card = tmp.children[3];
+    const card = tmp.querySelector('[data-rb="scelte"]');
     card.querySelector('.rb-h').textContent = `Che cosa hanno scelto nelle attività · ${corso}`;
     dopo.after(card);
     dopo = card;
@@ -297,7 +355,7 @@ export function stampaReport(contenuto, periodo) {
   w.document.write('<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Report Bussola</title></head><body><p>Preparazione del report…</p></body></html>');
   w.document.close();
   const copia = contenuto.cloneNode(true);
-  fetch(new URL('gestione-report-bussola.css?v=20261211b', location.href)).then((r) => r.text()).catch(() => '').then((css) => {
+  fetch(new URL('gestione-report-bussola.css?v=20261211c', location.href)).then((r) => r.text()).catch(() => '').then((css) => {
     const d = w.document;
     d.title = `Report Bussola · ${periodo}`;
     const stile = d.createElement('style');
