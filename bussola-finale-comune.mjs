@@ -102,8 +102,8 @@ export function mostraFinale({corso, contenitore, nome = '', treCose = [], apriA
   function schermoFeedback() {
     return el('section', {class: 'bt-schermo bt-feedback', 'aria-labelledby': 'finaleTitolo'},
       barra(),
-      el('h1', {class: 'bt-titolo bt-titolo--medio', id: 'finaleTitolo', tabindex: '-1'}, 'Com’è andata la prova?'),
-      el('p', {class: 'bt-frase'}, 'Il tuo parere ci aiuta a migliorare la prova di ', NOMI_BREVI[corso], '.'),
+      el('h1', {class: 'bt-titolo bt-titolo--medio', id: 'finaleTitolo', tabindex: '-1'}, 'Com’è andata la tua visita a scuola?'),
+      el('p', {class: 'bt-frase'}, 'Il tuo parere ci aiuta a migliorare l’orientamento al Meucci–Mattei.'),
       feedback, piede());
   }
 
