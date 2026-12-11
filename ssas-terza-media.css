@@ -168,6 +168,9 @@ body #stepNav:empty{display:none}
  .tm-scene-context{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
  .tm-handoff .tm-scene-panel{display:grid;grid-template-columns:1fr 1fr;align-items:center}
 }
+/* Finale su schermo largo (PC dello stand, LIM): attestato e biglietto stanno affiancati e servono
+   gli stessi 1040 px degli altri indirizzi. Con 620 px il biglietto si stringeva e il QR usciva per metà. */
+@media(min-width:1100px){.ssas-page main:has(.bt-finale){max-width:1040px;padding-inline:24px}}
 
 /* Riepilogo («Rivedi il tuo lavoro») */
 .tm-summary-head{display:flex;align-items:center;gap:12px;margin:12px 0}
