@@ -1,5 +1,15 @@
 # Modifiche al server da applicare (Bussola) — documento per il committente
 
+## Aggiornamento dell'8 dicembre 2026: applicato
+
+Con il sì di Salvatore dell'8/12/2026:
+- **Scadenza** applicata con data provvisoria **2027-02-28** (la nota MIM 2027/28 non era ancora uscita). Tutti i 302 lavori attivi ora scadono il 28/02/2027 a mezzanotte (ora italiana); nessuna scadenza accorciata, nessun lavoro scaduto riaperto. Le scadenze precedenti sono salvate sul server in `backup_bussola.scadenze_20261208` (schema non esposto al browser). Se la nota MIM dà un'altra data, si riesegue il file con la data nuova.
+- **Codice breve**: `bussola-codice-ritorno.sql` applicato (tabelle vuote, funzioni, controlli).
+- **Funzione `bussola-esperienze`** pubblicata (versione 8): è un `index.ts` di una riga che importa il codice del repository fissato al commit `711244c` (stesso contenuto di questa cartella a quella data). Versione precedente identica al commit `a18be46`: per tornare indietro si pubblica quella.
+- `CODICE_BREVE_ATTIVO` è ancora `false`: si accende dopo la prova dal telefono.
+
+---
+
 Stato al 15 novembre 2026: **tutto preparato, niente applicato**. Nessun file qui sotto è stato eseguito sul database vero né pubblicato. Servono il tuo sì esplicito (e, per la scadenza, la data ufficiale).
 
 Parole usate: «server» è il servizio online (Supabase) dove la Bussola salva i lavori dei ragazzi; «migrazione» è un file di istruzioni che cambia il database; «funzione» è il programma che sta sul server e risponde alla Bussola (`bussola-esperienze`); «token» è il lungo codice segreto che identifica un lavoro (quello dei link personali e del QR).

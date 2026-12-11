@@ -6,8 +6,12 @@ import {readFile} from 'node:fs/promises';
 
 let checks = 0;
 const eq = (a, b, m) => { assert.deepEqual(a, b, m); checks++; };
-const file = await readFile(new URL('../supabase/sql/bussola-scadenza-lavori.sql', import.meta.url), 'utf8');
+const originale = await readFile(new URL('../supabase/sql/bussola-scadenza-lavori.sql', import.meta.url), 'utf8');
 const SEGNAPOSTO = "'SEGNAPOSTO-DA-CONFERMARE'";
+// Il file in archivio può contenere la data già applicata (dall'8/12/2026: 2027-02-28): la prova lavora sempre sul segnaposto.
+const PARAMETRO = /(ultimo_giorno constant text:=)'([^']*)'/;
+assert.ok(PARAMETRO.test(originale) && /^(SEGNAPOSTO-DA-CONFERMARE|\d{4}-\d{2}-\d{2})$/.test(originale.match(PARAMETRO)[2]), 'nel file c\'è il segnaposto o una data AAAA-MM-GG'); checks++;
+const file = originale.replace(PARAMETRO, `$1${SEGNAPOSTO}`);
 assert.ok(file.includes(SEGNAPOSTO), 'il file contiene il segnaposto visibile in cima'); checks++;
 assert.ok(file.indexOf(SEGNAPOSTO) < 3500, 'il parametro sta nelle prime righe'); checks++;
 
