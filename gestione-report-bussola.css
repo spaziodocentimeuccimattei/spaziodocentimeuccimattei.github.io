@@ -45,6 +45,18 @@
 .rb-colval { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: .72rem; font-weight: 800; }
 .rb-colaxis { margin-top: 6px; color: var(--muted, #5b7280); font-size: .78rem; }
 .rb-vuoto { color: var(--muted, #5b7280); font-size: .85rem; }
+.rb-visite { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rb-visita { padding: 10px 12px; border: 1px solid #e3ebef; border-radius: 12px; background: #fbfcfd; break-inside: avoid; }
+.rb-visita.is-futura { border-style: dashed; background: #fff; opacity: .8; }
+.rb-vtesta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 8px; }
+.rb-vdata { min-width: 6.5em; color: var(--navy, #123c57); font-size: .95rem; font-variant-numeric: tabular-nums; }
+.rb-vtag { padding: 2px 8px; border-radius: 999px; background: #e8f0f3; color: #304e62; font-size: .78rem; font-weight: 700; }
+.rb-vtag.is-sede { background: #d9822b; color: #fff; }
+.rb-vtrack { min-width: 0; margin: 0 0 6px; }
+.rb-vnum { color: var(--muted, #5b7280); font-size: .8rem; line-height: 1.45; }
+.rb-vnum b { color: var(--navy, #123c57); }
+.rb-vchips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.rb-vchip { padding: 1px 7px; border: 1px solid; border-radius: 999px; background: #fff; font-size: .72rem; font-weight: 800; }
 .rb-results, .rb-print { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .rb-print .rb-card, .rb-print .rb-tile { break-inside: avoid; }
 @media (max-width: 560px) {

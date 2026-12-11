@@ -1,6 +1,6 @@
 import {compareAppointments,italyToday as today} from './scuole-calendario.mjs?v=20261116-agenda';
 import { installaFeedbackBussola } from './gestione-feedback-bussola.mjs?v=20261210';
-import { installaReportBussola } from './gestione-report-bussola.mjs?v=20261211b';
+import { installaReportBussola } from './gestione-report-bussola.mjs?v=20261211c';
 
 const managementParams=new URLSearchParams(location.search);
 if(location.hash==='#bussola'&&managementParams.get('strumenti')!=='bussola'){

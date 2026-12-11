@@ -316,7 +316,8 @@ select coalesce(intenzione, 'non risponde') as intenzione,
 from public.bussola_feedback_attivita
 where (p_dal = '' or giorno >= nullif(p_dal, '')::date) and (p_al = '' or giorno <= nullif(p_al, '')::date)
 group by 1 order by 2
-) x)
+) x),
+  'visite', public.bussola_visite(p_dal, p_al)
 );
 $fn$;
 
