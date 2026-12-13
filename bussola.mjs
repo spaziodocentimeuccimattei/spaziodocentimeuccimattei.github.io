@@ -1,6 +1,6 @@
 import { freshState, readState, clearState, sanitizeState, suggestCourses, validateContent } from './bussola-core.mjs?v=20261115-riordino';
 import { el, button, link, storage, persist as persistLocal, loadData, focusHeading } from './bussola-ui.mjs?v=20261115-riordino';
-import {questionnaireRemote} from './bussola-questionario-remote.mjs?v=20261112';
+import {questionnaireRemote} from './bussola-questionario-remote.mjs?v=20261213-solo-orientamento';
 import { activityDestination as rawDestination } from './bussola-navigazione.mjs?v=20261019-accessi';
 import { openDayCard } from './bussola-prossimo-passo.mjs?v=20261129-diciture';
 import { esplosione, scintilla } from './bussola-effetti.mjs?v=20261115-riordino';
@@ -58,7 +58,7 @@ function showSavedPath() {
 
 // Sullo stesso dispositivo si alternano persone diverse: «Inizia» deve partire da zero.
 // Chi inizia una nuova Bussola non eredita il codice personale di chi c'era prima (e quindi i suoi percorsi
-// negli indirizzi e le sue risposte nel monitoraggio). Fanno eccezione gli alunni entrati con il codice della classe,
+// negli indirizzi e le sue risposte nel percorso salvato). Fanno eccezione gli alunni entrati con il codice della classe,
 // che restano legati al proprio registro. La pagina si ricarica per ripartire pulita.
 const NEW_START = 'bussola-avvio-nuovo';
 function restartAsNewPerson(next) {

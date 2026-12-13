@@ -18,7 +18,7 @@ export function questionnaireRemote({status,loaded,links}){
  }
  async function sync(){
   if(busy||conflict||!dirty)return;busy=true;status('Risposte conservate sul dispositivo · salvataggio online…');
-  try{await connect();while(dirty){const v=version,s=structuredClone(snapshot),op=operation;const r=await api('questionnaire_save',{state:s,revision,operation:op});revision=r.revision;if(v===version)dirty=false;keep();}status('Risposte salvate. Sono consultabili nell’area docenti riservata.');}
+  try{await connect();while(dirty){const v=version,s=structuredClone(snapshot),op=operation;const r=await api('questionnaire_save',{state:s,revision,operation:op});revision=r.revision;if(v===version)dirty=false;keep();}status('Risposte salvate.');}
   catch(e){if(e.status===409)conflict=true;status(conflict?e.message:'Risposte conservate sul dispositivo. Premi «Riprova il salvataggio» quando torna la connessione.',true,{conflict});}
   finally{busy=false;}
  }

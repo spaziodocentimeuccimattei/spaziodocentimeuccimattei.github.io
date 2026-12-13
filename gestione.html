@@ -8,9 +8,8 @@
   <title>Gestione orientamento | IIS Meucci - Mattei | Decimomannu</title>
   <link rel="stylesheet" href="portal.css?v=20261009-home">
   <link rel="stylesheet" href="orientamento-modulo.css?v=20260925-1">
-  <link rel="stylesheet" href="gestione.css?v=20261210-feedback">
+  <link rel="stylesheet" href="gestione.css?v=20261213-solo-orientamento">
   <link rel="stylesheet" href="gestione-report-bussola.css?v=20261211c">
-  <link rel="stylesheet" href="bussola-gestione.css?v=20261014-leggibilita">
   <link rel="stylesheet" href="bussola-tema.css?v=20261115-riordino">
   <link rel="stylesheet" href="portale-lucido.css?v=20261129-pagine-lucide">
 </head>
@@ -46,7 +45,7 @@
           <div class="commission-links" id="commissionLinks" hidden>
             <a href="una-scuola-da-vivere.html"><strong>Il calendario delle date</strong><span>Tutte le scuole, giorni, orari e luoghi degli appuntamenti</span></a>
             <a href="territorio.html"><strong>Territori e scuole</strong><span>I dati Istat e le scuole da incontrare</span></a>
-            <a href="bussola-docenti.html"><strong>Area docenti Bussola</strong><span>Crea la classe, codice e QR, lavori degli alunni</span></a>
+            <a href="bussola-docenti.html"><strong>Area docenti Bussola</strong><span>Prepara il codice e il QR per le prove di orientamento</span></a>
             <a href="orientamento.html"><strong>Area della Commissione</strong><span>Documenti condivisi della Commissione</span></a>
           </div>
         </form>
@@ -70,7 +69,7 @@
               <button type="button" data-tab="candidature">Disponibilità docenti</button>
               <button type="button" data-tab="proposte">Mattinée</button>
               <button type="button" data-tab="scuole">Scuole e visite</button>
-              <button type="button" data-tab="bussola">Classi e codici Bussola</button>
+              <button type="button" data-tab="bussola">Codici delle prove Bussola</button>
               <button type="button" data-tab="excel">Esportazioni</button>
             </div>
           </details>
@@ -216,12 +215,9 @@
         </section>
 
         <section class="tab-panel" data-panel="bussola" tabindex="-1" hidden>
-          <h2 class="panel-title">Classi e codici della Bussola</h2>
-          <div class="bussola-explain">
-            <p class="panel-help">Qui generi il <b>codice della classe</b> (sei caratteri) e il <b>QR</b> da dare agli alunni delle medie: apri «Crea una classe e genera il codice», compila scuola, comune e classe e premi il pulsante. Se la classe esiste già, scegli indirizzo, scuola e classe per ritrovare il codice, i lavori e gli attestati.</p>
-            <p class="panel-help">I colleghi della Commissione Orientamento non entrano in questa Gestione: con la loro password usano l’<a href="bussola-docenti.html">Area docenti Bussola</a>, dove creano le classi, mostrano codice e QR e seguono i lavori delle classi che hanno creato o aperto con il codice.</p>
-          </div>
-          <div id="bussolaManagement"></div>
+          <h2 class="panel-title">Codici per le prove di orientamento</h2>
+          <p>Prepara o recupera il codice e il QR nell’area docenti della Bussola.</p>
+          <p><a href="bussola-docenti.html">Apri i codici di orientamento</a></p>
         </section>
 
         <section class="tab-panel" data-panel="candidature" tabindex="-1" hidden>
@@ -347,7 +343,6 @@
     <p>IIS Meucci - Mattei | Decimomannu</p>
     <p>Area riservata alla Funzione Strumentale per l’orientamento.</p>
   </footer>
-  <script type="module" src="gestione.js?v=20261211-report-c"></script>
-<script type="module" src="bussola-gestione.mjs?v=20261115-riordino"></script>
+  <script type="module" src="gestione.js?v=20261213-solo-orientamento"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ const appointment=(scuola_id,data,ora_inizio)=>({scuola_id,data,ora_inizio,stato
 const env=await isolatedOrientation({now:'2026-10-20T12:00:00Z',seed:{
  orientamento_attivita:[record(ids.pending,'2026-10-14','da_confermare'),record(ids.future,'2026-11-09','da_confermare'),record(ids.confirmed,'2026-10-13','confermata')],
  orientamento_appuntamenti:[
-   appointment('uta-sede','2026-10-15','09:30'),
+   {...appointment('uta-sede','2026-10-15','09:30'),alunni:['Presenza fittizia da conservare']},
    appointment('uta-sede','2026-10-15','10:30'),
    appointment('sanluri-calasanzio','2026-10-14','09:00'),
    appointment('decimoputzu-gramsci','2026-11-19','09:00'),
@@ -34,7 +34,7 @@ w.fetch=async(url,options={})=>{
  if(failNextList&&payload.action==='list_contributions'){failNextList=false;throw new Error('Ricaricamento non disponibile nella prova');}
  return env.handler(new Request('http://127.0.0.1:8765/functions/v1/orientamento',{...options,headers:{...options.headers,Origin:'http://127.0.0.1:8765'}}));
 };
-async function module(url){if(!modules.has(url.href))modules.set(url.href,new vm.SourceTextModule(await readFile(fileURLToPath(url),'utf8'),{context,identifier:url.href}));return modules.get(url.href);}
+async function module(url){if(!modules.has(url.href))modules.set(url.href,new vm.SourceTextModule((await readFile(fileURLToPath(url),'utf8')).replace('function schoolsSheet()', 'globalThis.testDatesSheet = datesSheet;\nfunction schoolsSheet()'),{context,identifier:url.href}));return modules.get(url.href);}
 const m=await module(new URL('gestione.js',base));await m.link((id,parent)=>module(new URL(id,parent.identifier)));await m.evaluate();
 const $=id=>w.document.getElementById(id),row=id=>w.document.querySelector(`[data-activity-id="${id}"]`),recordById=id=>env.tables.get('orientamento_attivita').find(r=>r.id===id);
 const eq=(actual,expected,label)=>{assert.deepEqual(actual,expected,label);checks++;};
@@ -51,6 +51,17 @@ try{
  eq(upcoming.querySelectorAll('[data-school="uta-sede"]').length,0);
  eq(past.querySelectorAll('[data-school="uta-sede"]').length,2);
  eq($('appointmentSchool').options.length,24);
+ const sheets=JSON.stringify(w.testDatesSheet());
+ eq(sheets.includes('Docenti assegnati'),true);
+ eq(sheets.includes('Alunni partecipanti'),false);
+ eq(sheets.includes('Presenza fittizia da conservare'),false);
+ const school=[...$('cockpitGroups').querySelectorAll('button')].find(item=>item.textContent.includes('Uta'));
+ school.click();
+ eq($('schoolSheet').open,true);
+ eq($('schoolSheetBody').textContent.includes('Presenza fittizia da conservare'),false);
+ eq($('schoolSheetBody').textContent.includes('Salva alunni'),false);
+ eq($('schoolSheetBody').textContent.includes('Aggiungi docente'),true);
+ $('schoolSheet').close();
  const missing=$('pendingList').querySelectorAll('li[data-school="uta-sede"]');
  eq(missing.length,1,'una riga per scuola e giorno, anche con più orari');
  eq(missing[0].querySelector('.visit-hour').textContent,'dalle 09:30 · dalle 10:30');
@@ -114,6 +125,7 @@ try{
  button(row(ids.confirmed),'Annulla registrazione').click();button(row(ids.confirmed),'Sì, annulla registrazione').click();
  await until(()=>recordById(ids.confirmed).archiviata&&!row(ids.confirmed),'annullamento di una conferma esistente');
  eq(env.tables.get('orientamento_attivita').length,3,'nessuna cancellazione fisica');
+ eq(env.tables.get('orientamento_appuntamenti').find(item=>item.scuola_id==='uta-sede'&&item.ora_inizio==='09:30').alunni,['Presenza fittizia da conservare'],'dati storici conservati');
  eq(calls.filter(a=>a==='confirm_activity').length,1,'una sola conferma: quella della correzione FS di una data passata');eq(nativeDialogs,0);
  eq(errors,[],'nessun errore DOM');
  console.log(JSON.stringify({checks,status:'superato',scope:'FS, annullamento da scheda e modulo, errore e ripresa, date future, correzione FS di una data passata già confermata, conservazione e notifica',realDataUsed:false}));
