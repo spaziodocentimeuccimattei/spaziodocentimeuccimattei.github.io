@@ -17,7 +17,7 @@ const env=await isolatedOrientation({now:'2026-10-20T12:00:00Z',seed:{
    appointment('decimoputzu-gramsci','2026-11-19','09:00'),
  ],
 }});
-const errors=[],calls=[],virtualConsole=new VirtualConsole();virtualConsole.on('jsdomError',e=>errors.push(e.message));
+const errors=[],calls=[],feedbackFilters=[],virtualConsole=new VirtualConsole();virtualConsole.on('jsdomError',e=>errors.push(e.message));
 const dom=new JSDOM(await readFile(new URL('gestione.html',base),'utf8'),{url:'http://127.0.0.1:8765/gestione.html',runScripts:'outside-only',pretendToBeVisual:true,virtualConsole});
 const w=dom.window,context=dom.getInternalVMContext(),modules=new Map();let failNextList=false,nativeDialogs=0,checks=0;
 const NativeDate=w.Date;
@@ -31,6 +31,12 @@ w.HTMLDialogElement.prototype.close=function(){this.open=false;};
 w.confirm=()=>{nativeDialogs++;throw new Error('Finestra nativa non disponibile');};
 w.fetch=async(url,options={})=>{
  const payload=JSON.parse(options.body);calls.push(payload.action);
+ if(payload.action==='list_bussola_feedback'){
+  feedbackFilters.push(payload.visita);
+  const responses=[true,false].map(visita_sede=>({giorno:'2026-10-15',attivita:'ssas',visita_sede}));
+  const risposte=payload.visita==='si'?responses.filter(item=>item.visita_sede):responses;
+  return Response.json({risposte,successivo:''});
+ }
  if(failNextList&&payload.action==='list_contributions'){failNextList=false;throw new Error('Ricaricamento non disponibile nella prova');}
  return env.handler(new Request('http://127.0.0.1:8765/functions/v1/orientamento',{...options,headers:{...options.headers,Origin:'http://127.0.0.1:8765'}}));
 };
@@ -127,6 +133,14 @@ try{
  eq(env.tables.get('orientamento_attivita').length,3,'nessuna cancellazione fisica');
  eq(env.tables.get('orientamento_appuntamenti').find(item=>item.scuola_id==='uta-sede'&&item.ora_inizio==='09:30').alunni,['Presenza fittizia da conservare'],'dati storici conservati');
  eq(calls.filter(a=>a==='confirm_activity').length,1,'una sola conferma: quella della correzione FS di una data passata');eq(nativeDialogs,0);
+ w.document.querySelector('[data-tab="feedback"]').click();
+ await until(()=>$('feedbackBussolaStatus').textContent.includes('Questionari nella selezione: 1.'),'feedback delle visite in sede');
+ eq(feedbackFilters,['si'],'il riepilogo Open Day parte dalle visite in sede');
+ const feedback=$('feedbackBussolaForm');
+ feedback.elements.visita.value='';
+ submit(feedback);
+ await until(()=>$('feedbackBussolaStatus').textContent.includes('Questionari nella selezione: 2.'),'feedback generale disponibile');
+ eq(feedbackFilters,['si',''],'il filtro può essere modificato');
  eq(errors,[],'nessun errore DOM');
  console.log(JSON.stringify({checks,status:'superato',scope:'FS, annullamento da scheda e modulo, errore e ripresa, date future, correzione FS di una data passata già confermata, conservazione e notifica',realDataUsed:false}));
 }finally{w.close();}
