@@ -90,7 +90,7 @@ export async function apriConCodice(testo, ui) {
       el('ul', {class: 'bt-distintivi', 'aria-label': 'I distintivi ottenuti'}, [...mostrati].map(c => el('li', {}, el('span', {class: 'bt-distintivo bt-distintivo--piccolo', 'data-corso': c, 'aria-label': `${NOMI_BREVI[c]}: ottenuto`}, NOMI_BREVI[c])))),
       el('div', {class: 'bt-bentornato__azioni'},
         el('a', {class: 'bt-pulsante bt-pulsante--secondario', href: 'missioni.html', id: 'bentornatoAltro'}, 'Prova un altro indirizzo'),
-        el('a', {class: 'bt-pulsante bt-pulsante--secondario', href: 'famiglie.html#iscrizione', id: 'bentornatoIscrizione'}, 'Come ci si iscrive')),
+        el('a', {class: 'bt-pulsante bt-pulsante--secondario', href: 'iscrizioni.html', id: 'bentornatoIscrizione'}, 'Come ci si iscrive')),
       el('p', {class: 'bt-finale__opendays'}, el('strong', {}, 'Open Day a Decimomannu: '), giorni.length ? `${giorni.join(' · ')} · ${OPEN_DAY_LUOGO}` : '', ' ', el('a', {href:'visite.html#open-day'}, 'Date e visite'))), progetto.corso);
   }
 

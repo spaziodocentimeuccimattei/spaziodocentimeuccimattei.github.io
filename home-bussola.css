@@ -123,3 +123,8 @@
 @media (max-width: 44em) {
   .of-home-bussola .of-gallery { margin: 0 var(--of-gutter) 1rem; border-radius: 1rem; }
 }
+/* Fascia iscrizioni in home: il link va in evidenza come pulsante. */
+.of-home-bussola .of-enrol-band a:not(.of-messenger) {
+  padding: .55rem 1.2rem; border-radius: 999px; color: #10283a; background: var(--bt-lime-chiaro); text-decoration: none;
+}
+.of-home-bussola .of-enrol-band a:not(.of-messenger):hover { text-decoration: underline; text-underline-offset: 4px; }
