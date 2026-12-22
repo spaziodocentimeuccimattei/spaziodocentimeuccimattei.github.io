@@ -139,6 +139,17 @@ export function familyBridge(course) {
 
 const MSG_ICON = '<svg class="of-msg-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.6c1.2.3 2.5.5 3.8.5 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg>';
 // Pulsante blu verso la chat Messenger della Pagina Facebook della scuola (da data/contatti.json).
+const IG_ICON = '<svg class="of-msg-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 2c-2.7 0-3 0-4.1.1C4.5 2.2 2.2 4.5 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.4 2.4 5.7 5.8 5.8C9 22 9.3 22 12 22s3 0 4.1-.1c3.4-.1 5.7-2.4 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.4-2.4-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.5.1 3.9 1.5 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.5-1.5 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.5-.1-3.9-1.5-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.5 1.5-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg>';
+// Per i ragazzi: chat diretta Instagram della scuola (da data/contatti.json).
+export function instagramButton(contacts, label = 'Scrivici su Instagram') {
+  if (!contacts?.instagramDirect) return null;
+  const link = anchor(null, contacts.instagramDirect, 'of-messenger of-instagram');
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.innerHTML = IG_ICON;
+  link.append(node('span', label));
+  return link;
+}
 export function messengerButton(contacts, label = 'Scrivici su Messenger') {
   if (!contacts?.messenger) return null;
   const link = anchor(null, contacts.messenger, 'of-messenger');
@@ -158,7 +169,8 @@ function fill(section, contacts, course, compact) {
       anchor(contacts.orientationEmail, mailHref(contacts, course)), ' o chiama ',
       anchor(phoneLabel(contacts.phone), phone.href), '.');
     const msg = messengerButton(contacts, 'Hai una domanda? Scrivici su Messenger');
-    if (msg) { const row = node('p', null, 'next-step-messenger'); row.append(msg); section.replaceChildren(text, row, familyBridge(course)); }
+    const ig = instagramButton(contacts);
+    if (msg || ig) { const row = node('p', null, 'next-step-messenger'); row.append(...[msg, ig].filter(Boolean)); section.replaceChildren(text, row, familyBridge(course)); }
     else section.replaceChildren(text, familyBridge(course));
     return;
   }
@@ -167,7 +179,7 @@ function fill(section, contacts, course, compact) {
   const intro = node('p', `${courseName ? `Hai provato alcune attività di ${courseName}. ` : ''}A scuola puoi vedere i laboratori, parlare con studenti e docenti e fare tutte le domande che vuoi, anche insieme alla tua famiglia.`);
   const actions = node('div', null, 'next-step-actions');
   const card = anchor('Salva i contatti', 'documenti/contatti-mattei.vcf', 'next-step-action'); card.download = 'contatti-mattei.vcf';
-  actions.append(...[anchor("Visite e Open Day", "visite.html", "next-step-action primary-action"), messengerButton(contacts), mail, phone, card].filter(Boolean));
+  actions.append(...[anchor("Visite e Open Day", "visite.html", "next-step-action primary-action"), messengerButton(contacts), instagramButton(contacts), mail, phone, card].filter(Boolean));
   const address = node('address');
   const nb = text => text.replace(/ /g, '\u00a0');
   address.append(node('span', `${contacts.name} · ${contacts.address}`), node('span', `${contacts.orientationEmail} · ${nb(`Tel. ${phoneLabel(contacts.phone)}`)}`));

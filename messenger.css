@@ -9,4 +9,7 @@ a.of-messenger:focus-visible { outline: 3px solid #9cc2ff; outline-offset: 3px; 
 a.of-messenger .of-msg-icon { flex: none; }
 a.of-messenger.of-messenger-small { min-height: 40px; padding: .45rem 1rem; font-size: .95rem; box-shadow: none; }
 .of-enrol-band-actions { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+a.of-messenger.of-instagram { background: linear-gradient(45deg, #f58529, #dd2a7b 45%, #8134af 75%, #515bd4); }
+a.of-messenger.of-instagram:hover { background: linear-gradient(45deg, #e07415, #c51f6c 45%, #6f2a99 75%, #424bc0); }
+.of-footer p:has(> a.of-messenger-small) { display: flex; flex-wrap: wrap; gap: .5rem; }
 @media print { a.of-messenger { display: none; } }

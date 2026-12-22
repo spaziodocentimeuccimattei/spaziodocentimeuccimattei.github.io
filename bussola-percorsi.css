@@ -258,9 +258,11 @@ p.bussola-video-notice {
 .next-step-family-status:empty { display: none; }
 @media print { .next-step-family { display: none; } }
 /* Messenger anche dentro la Bussola: stesso pulsante blu delle pagine di orientamento. */
-.bussola-next-step a.of-messenger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: #0866ff; color: #fff; font-weight: 750; text-decoration: none; box-shadow: 0 6px 18px rgba(8, 102, 255, .3); }
+.bussola-next-step a.of-messenger { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: #0866ff; color: #fff; font-weight: 750; text-decoration: none; box-shadow: 0 6px 18px rgba(8, 102, 255, .3); }
 .bussola-next-step a.of-messenger:hover { background: #0657d6; text-decoration: underline; text-underline-offset: 4px; }
 .bussola-next-step .of-msg-icon { flex: none; }
 .bussola-next-step.compact p.next-step-messenger { margin: 10px 0 0; }
 @media (max-width: 520px) { .bussola-next-step a.of-messenger { width: 100%; } }
 @media print { .bussola-next-step a.of-messenger { display: none; } }
+.bussola-next-step a.of-messenger.of-instagram { background: linear-gradient(45deg, #f58529, #dd2a7b 45%, #8134af 75%, #515bd4); box-shadow: 0 6px 18px rgba(221, 42, 123, .28); }
+.bussola-next-step p.next-step-messenger { display: flex; flex-wrap: wrap; gap: 10px; }
