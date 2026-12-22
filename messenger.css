@@ -13,3 +13,4 @@ a.of-messenger.of-instagram { background: linear-gradient(45deg, #f58529, #dd2a7
 a.of-messenger.of-instagram:hover { background: linear-gradient(45deg, #e07415, #c51f6c 45%, #6f2a99 75%, #424bc0); }
 .of-footer p:has(> a.of-messenger-small) { display: flex; flex-wrap: wrap; gap: .5rem; }
 @media print { a.of-messenger { display: none; } }
+@media (max-width: 44em) { .portale-lucido .of-page-head .of-actions a.of-messenger { flex: 1 1 12rem; box-sizing: border-box; justify-content: center; } }
