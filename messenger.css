@@ -1,0 +1,12 @@
+/* Pulsante Messenger della Pagina Facebook della scuola: blu, con invito all’azione. */
+a.of-messenger, .of-page a.of-messenger {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .6rem 1.25rem;
+  border-radius: 999px; border: 0; background: #0866ff; color: #fff !important; font-weight: 750;
+  text-decoration: none; box-shadow: 0 6px 18px rgba(8, 102, 255, .35); line-height: 1.2;
+}
+a.of-messenger:hover { background: #0657d6; text-decoration: underline; text-underline-offset: 4px; }
+a.of-messenger:focus-visible { outline: 3px solid #9cc2ff; outline-offset: 3px; }
+a.of-messenger .of-msg-icon { flex: none; }
+a.of-messenger.of-messenger-small { min-height: 40px; padding: .45rem 1rem; font-size: .95rem; box-shadow: none; }
+.of-enrol-band-actions { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+@media print { a.of-messenger { display: none; } }

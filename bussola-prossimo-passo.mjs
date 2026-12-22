@@ -137,6 +137,18 @@ export function familyBridge(course) {
   return box;
 }
 
+const MSG_ICON = '<svg class="of-msg-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.6c1.2.3 2.5.5 3.8.5 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg>';
+// Pulsante blu verso la chat Messenger della Pagina Facebook della scuola (da data/contatti.json).
+export function messengerButton(contacts, label = 'Scrivici su Messenger') {
+  if (!contacts?.messenger) return null;
+  const link = anchor(null, contacts.messenger, 'of-messenger');
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.innerHTML = MSG_ICON;
+  link.append(node('span', label));
+  return link;
+}
+
 function fill(section, contacts, course, compact) {
   const mail = anchor('Scrivi all’orientamento', mailHref(contacts, course), 'next-step-action');
   const phone = anchor(`Chiama ${phoneLabel(contacts.phone)}`, `tel:+39${String(contacts.phone).replace(/\D/g, '')}`, 'next-step-action');
@@ -145,7 +157,9 @@ function fill(section, contacts, course, compact) {
     text.append(node('strong', 'Il prossimo passo: vieni a conoscerci. '), 'Scrivi a ',
       anchor(contacts.orientationEmail, mailHref(contacts, course)), ' o chiama ',
       anchor(phoneLabel(contacts.phone), phone.href), '.');
-    section.replaceChildren(text, familyBridge(course));
+    const msg = messengerButton(contacts, 'Hai una domanda? Scrivici su Messenger');
+    if (msg) { const row = node('p', null, 'next-step-messenger'); row.append(msg); section.replaceChildren(text, row, familyBridge(course)); }
+    else section.replaceChildren(text, familyBridge(course));
     return;
   }
   const title = node('h2', 'Vieni a conoscerci di persona');
@@ -153,7 +167,7 @@ function fill(section, contacts, course, compact) {
   const intro = node('p', `${courseName ? `Hai provato alcune attività di ${courseName}. ` : ''}A scuola puoi vedere i laboratori, parlare con studenti e docenti e fare tutte le domande che vuoi, anche insieme alla tua famiglia.`);
   const actions = node('div', null, 'next-step-actions');
   const card = anchor('Salva i contatti', 'documenti/contatti-mattei.vcf', 'next-step-action'); card.download = 'contatti-mattei.vcf';
-  actions.append(anchor("Visite e Open Day", "visite.html", "next-step-action primary-action"), mail, phone, card);
+  actions.append(...[anchor("Visite e Open Day", "visite.html", "next-step-action primary-action"), messengerButton(contacts), mail, phone, card].filter(Boolean));
   const address = node('address');
   const nb = text => text.replace(/ /g, '\u00a0');
   address.append(node('span', `${contacts.name} · ${contacts.address}`), node('span', `${contacts.orientationEmail} · ${nb(`Tel. ${phoneLabel(contacts.phone)}`)}`));
