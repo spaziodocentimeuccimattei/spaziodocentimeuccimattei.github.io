@@ -100,6 +100,43 @@ export function courseVideos(course) {
   return section;
 }
 
+// Il ponte verso casa: l’iscrizione la presentano i genitori, quindi il link va a loro.
+// Condivide solo l’indirizzo della pagina Iscrizioni: nessun dato del percorso.
+const ENROL_ANCHORS = new Set(['afm', 'sia', 'turismo', 'ssas', 'cat']);
+export function enrolUrl(course) {
+  const page = new URL('iscrizioni.html', location.href);
+  if (ENROL_ANCHORS.has(course)) page.hash = course;
+  return page.href;
+}
+
+export function familyBridge(course) {
+  const box = node('div', null, 'next-step-family');
+  const url = enrolUrl(course);
+  const text = node('p');
+  text.append(node('strong', 'Ti è piaciuto? Fallo sapere a casa. '),
+    'L’iscrizione alla prima la presentano i genitori, online su Unica. Manda loro il link con i passaggi.');
+  const share = node('button', 'Manda il link ai genitori', 'next-step-action primary-action');
+  share.type = 'button';
+  const status = node('span', null, 'next-step-family-status');
+  status.setAttribute('role', 'status');
+  share.addEventListener('click', async () => {
+    const data = { title: 'Iscrizioni · IIS Meucci–Mattei, Decimomannu', text: 'Ecco come ci si iscrive alla prima al Meucci–Mattei di Decimomannu:', url };
+    try {
+      if (navigator.share) { await navigator.share(data); status.textContent = ''; return; }
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Link copiato: incollalo in un messaggio ai tuoi genitori.';
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
+      status.textContent = `Copia questo link: ${url}`;
+    }
+  });
+  const read = anchor('Come ci si iscrive', `iscrizioni.html${ENROL_ANCHORS.has(course) ? `#${course}` : ''}`, 'next-step-action');
+  const actions = node('div', null, 'next-step-actions');
+  actions.append(share, read);
+  box.append(text, actions, status);
+  return box;
+}
+
 function fill(section, contacts, course, compact) {
   const mail = anchor('Scrivi all’orientamento', mailHref(contacts, course), 'next-step-action');
   const phone = anchor(`Chiama ${phoneLabel(contacts.phone)}`, `tel:+39${String(contacts.phone).replace(/\D/g, '')}`, 'next-step-action');
@@ -108,21 +145,20 @@ function fill(section, contacts, course, compact) {
     text.append(node('strong', 'Il prossimo passo: vieni a conoscerci. '), 'Scrivi a ',
       anchor(contacts.orientationEmail, mailHref(contacts, course)), ' o chiama ',
       anchor(phoneLabel(contacts.phone), phone.href), '.');
-    section.replaceChildren(text);
+    section.replaceChildren(text, familyBridge(course));
     return;
   }
   const title = node('h2', 'Vieni a conoscerci di persona');
   const courseName = NAMES[course];
   const intro = node('p', `${courseName ? `Hai provato alcune attività di ${courseName}. ` : ''}A scuola puoi vedere i laboratori, parlare con studenti e docenti e fare tutte le domande che vuoi, anche insieme alla tua famiglia.`);
   const actions = node('div', null, 'next-step-actions');
-  const enrol = anchor('Come ci si iscrive', 'iscrizioni.html', 'next-step-action');
   const card = anchor('Salva i contatti', 'documenti/contatti-mattei.vcf', 'next-step-action'); card.download = 'contatti-mattei.vcf';
-  actions.append(anchor("Visite e Open Day", "visite.html", "next-step-action primary-action"), mail, phone, enrol, card);
+  actions.append(anchor("Visite e Open Day", "visite.html", "next-step-action primary-action"), mail, phone, card);
   const address = node('address');
   const nb = text => text.replace(/ /g, '\u00a0');
   address.append(node('span', `${contacts.name} · ${contacts.address}`), node('span', `${contacts.orientationEmail} · ${nb(`Tel. ${phoneLabel(contacts.phone)}`)}`));
   const note = node('p', 'Scrivere o chiamare non invia alla scuola i tuoi lavori: decidi tu che cosa raccontare.', 'next-step-note');
-  section.replaceChildren(node('p', 'Il prossimo passo', 'next-step-kicker'), title, intro, actions, address, note);
+  section.replaceChildren(node('p', 'Il prossimo passo', 'next-step-kicker'), title, intro, actions, familyBridge(course), address, note);
   title.id = `nextStepTitle-${course || 'bussola'}`;
   section.setAttribute('aria-labelledby', title.id);
 }

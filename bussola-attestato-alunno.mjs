@@ -1,7 +1,7 @@
 import {COURSE_NAMES} from './bussola-records-core.mjs?v=20261115-riordino';
 import {certificateName,participantCertificate} from './bussola-attestato-alunno-core.mjs?v=20261115-riordino';
 import {certificateCanvas,downloadCertificate} from './bussola-attestati-render.mjs?v=20261115-riordino';
-import {nextStep} from './bussola-prossimo-passo.mjs?v=20261115-riordino';
+import {nextStep} from './bussola-prossimo-passo.mjs?v=20261222-genitori';
 import {nomeOspite,salvaNomeOspite,nomeCompleto} from './bussola-locale.mjs?v=20261115-riordino';
 
 // Identificativo e data del documento restano nel progetto. Il NOME no: il progetto viene sincronizzato per intero

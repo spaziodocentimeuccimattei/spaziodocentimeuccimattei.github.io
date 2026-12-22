@@ -249,3 +249,11 @@ p.bussola-video-notice {
   .next-step-actions, .bussola-course-videos { display: none; }
   body.print-certificate .bussola-next-step { display: none !important; }
 }
+/* Il ponte verso casa: link alle iscrizioni da mandare ai genitori. */
+.next-step-family { margin: 6px 0 18px; padding: 14px 18px; border: 2px dashed #075d56; border-radius: 14px; background: #f1faf7; }
+.next-step-family p { margin: 0; }
+.next-step-family .next-step-actions { margin: 12px 0 0; }
+.next-step-family button.next-step-action { cursor: pointer; font: inherit; font-weight: 750; }
+.next-step-family-status { display: block; margin-top: 8px; color: #123c57; font-weight: 600; overflow-wrap: anywhere; }
+.next-step-family-status:empty { display: none; }
+@media print { .next-step-family { display: none; } }
